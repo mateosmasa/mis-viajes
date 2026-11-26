@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chongqing en 2 días</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis viajes">
+<meta name="theme-color" content="#d3241b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a0b09" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* VOICE everyday travel tool for two: warm, practical, already decided
+   IDEA a Chongqing metro line map: each day is a line, each visit a station with its hanging time
+   PICTURE the Jialing riverfront under a chili-red sky: Hongyadong's lit tiers, Raffles City, the cable car crossing
+   COLOUR white ground, chili red leads, jade for day two and the rivers, lantern gold only for lights; night is the same scene in chili-oil dark
+   TYPE Sofia Sans Condensed for titles and times, Sofia Sans for text, the phone's own Heiti for Chinese
+   LAYOUT phone: title, skyline band, tabs, the day's line; laptop: line left with day notes right, map full width */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#1d1514;--mute:#6b5d5a;--line:#ebe1de;--panel:#fbf6f4;
+--red:#d3241b;--on-red:#ffffff;--jade:#0d7a63;--on-jade:#ffffff;--dk:#1d1514;--on-dk:#ffffff;--gold:#b07000;
+--land:#f7f1ec;--river:#bcdcd3;--rink:#2f6f62;
+--sky:#d3241b;--sun:#ffd7c7;--hill:#e04a3d;--far:#ec7466;--mid:#f6c2b8;--win:#e98c7e;--tower:#fff1ec;--glass:#ffffff;--cliff:#7d2216;--wall:#f9e3c6;--roof:#2b0e0b;--lamp:#f2a51c;--water:#0f6e5d;--ripple:#7cc8b5;--cable:#2b0e0b;--cabin:#ffffff;--fogo:.16;
+--disp:"Sofia Sans Condensed","Arial Narrow",sans-serif;--text:"Sofia Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--zh:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#170e0d;--ink:#f6ede9;--mute:#b9a7a2;--line:#3a2523;--panel:#211514;
+--red:#ff5a4a;--on-red:#1a0705;--jade:#43c6a5;--on-jade:#06231c;--dk:#f6ede9;--on-dk:#170e0d;--gold:#ffc451;
+--land:#1d1312;--river:#173a34;--rink:#86d0bf;
+--sky:#2a0b09;--sun:#f3e4c6;--hill:#3a110d;--far:#4a1712;--mid:#5a1e17;--win:#ffc861;--tower:#6a2419;--glass:#ffe0a0;--cliff:#1e0907;--wall:#3d130e;--roof:#ffb23f;--lamp:#ffd56b;--water:#0a2a25;--ripple:#ffc861;--cable:#c98a3a;--cabin:#ff5a4a;--fogo:.08}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#170e0d;--ink:#f6ede9;--mute:#b9a7a2;--line:#3a2523;--panel:#211514;
+--red:#ff5a4a;--on-red:#1a0705;--jade:#43c6a5;--on-jade:#06231c;--dk:#f6ede9;--on-dk:#170e0d;--gold:#ffc451;
+--land:#1d1312;--river:#173a34;--rink:#86d0bf;
+--sky:#2a0b09;--sun:#f3e4c6;--hill:#3a110d;--far:#4a1712;--mid:#5a1e17;--win:#ffc861;--tower:#6a2419;--glass:#ffe0a0;--cliff:#1e0907;--wall:#3d130e;--roof:#ffb23f;--lamp:#ffd56b;--water:#0a2a25;--ripple:#ffc861;--cable:#c98a3a;--cabin:#ff5a4a;--fogo:.08}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.hrt{color:var(--red);width:17px;height:17px}
+.zh{font-family:var(--zh)}
+.top{background:var(--sky);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;padding-top:clamp(22px,3.5vw,40px);padding-bottom:6px}
+h1{font:800 clamp(38px,6vw,52px)/1.05 var(--disp);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;font-size:17px;opacity:.92}
+.count{margin:0;text-align:right;line-height:1.1}
+.count b{display:block;font:800 clamp(44px,7vw,72px)/.9 var(--disp)}
+.count span{font-size:15px;opacity:.92}
+#sky{display:block;width:100%;height:clamp(140px,20vw,250px)}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:50px;padding:0 12px;text-decoration:none;font:700 18px var(--disp);color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--red);border-bottom-color:var(--red)}
+main{padding-top:20px;padding-bottom:72px}
+.view[hidden]{display:none}
+.vh{font:800 clamp(30px,4.5vw,42px)/1.05 var(--disp);letter-spacing:-.02em;margin:4px 0 8px;text-wrap:balance}
+.lead{margin:0 0 18px;max-width:64ch;color:var(--mute)}
+.favs{margin:0 0 16px}
+.favs h2{font:700 15px var(--text);margin:0 0 8px;display:flex;gap:6px;align-items:center}
+.favrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.fav{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:7px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;min-height:50px}
+.fav b{font-size:15px;line-height:1.25}
+.fav span{font-size:13px;color:var(--mute);white-space:nowrap}
+.fav:hover{border-color:var(--red)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.day{border:2px solid var(--dc);background:transparent;border-radius:14px;padding:8px 12px;text-align:left;cursor:pointer;min-height:62px;color:var(--ink)}
+.day b{display:block;font:800 23px/1.05 var(--disp)}
+.day span{font-size:13px;color:var(--mute)}
+.day[aria-pressed=true]{background:var(--dc);color:var(--on)}
+.day[aria-pressed=true] span{color:inherit;opacity:.9}
+.d1{--dc:var(--red);--on:var(--on-red)}
+.d2{--dc:var(--jade);--on:var(--on-jade)}
+.d3{--dc:var(--dk);--on:var(--on-dk)}
+.plan{display:grid;gap:22px}
+.dh h2{font:800 clamp(30px,4.5vw,42px)/1.05 var(--disp);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.dh p{margin:0 0 10px;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{display:grid;grid-template-columns:52px 24px minmax(0,1fr);column-gap:10px;border-radius:12px}
+.tl .t{font:700 20px/1.2 var(--disp);text-align:right;padding-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .t.sm{font-size:14px;line-height:1.15;white-space:normal;padding-top:5px}
+.tl .r{position:relative}
+.tl .r::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--dc)}
+.tl>li:first-child .r::before{top:12px}
+.tl>li:last-child .r::before{bottom:auto;height:14px}
+.tl .dot{position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--dc)}
+.tl .ch .dot{border-radius:4px;transform:rotate(45deg) scale(.85)}
+.st .b{padding-bottom:22px}
+.st h3{margin:0;font-size:18px;line-height:1.3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.pl{background:none;border:0;padding:0;cursor:pointer;font-weight:700;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--dc)}
+.st p{margin:4px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.zhb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:2px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:500 16px var(--zh);cursor:pointer}
+.fot{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:2px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:700}
+.thumb{position:relative;display:block;width:100%;max-width:440px;padding:0;margin:10px 0 0;border:0;background:none;cursor:pointer;border-radius:12px}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--panel)}
+.more{position:absolute;right:8px;bottom:8px;padding:2px 10px;border-radius:99px;background:rgba(10,4,3,.72);color:#fff;font-size:13px;font-weight:700}
+.cr{font-size:13px!important;color:var(--mute);margin:4px 0 0!important}
+.cr a,.gi figcaption a{color:inherit}
+.gal{position:relative}
+.gtrack{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px}
+.gtrack::-webkit-scrollbar{display:none}
+.gi{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start}
+.gi img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--panel)}
+.gi figcaption{font-size:13px;color:var(--mute);margin-top:5px;line-height:1.35}
+.gnav{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+.gb{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(10,4,3,.6);color:#fff;font:700 24px/1 var(--text);cursor:pointer;padding:0 0 3px}
+.vth{display:flex;gap:6px;margin-top:8px}
+.vtb{padding:0;border:0;background:none;cursor:pointer;border-radius:8px}
+.vtb img{display:block;width:84px;height:56px;object-fit:cover;border-radius:8px;background:var(--panel)}
+.vf{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px;font-weight:700;text-underline-offset:3px}
+.done{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:2px 12px;border-radius:99px;border:1px solid var(--line);background:none;font-size:14px;cursor:pointer;color:var(--mute)}
+.done[aria-pressed=true]{background:var(--dc);border-color:var(--dc);color:var(--on)}
+.st.isdone h3,.st.isdone p{opacity:.5}
+.mv .b{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:15px;padding:0 0 18px}
+.ch .b{padding-bottom:20px}
+.ch .q{margin:0 0 8px;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--dc);background:none;cursor:pointer;font-weight:700;text-align:left}
+.seg button[aria-pressed=true]{background:var(--dc);color:var(--on)}
+.seg em{font-style:normal;font-weight:500;font-size:13px;margin-left:6px;opacity:.85}
+.why{margin:8px 0 0;color:var(--mute);font-size:15px;max-width:60ch}
+.flash{animation:fl 1.8s ease-out}
+@keyframes fl{0%{background:color-mix(in srgb,var(--dc) 24%,transparent)}100%{background:transparent}}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--panel);margin-bottom:14px}
+.box h3{margin:0 0 6px;font:800 21px var(--disp)}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:5px 0}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.filt button{min-height:44px;padding:4px 12px;font-size:15px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mapbox{position:relative;height:clamp(300px,56vh,560px);height:clamp(300px,56svh,560px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--land)}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.zb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zb button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:700 24px/1 var(--text);cursor:pointer;padding:0}
+.mnote{font-size:14px;color:var(--mute);margin:8px 0 0}
+.river{fill:none;stroke:var(--river);stroke-linecap:round;stroke-linejoin:round}
+.cable{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4;opacity:.55}
+.mlab text{paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.zl{fill:var(--mute);font:700 17px var(--disp)}
+.rl{fill:var(--rink);font:italic 600 13px var(--text);stroke:var(--river)!important}
+.pin{cursor:pointer}
+.pin .lb{font:700 13px var(--text);fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.pin .num{font:800 14px var(--disp)}
+.pin .c{stroke:var(--land);stroke-width:2}
+.pin.d1 .c{fill:var(--red)}.pin.d1 .num{fill:var(--on-red)}
+.pin.d2 .c{fill:var(--jade)}.pin.d2 .num{fill:var(--on-jade)}
+.pin.d3 .c{fill:var(--dk)}.pin.d3 .num{fill:var(--on-dk)}
+.pin.o .c{fill:var(--mute)}
+.pin.h .c{fill:var(--dk)}.pin.h .hm{fill:var(--on-dk)}
+.pin .ring{fill:none;stroke:var(--gold);stroke-width:3}
+.msel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.msel b{font:800 21px var(--disp)}
+.msel .zh{margin-left:6px}
+.mw{display:block;font-size:14px;color:var(--mute)}
+.grp h2{font:800 28px/1.1 var(--disp);margin:30px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.pc{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.pc h3{margin:0;font:800 24px/1.1 var(--disp);display:flex;gap:6px;align-items:center}
+.pc p{margin:0}
+.zhl .zh{font-size:19px}
+.py{color:var(--mute);font-size:14px;margin-left:8px}
+.when{font-weight:700;color:var(--dc,var(--mute))}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:15px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.tip{font-size:15px;color:var(--mute)}
+.tv b{color:var(--ink);font-weight:700}
+.rt{font-weight:600;color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.pc .acts{margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);text-decoration:none;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
+.btn.pri{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.vg{margin:0 0 30px}
+.vg h2{font:800 26px/1.1 var(--disp);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.sw{width:16px;height:16px;border-radius:4px;background:var(--c);flex:none}
+.vnote{margin:0 0 6px;color:var(--mute);max-width:64ch}
+.vr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
+.vn{font:800 18px/1.3 var(--disp);color:var(--mute);text-align:right}
+.vr p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.vb{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.vb.plan{background:var(--red);color:var(--on-red)}
+.vb.opt{border:1px solid var(--ink)}
+.vb.out{background:var(--panel);color:var(--mute);border:1px solid var(--line)}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-bottom:34px}
+.fd{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.fd .zh{font-size:30px;font-weight:600;line-height:1.2;margin:0}
+.fd .fpy{margin:0;color:var(--mute);font-size:15px}
+.fd h3{margin:8px 0 4px;font-size:18px;display:flex;align-items:center;gap:8px}
+.fd p{margin:0}
+.chili{display:inline-flex;gap:1px}
+.chili svg{width:16px;height:16px;color:var(--line)}
+.chili svg.on{color:var(--red)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ph .zh{font-size:24px;font-weight:600}
+.ph p{margin:0;color:var(--mute)}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.kc{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kc h3{margin:0 0 6px;font:800 23px var(--disp)}
+.kc ul{margin:0;padding-left:18px}
+.kc li{margin:5px 0}
+.kc .zh{margin:0 0 4px;font-size:17px;font-weight:600}
+.src{margin-top:28px;font-size:15px}
+.src summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.src li{margin:4px 0}
+.src a{overflow-wrap:anywhere}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(10,4,3,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden],.show[hidden],.toast[hidden]{display:none}
+.sheet .in{background:var(--bg);width:min(620px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:10px 14px 22px}
+.sheet .pc{border:0;padding:4px 2px}
+.shd{display:flex;justify-content:flex-end}
+.show{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;overflow:auto}
+.show .x{position:absolute;top:14px;right:14px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#111;font-weight:700;cursor:pointer}
+.show .cp{position:absolute;top:14px;left:14px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#111;font-weight:700;cursor:pointer}
+.show p{margin:0}
+.show .l1{font:500 clamp(24px,6vw,40px)/1.2 var(--zh);color:#555;margin-bottom:8px}
+.show .l2{font:700 clamp(42px,12vw,112px)/1.15 var(--zh);word-break:break-all}
+.show .l3{font:500 clamp(20px,5vw,34px)/1.3 var(--zh);margin-top:14px}
+.show .l4{font-size:18px;color:#555;margin-top:16px}
+.show .l5{font-size:16px;color:#555;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;font-size:15px}
+@media (min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:20px}}
+@media (min-width:960px){.plan{grid-template-columns:minmax(0,1fr) 340px;gap:48px}.plan aside{position:sticky;top:76px;align-self:start}.tl>li{grid-template-columns:64px 24px minmax(0,1fr)}.tl .t{font-size:22px}}
+@media (max-width:600px){.hd{grid-template-columns:1fr}h1{font-size:36px}.count{text-align:left;display:flex;gap:8px;align-items:baseline}.count b{display:inline;font-size:30px}.tabs a{padding:0 9px;font-size:18px}#sky{height:124px}.favrow{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none}.favrow::-webkit-scrollbar{display:none}.fav{flex:none;min-width:138px;scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none;outline:2px solid var(--dc)}}
+.back{display:inline-flex;align-items:center;gap:3px;margin:0 0 12px -2px;padding:7px 13px 7px 7px;border-radius:999px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font:600 15px/1 var(--text)}.back .ic{width:17px;height:17px;vertical-align:0}
+.hset p{margin:0 0 8px;color:var(--mute);font-size:15px;line-height:1.45}.hset textarea{display:block;width:100%;font:15px/1.4 var(--text);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:0 0 10px;resize:vertical}.herr{color:var(--red);font-size:14px;margin:0 0 8px}.hnote{font-size:13px;color:var(--mute)}.lnk{border:0;background:none;padding:0;color:var(--red);font:inherit;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4.5" r="1.9" fill="currentColor" stroke="none"/><path d="M12.8 8.6 10.6 14l-3 6.5M10.6 14l3.6 3 .9 4M12.4 9.4 8.8 12M12.9 9.1l2.8 3 2.6.6"/></symbol>
+<symbol id="i-metro" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8.5 21l2-4M15.5 21l-2-4M9 13.5h.01M15 13.5h.01"/></symbol>
+<symbol id="i-taxi" viewBox="0 0 24 24"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17zM4 13h16M10 4h4v3h-4z"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></symbol>
+<symbol id="i-cable" viewBox="0 0 24 24"><path d="M2 4l20 5M12 6.5V10"/><rect x="7" y="10" width="10" height="9" rx="2"/><path d="M7 14h10"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 2.5c.9 0 1.4.8 1.4 1.8V9l7 4v2l-7-2v4.5l2 1.5V21l-3.4-1-3.4 1v-2l2-1.5V13l-7 2v-2l7-4V4.3c0-1 .5-1.8 1.4-1.8z"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM14 3l-4 8M19 4l-6 7"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="12" r="1.6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-chili" viewBox="0 0 24 24"><path d="M15 6.5c-1 6-5 10.5-11 12.5 0 0 1 1.5 3 1.5 7 0 11-6 11-12 0-1.2-1.3-2.2-3-2z" fill="currentColor" stroke="none"/><path d="M16.5 6.5c0-2 1-3.2 3-3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap hd">
+    <div>
+      <a class="back" href="../index.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Mis viajes</a>
+      <h1>Chongqing en 2 días</h1>
+      <p class="sub">Del lunes 28 al miércoles 30 de diciembre, con base en Jiefangbei.</p>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+  <svg id="sky" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Skyline de Chongqing sobre el río, con Hongyadong iluminado, Raffles City y el teleférico cruzando"></svg>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap" id="tabs">
+    <a href="#plan" data-v="plan">Plan</a>
+    <a href="#sitios" data-v="sitios">Mapa</a>
+    <a href="#videos" data-v="videos">Vídeos</a>
+    <a href="#comer" data-v="comer">Comer</a>
+    <a href="#kit" data-v="kit">Kit</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="v-plan" class="view" aria-label="Plan día a día">
+    <div class="favs">
+      <h2><svg class="ic hrt" aria-hidden="true"><use href="#i-heart"/></svg>Vuestra lista, ya colocada</h2>
+      <div class="favrow" id="favs"></div>
+    </div>
+    <div class="days" id="days" role="group" aria-label="Elegir día"></div>
+    <div class="plan">
+      <div><div class="dh" id="dh"></div><ol class="tl" id="tl"></ol></div>
+      <aside id="aside" aria-label="Notas del día"></aside>
+    </div>
+  </section>
+
+  <section id="v-sitios" class="view" hidden aria-label="Mapa y sitios">
+    <div class="filt" id="filt" role="group" aria-label="Filtrar"></div>
+    <div class="mapbox" id="mapbox">
+      <svg id="map" role="img" aria-label="Mapa esquemático de Chongqing con los sitios del plan"></svg>
+      <div class="zb">
+        <button id="zin" aria-label="Acercar">+</button>
+        <button id="zout" aria-label="Alejar">−</button>
+        <button id="zfit" aria-label="Encajar todo"><svg class="ic" aria-hidden="true"><use href="#i-fit"/></svg></button>
+      </div>
+    </div>
+    <p class="mnote">Posiciones aproximadas: arrastrad y pellizcad para moveros, tocad un punto para ver qué es. Las fotos de las fichas tienen licencia libre (Wikimedia Commons); el botón Más fotos abre muchas más en Google, el de Trip.com lleva a fotos y consejos de viajeros, y los de mapas sirven para ir de verdad.</p>
+    <div id="msel"></div>
+    <div id="cards"></div>
+  </section>
+
+  <section id="v-videos" class="view" hidden aria-label="Lo de los vídeos">
+    <h2 class="vh">Todo lo de las infografías, clasificado</h2>
+    <p class="lead">Parecen hechas con IA y varios nombres están mal: “Egongyan Park” es Eling, “Magnetic Port” es Ciqikou y “Guanyin Bridge” no es un puente. Aquí está cada punto, con lo que es de verdad y si entra o no en el plan.</p>
+    <div id="vid"></div>
+  </section>
+
+  <section id="v-comer" class="view" hidden aria-label="Comer">
+    <h2 class="vh">Qué pedir</h2>
+    <p class="lead">Para el picante: 微辣 es poco, 中辣 medio y 特辣 mucho. Las frases de abajo se pueden enseñar en grande al camarero.</p>
+    <div class="foods" id="foods"></div>
+    <h2 class="vh">Frases para enseñar</h2>
+    <div id="phr"></div>
+  </section>
+
+  <section id="v-kit" class="view" hidden aria-label="Kit práctico">
+    <h2 class="vh">Kit práctico</h2>
+    <div class="kit" id="kit"></div>
+    <details class="src"><summary>Fuentes de horarios, precios y datos</summary><ul id="src"></ul></details>
+    <details class="src" id="credbox" hidden><summary>Créditos de las fotos (Wikimedia Commons)</summary><ul id="cred"></ul><p class="cr">Recortadas y comprimidas para esta app. Tocad el autor para ver la foto original y su ficha en Wikimedia Commons.</p></details>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="in" role="dialog" aria-modal="true" aria-label="Ficha del sitio">
+    <div class="shd"><button class="btn" id="shx">Cerrar</button></div>
+    <div id="shc"></div>
+  </div>
+</div>
+<div class="show" id="show" hidden role="dialog" aria-modal="true" aria-label="Texto para enseñar">
+  <button class="cp" id="swc">Copiar</button>
+  <button class="x" id="swx">Cerrar</button>
+  <p class="l1" id="sw1"></p><p class="l2" id="sw2"></p><p class="l3" id="sw3"></p><p class="l4" id="sw4"></p><p class="l5" id="sw5"></p>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem('cq2.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cq2.'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DL={d1:'Lun 28',d2:'Mar 29',d3:'Mié 30'};
+
+/* ---------- places ---------- */
+const PL={
+hotel:{n:'Vuestro hotel',s:'Hotel',en:'Jiefangbei',zh:'解放碑步行街',zs:'解放碑',addr:'',ll:[29.5577,106.5774],st:'base',
+ w:'Vuestra base, en plena calle peatonal de Jiefangbei. Su nombre y dirección se añaden en Kit y quedan solo en este dispositivo.',
+ f:[['Metro','Jiaochangkou (L1/L2), 4 min'],['Salida','Check-out a las 12:00'],['Extra','Consigna gratis']],
+ tip:'Truco para la niebla: si desde la ventana no veis la otra orilla, Nanshan no compensa ese día.'},
+ckg:{n:'Aeropuerto de Chongqing, T3',en:'Chongqing Jiangbei International Airport T3',zh:'重庆江北国际机场T3航站楼',zs:'江北机场T3',py:'Jiāngběi jīchǎng',st:'base',
+ w:'Llegada el lunes 28 a las 08:00 y salida el miércoles 30.',
+ f:[['Taxi','~40 min, ~¥55–75'],['Metro','L10 → L6, ~1 h, ¥7–11']]},
+jfb:{n:'Jiefangbei',s:'Jiefangbei',en:'Jiefangbei Pedestrian Street',zh:'解放碑',py:'Jiěfàngbēi',ll:[29.5576,106.5776],st:'opt',
+ w:'El corazón peatonal de la ciudad: el monumento en medio y centros comerciales alrededor. Está a la puerta del hotel.',
+ f:[['Precio','Gratis'],['Metro','Jiaochangkou o Xiaoshizi']],
+ tip:'Pegada está Bayi Road (八一好吃街), la calle de snacks.'},
+sbt:{n:'Shibati',s:'Shibati',en:'Shibati Eighteen Steps',zh:'十八梯',py:'Shíbātī',ll:[29.5537,106.5737],st:'opt',
+ w:'La escalinata que unía la ciudad alta con el río, restaurada: callejones, puestos y casas tradicionales. De noche, farolillos. Es el “Eighteen Ladders” de los vídeos.',
+ f:[['Precio','Gratis'],['Metro','Jiaochangkou, 5 min']],
+ tip:'Empezad arriba, en Jiaochangkou, y bajad: así no subís escaleras.'},
+scl:{n:'Shancheng Lane',s:'Shancheng',en:'Shancheng Lane',zh:'山城巷',py:'Shānchéng xiàng',ll:[29.5527,106.5690],st:'opt',
+ w:'Callejón de 1,7 km por la ladera sur, con casas viejas, cafés y miradores sobre el Yangtsé. Es el “Shancheng Trail” de los vídeos.',
+ f:[['Precio','Gratis'],['Metro','Jiaochangkou o Qixinggang']]},
+hyd:{n:'Hongyadong',s:'Hongyadong',en:'Hongya Cave',zh:'洪崖洞',py:'Hóngyádòng',ll:[29.5636,106.5792],st:'opt',
+ w:'Once plantas de casas sobre pilotes colgadas del acantilado del Jialing, llenas de tiendas y puestos. De noche se ilumina entero: es la imagen de Chongqing.',
+ f:[['Precio','Gratis'],['Horario','09:00–23:00'],['Luces','En invierno, desde ~18:00–18:30 hasta las 23:00'],['Metro','Xiaoshizi (L1/L6)']],
+ tip:'Dentro se ve de cerca; la foto icónica es desde fuera: el puente Qiansimen o la otra orilla.'},
+qsm:{n:'Puente Qiansimen',s:'Qiansimen',en:'Qiansimen Bridge',zh:'千厮门嘉陵江大桥',zs:'千厮门大桥',py:'Qiānsīmén dàqiáo',ll:[29.5671,106.5789],st:'opt',
+ w:'El puente rojo sobre el Jialing, con acera. Desde aquí sale la foto clásica de Hongyadong iluminado.',
+ f:[['Precio','Gratis'],['Cruzarlo','~15 min a pie']]},
+jtp:{n:'Jiangtan Park (Jiangbeizui)',s:'Jiangtan Park',en:'Jiangbeizui Jiangtan Park',zh:'江北嘴江滩公园',py:'Jiāngběizuǐ jiāngtān gōngyuán',ll:[29.5703,106.5812],st:'opt',
+ w:'Parque en la orilla del Jialing, frente a Hongyadong: la vista de frente de la península iluminada y uno de los mejores sitios para ver el río de noche. Al lado está el Gran Teatro (重庆大剧院), el “Grand Theatre” de los vídeos.',
+ f:[['Precio','Gratis'],['Metro','Grand Theater (L6)']]},
+ctm:{n:'Chaotianmen y Raffles City',s:'Chaotianmen',en:'Chaotianmen Square Raffles City',zh:'朝天门广场',zs:'朝天门广场（来福士）',py:'Cháotiānmén',ll:[29.5676,106.5892],st:'opt',
+ w:'La punta de la península, donde se juntan el Jialing y el Yangtsé, al pie del rascacielos Raffles City y su puente de cristal en lo alto. Es el “Laifushi” de los vídeos.',
+ f:[['Precio','Plaza gratis; mirador The Crystal, ~¥180–200'],['Metro','Chaotianmen (L1)']],
+ tip:'La mejor vista del conjunto es desde enfrente, junto a la torre del reloj de Nanbin Road.'},
+cwn:{n:'Teleférico del Yangtsé, estación norte',s:'Teleférico N',en:'Yangtze River Cableway North Station',zh:'长江索道（北站）',py:'Chángjiāng suǒdào',ll:[29.5592,106.5852],st:'opt',
+ w:'El lado de la península, en Xinhua Road (新华路151号), a unos 10–15 min a pie del hotel. El trayecto dura unos minutos.',
+ f:[['Precio','¥20 ida, ¥30 ida y vuelta'],['Horario','08:00–21:00 del 1 de diciembre al 28 de febrero'],['Metro','Xiaoshizi, salida 5B']],
+ tip:'Comprad solo ida: para volver tendríais que repetir la cola. No hay vía rápida oficial; quien la venda en la cola es un timo.'},
+cws:{n:'Teleférico del Yangtsé, estación sur',s:'Teleférico S',en:'Yangtze River Cableway South Station',zh:'长江索道（南站）',py:'Chángjiāng suǒdào',ll:[29.5525,106.5920],st:'opt',
+ w:'El lado de Nan’an, en Shangxin Jie, pegado a Longmenhao. Suele tener menos cola, y cruzar de sur a norte es la mejor dirección para fotos: la península va creciendo delante.',
+ f:[['Precio','¥20 ida'],['Horario','08:00–21:00 del 1 de diciembre al 28 de febrero'],['Metro','Shangxinjie (L6), salida 2']],
+ tip:'Funciona con número de turno: si hay cola, coged número y dad una vuelta.'},
+bxj:{n:'Baixiangju',s:'Baixiangju',en:'Baixiangju',zh:'白象居',py:'Báixiàngjū',ll:[29.5585,106.5858],st:'opt',
+ w:'Bloque de viviendas pegado a la ladera, sin ascensor y con accesos por puentes desde la calle; sale en películas. Está junto a la estación norte del teleférico.',
+ f:[['Precio','Gratis']],
+ tip:'La infografía dice que lo atraviesa un tren: eso es Liziba, no este.'},
+eling:{n:'Eling No.2 Factory',s:'Eling No.2',en:'Eling No.2 Factory Chongqing',zh:'鹅岭二厂文创公园',zs:'鹅岭二厂',py:'Élǐng èr chǎng',ll:[29.5513,106.5385],st:'opt',
+ w:'Una antigua imprenta convertida en parque creativo: murales, cafés, tiendas y azoteas con vistas a los dos ríos.',
+ f:[['Precio','Gratis; alguna azotea, ~¥20'],['Taxi','~15 min desde el hotel'],['Metro','Eling (L1) y cuesta arriba']],
+ tip:'Si os apetece verde, el parque de Eling (鹅岭公园) está a 10 min a pie. Las infografías llaman a los dos “Egongyan Park”.'},
+lzb:{n:'Liziba',s:'Liziba',en:'Liziba Monorail Viewing Platform',zh:'李子坝轻轨穿楼观景平台',zs:'李子坝观景平台',py:'Lǐzǐbà',ll:[29.5535,106.5340],st:'opt',
+ w:'El monorraíl de la línea 2 entra por la planta 6 de un bloque de viviendas y sale por el otro lado. Hay un mirador gratis justo enfrente.',
+ f:[['Precio','Gratis'],['Horario','~06:30–23:00'],['Metro','Liziba (L2), salida 2 y 200 m cuesta abajo']],
+ tip:'Fuera de hora punta pasa un tren cada ~8 min: quedaos a ver dos o tres. Luego subíos: el tramo de la L2 junto al río también merece.'},
+gyq:{n:'Guanyinqiao',s:'Guanyinqiao',en:'Guanyinqiao Pedestrian Street',zh:'观音桥步行街',zs:'观音桥',py:'Guānyīnqiáo',ll:[29.5758,106.5312],st:'opt',
+ w:'Pese al nombre, no es un puente: es el gran barrio comercial de Jiangbei, con calle peatonal, pantallas, centros comerciales y una food street enorme.',
+ f:[['Precio','Gratis'],['Metro','Guanyinqiao (L3/L9)']],
+ tip:'Souvenirs que se comen: base de hotpot envasada y 麻花 (máhuā, trenzas fritas).'},
+lmh:{n:'Longmenhao',s:'Longmenhao',en:'Longmenhao Old Street',zh:'龙门浩老街',py:'Lóngménhào lǎojiē',ll:[29.5528,106.5932],st:'opt',
+ w:'La calle histórica restaurada de la orilla sur, con edificios de la época de los consulados y compañías extranjeras, cafés y miradores al Yangtsé.',
+ f:[['Precio','Gratis'],['Metro','Shangxinjie (L6), salida 2']],
+ tip:'Pegada a la estación sur del teleférico.'},
+xhl:{n:'Xiahaoli',s:'Xiahaoli',en:'Xiahaoli Old Street',zh:'下浩里',py:'Xiàhàolǐ',ll:[29.5500,106.5890],st:'opt',
+ w:'La continuación de Longmenhao, al otro lado del puente Dongshuimen: callejones que recrean la vida del Chongqing antiguo.',
+ f:[['Precio','Gratis']]},
+zl:{n:'Torre del reloj de Nanbin Road',s:'Torre del reloj',en:'Nanbin Road Bell Tower',zh:'南滨路钟楼',py:'Nánbīn lù zhōnglóu',ll:[29.5650,106.5985],st:'opt',
+ w:'La torre del reloj del paseo de la orilla sur (la “Zhonglou Square” de los vídeos), frente a la confluencia de los dos ríos, con Raffles City, Hongyadong y el Gran Teatro enfrente. De noche está iluminada.',
+ f:[['Precio','Gratis'],['Llegar','Taxi, DiDi o bus 375/373/338 desde Shangxinjie']],
+ tip:'Al lado: Changjiahui (长嘉汇) y la calle antigua de Danzishi.'},
+dzs:{n:'Danzishi Old Street',s:'Danzishi',en:'Danzishi Old Street',zh:'弹子石老街',py:'Dànzǐshí lǎojiē',ll:[29.5684,106.6004],st:'opt',
+ w:'Calle antigua reconstruida junto a la torre del reloj, con tiendas y restaurantes.',
+ f:[['Precio','Gratis'],['Horario','10:00–22:00']]},
+ns:{n:'Nanshan, mirador Yikeshu',s:'Nanshan',en:'Nanshan Yikeshu Viewing Platform',zh:'南山一棵树观景台',py:'Nánshān yì kē shù',ll:[29.5440,106.6150],st:'opt',
+ w:'Mirador en la montaña de Nanshan con la panorámica de toda la península y los dos ríos. Es el sitio para ver Chongqing de noche.',
+ f:[['Precio','~¥30'],['Horario','09:00–22:30, entrada hasta ~22:00'],['Llegar','Taxi, ~20–25 min desde Nanbin Road']],
+ tip:'Con niebla densa se ve poco. Para volver, pedid el DiDi antes de salir del mirador.'},
+cruise:{n:'Crucero nocturno de los Dos Ríos',en:'Chongqing Two Rivers Night Cruise',zh:'两江游',py:'Liǎngjiāng yóu',st:'opt',
+ w:'Barco de unos 45 min por el Yangtsé y el Jialing de noche, desde los muelles de Chaotianmen u Hongyadong. Alternativa a Nanshan si preferís ver la ciudad desde el agua.',
+ f:[['Precio','~¥138–198 según el barco'],['Salidas','~19:30–22:00, cada poco']]},
+sx:{n:'Museo de las Tres Gargantas',en:'Three Gorges Museum',zh:'重庆中国三峡博物馆',zs:'三峡博物馆',py:'Sānxiá bówùguǎn',st:'out',
+ w:'Gran museo sobre el río y la historia de Chongqing. Buen plan B si llueve el martes.',
+ f:[['Precio','Gratis con reserva previa'],['Horario','09:00–17:00, última entrada 16:30'],['Cierra','Lunes']]},
+hg:{n:'Huguang Guild Hall',en:'Huguang Guild Hall',zh:'湖广会馆',py:'Húguǎng huìguǎn',st:'out',
+ w:'Antiguas casas gremiales con patios y teatro. Bonito, pero de pago y prescindible con dos días.',
+ f:[['Precio','~¥30'],['Horario','09:00–18:00, venta hasta las 17:00']]},
+cqk:{n:'Ciqikou',en:'Ciqikou Ancient Town',zh:'磁器口古镇',py:'Cíqìkǒu',st:'out',
+ w:'Pueblo antiguo junto al Jialing, muy turístico, a unos 40 min al oeste. Es el “Magnetic Port” de los vídeos.'},
+zoo:{n:'Zoo de Chongqing',en:'Chongqing Zoo',zh:'重庆动物园',py:'Chóngqìng dòngwùyuán',st:'out',
+ w:'Tiene pandas gigantes. Está al suroeste, en la misma línea 2. Solo compensa si los pandas son prioridad: entonces, cambiaría por la mañana del martes.'},
+zzd:{n:'Zhazidong y Baigongguan',en:'Zhazidong Baigongguan',zh:'渣滓洞 · 白公馆',zs:'渣滓洞',py:'Zhāzǐdòng',st:'out',
+ w:'Antiguas prisiones convertidas en memoriales de la “ruta roja”. Lejos, al oeste, y con poca información en inglés.'}
+};
+/* traveller references from Trip.com Moments (links, rating out of 5, paraphrased tips) */
+const TC={
+ jfb:{tc:'https://us.trip.com/moments/poi-jiefangbei-pedestrian-street-10558680/',tr:'4,7',tv:'Para fotos con menos gente, tarde: hacia las 22:00–23:00. Cerca está el Guotai Art Center (国泰艺术中心), el edificio de vigas rojas y negras como palillos, más vistoso de noche.'},
+ sbt:{tc:'https://us.trip.com/moments/poi-shibati-56805075/',tr:'4,3',tv:'Mejor por la mañana, con menos gente. Desde aquí se va andando a Hongyadong y a Jiefangbei.'},
+ scl:{tc:'https://us.trip.com/moments/poi-mountain-city-alley-65963918/',tv:'Para ir siempre cuesta abajo: metro Qixinggang (salida 1), puerta de Tongyuanmen (通远门) y entrada por arriba. Lo más fotografiado son las ruinas de Ren’ai Tang (仁爱堂). Suele tener menos gente que Hongyadong.'},
+ hyd:{tc:'https://us.trip.com/moments/poi-hongya-cave-10558957/',tr:'4,6',tv:'En la planta 11 hay miradores públicos; la panorámica, desde el puente Qiansimen. Mejor llegar antes del anochecer para coger sitio, y entre semana si podéis.'},
+ qsm:{tc:'https://us.trip.com/moments/poi-qiansimen-bridge-31672376/',tv:'El puente se ilumina más tarde que Hongyadong y se apaga antes: según viajeros, se enciende hacia las 19:30–20:00 y se apaga hacia las 21:30–22:00. La mejor luz para fotos es la hora azul, unos 20 min después de la puesta de sol.'},
+ jtp:{tc:'https://us.trip.com/moments/poi-jiangbeizui-riverside-park-136173932/',tv:'Metro Grand Theatre (L6), salida 5, y bajad al río. Andando hacia la izquierda (mirando a Hongyadong) entran en la misma foto el puente Qiansimen y Hongyadong. Suele estar lleno, pero dicen que merece.'},
+ ctm:{tc:'https://us.trip.com/moments/poi-chaotianmen-square-78161/',tv:'El mirador de cristal de Raffles (The Crystal, plantas 47–50, unos 250 m) cuesta ~¥180–200 y conviene reservar. Se sube desde la planta baja del centro comercial; para el paseo exterior hay que dejarlo todo en taquilla y no se admiten palos de selfie. Con niebla o lluvia cierran tramos de cristal: miradlo ese mismo día.'},
+ cwn:{tc:'https://us.trip.com/moments/poi-yangtze-river-cableway-91483/',tr:'4,2',tv:'Aviso: cerrado por mantenimiento del 7 al 21 de diciembre (reabre en principio el 22, así que el 29 debería funcionar). Opiniones divididas: el viaje es corto, pero al anochecer es cuando más gusta.'},
+ cws:{tc:'https://us.trip.com/moments/poi-yangtze-river-cableway-91483/',tr:'4,2',tv:'Aviso: cerrado por mantenimiento del 7 al 21 de diciembre (reabre en principio el 22, así que el 29 debería funcionar). Opiniones divididas: el viaje es corto, pero al anochecer es cuando más gusta.'},
+ bxj:{tc:'https://us.trip.com/moments/poi-baixiangju-65666249/',tr:'4,5',tv:'Es un edificio habitado: en silencio y sin bloquear las escaleras. La foto del teleférico se saca desde el pasillo entre las torres 3 y 4, plantas 10–11. Metro Xiaoshizi (L1/L6), salida 7. La azotea parece cerrada últimamente.'},
+ eling:{tc:'https://us.trip.com/moments/poi-creative-industry-park-34303518/',tr:'4,4',tv:'Mejor antes de las 10 o después de las 16, por la luz. La azotea famosa es la de la película “I Belonged to You” (从你的全世界路过), con vistas a los dos ríos. Desde el metro Eling (L1, salida 2A), 10–15 min de cuesta suave.'},
+ lzb:{tc:'https://us.trip.com/moments/poi-liziba-monorail-through-building-observation-platform-90499682/',tr:'4,7',tv:'Con 20–45 min basta. De noche el edificio y las vías se iluminan.'},
+ gyq:{tc:'https://us.trip.com/moments/poi-guanyinqiao-pedestrian-street-10559506/',tr:'4,6',tv:'La foto típica es la pantalla gigante con el letrero “我在重庆” (Estoy en Chongqing). Muchos lo ven como el centro más local, frente a un Jiefangbei más turístico.'},
+ lmh:{tc:'https://us.trip.com/moments/poi-longmenhao-old-street-31662389/',tr:'4,5',tv:'Lo más recomendado: ir de tarde a noche y bajar desde el metro Shangxinjie por Longmenhao y Xiahaoli hasta Nanbin Road, todo cuesta abajo, en unas 3 h. Según viajeros, las luces de la ciudad se encienden hacia las 19:30. No os perdáis el “marco” (Mountain City Frame) que encuadra el puente Dongshuimen.'},
+ xhl:{tc:'https://us.trip.com/moments/poi-xiahao-old-street-31678830/',tr:'4,9',tv:'Más tranquila y local que Longmenhao. Recomiendan llegar poco antes del atardecer y quedarse a la hora azul: el puente Dongshuimen asoma entre tejados y al final de los callejones. Panorámica de la calle desde la terraza trasera de la librería Haoyue. Reabrió restaurada en 2022.'},
+ zl:{tc:'https://us.trip.com/moments/poi-nanbin-rd-94859/',tr:'4,7',tv:'Mejor de 17:00 a 20:00. En la plaza hay un marco circular de piedra para encuadrar Raffles City al otro lado del río. Sin metro cerca: bus 375, 373 o 338 desde Shangxinjie hasta la parada Nanbin Road Clock Tower.'},
+ dzs:{tc:'https://us.trip.com/moments/poi-changjiahui-shopping-park-36374740/',tr:'4,6',tv:'Abre de 10:00 a 22:00. Es una calle “vertical”, de varias alturas unidas por escaleras y ascensores, con Raffles City enfrente. Algunos encontraron tiendas cerradas por la poca afluencia.'},
+ ns:{tc:'https://us.trip.com/moments/poi-nanshan-a-tree-82324/',tr:'4,4',tv:'En invierno la niebla puede taparlo todo: un viajero cuenta que pagó, subió y no vio nada. Si está despejado, llegad una hora antes de la puesta de sol para coger sitio y llevad abrigo, que arriba sopla. Detrás del edificio hay un pabellón en la ladera con una vista más tranquila.'},
+ cruise:{tc:'https://us.trip.com/moments/poi-chongqing-two-rivers-night-tour-13228641/',tv:'Según viajeros: los clásicos (barcos Chaotian/Jiaoyun) salen de los muelles 1–3 de Hongyadong, ~¥168; los premium, de Chaotianmen, ~¥198. Salidas seguidas de ~19:40 a 22:00 y unos 45–60 min. A partir de las 21:00 hay menos gente. La versión barata: el ferry de ¥2 que cruza el río.'},
+ sx:{tc:'https://us.trip.com/moments/poi-three-gorges-museum-82328/',tv:'Gratis, pero con reserva previa (vale el número de pasaporte). De martes a domingo, 09:00–17:00, última entrada 16:30. Calculad 2–3 h.'},
+ hg:{tc:'https://us.trip.com/travel-guide/attraction/chongqing/chongqing-huguang-guild-hall-82101/',tr:'4,5',tv:'Entrada ~¥30; 09:00–18:00, con venta hasta las 17:00. Desde el puente Dongshuimen se ve el conjunto entero desde arriba.'},
+ cqk:{tc:'https://us.trip.com/moments/poi-ciqikou-town-82093/',tr:'4,6'},
+ zoo:{tc:'https://us.trip.com/moments/poi-chongqing-zoo-78160/',tr:'4,7'},
+ zzd:{tc:'https://us.trip.com/moments/poi-baigongguan-prison-80447/',tv:'Gratis con reserva nominal previa en la cuenta oficial de Hongyan (Red Crag) en WeChat; vale el pasaporte. Abre ~09:00–17:00 y dejan de entrar a las 16:30. Para los dos, 2–3 h.'}};
+for(const [k,v] of Object.entries(TC))Object.assign(PL[k],v);
+
+/* photo searches: the page cannot load images from other sites, so each place links out to real photos */
+const PQ={hotel:'Jiefangbei Chongqing',jfb:'Jiefangbei Chongqing',sbt:'Shibati Eighteen Steps Chongqing',scl:'Shancheng Lane Chongqing',hyd:'Hongyadong Chongqing night',qsm:'Qiansimen Bridge Hongyadong night',jtp:'Jiangbeizui riverside Hongyadong view',ctm:'Chaotianmen Raffles City Chongqing',cwn:'Yangtze River Cableway Chongqing',cws:'Yangtze River Cableway Chongqing',bxj:'Baixiangju Chongqing',eling:'Eling No.2 Factory Chongqing',lzb:'Liziba monorail through building Chongqing',gyq:'Guanyinqiao pedestrian street Chongqing',lmh:'Longmenhao Old Street Chongqing',xhl:'Xiahaoli Chongqing',zl:'Nanbin Road bell tower Chongqing',dzs:'Danzishi Old Street Chongqing',ns:'Nanshan Yikeshu viewing platform Chongqing night',cruise:'Chongqing two rivers night cruise',sx:'Three Gorges Museum Chongqing',hg:'Huguang Guild Hall Chongqing',cqk:'Ciqikou ancient town Chongqing',zoo:'Chongqing Zoo giant panda',zzd:'Zhazidong Chongqing'};
+
+/* hotel details are not in the published files: they are pasted once in Kit and kept only on this device */
+const HKEY='cq2.hotelLocal';
+const HOTEL_LOCAL=(()=>{try{const v=JSON.parse(localStorage.getItem(HKEY)||'null');return v&&typeof v==='object'?v:null}catch(e){return null}})();
+if(HOTEL_LOCAL){const {pq,...rest}=HOTEL_LOCAL;Object.assign(PL.hotel,rest);if(pq)PQ.hotel=pq;}
+function hotelBox(){
+ if(HOTEL_LOCAL)return `<p class="zh">${esc(PL.hotel.zh)}</p><p class="zh">${esc(PL.hotel.addr||'')}</p><p class="hnote">Guardado solo en este dispositivo. <button type="button" class="lnk" id="hdel">Quitar</button></p>`;
+ return `<div class="hset"><p>El nombre y la dirección del hotel no van en la web publicada. Pega aquí su código y se guardará solo en este dispositivo, también para la tarjeta del taxista.</p><textarea id="hcode" rows="3" placeholder="Código del hotel" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="herr" id="herr" hidden>Ese código no parece válido.</p><button type="button" class="btn pri" id="hsave">Guardar en este dispositivo</button></div>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target&&e.target.closest?e.target:null;if(!t)return;
+ if(t.closest('#hsave')){const raw=(document.getElementById('hcode').value||'').trim();let v=null;
+  try{v=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))}catch(err){}
+  const bad=document.getElementById('herr');
+  if(!v||typeof v!=='object'||Array.isArray(v)||!(v.zh||v.addr)){bad.hidden=false;return}
+  try{localStorage.setItem(HKEY,JSON.stringify(v))}catch(err){bad.textContent='No se ha podido guardar en este dispositivo.';bad.hidden=false;return}
+  location.reload()}
+ if(t.closest('#hdel')){try{localStorage.removeItem(HKEY)}catch(err){}location.reload()}
+});
+
+const photos=q=>`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`;
+const photosOf=id=>photos(PQ[id]||((PL[id].en||PL[id].n)+' Chongqing'));
+/* freely licensed photos from Wikimedia Commons, shipped with the page: PH = photo, PP = place -> photos */
+/*PH:start*/const PH={"p1": {"f": "img/p1.jpg", "w": 800, "h": 533, "a": "HoweyYuan", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Hongya_Cave_20240722.jpg", "t": "Hongya Cave 20240722.jpg", "y": "2024", "c": "Hongyadong de día, colgado sobre el Jialing"}, "p2": {"f": "img/p2.jpg", "w": 800, "h": 533, "a": "Jonashtand", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg", "t": "202308 Hongya Cave at night from Qiansimen Bridge.jpg", "y": "2023", "c": "Hongyadong de noche desde el puente Qiansimen"}, "p3": {"f": "img/p3.jpg", "w": 800, "h": 533, "a": "Qa003qa003", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Hongya_Cave_20180429_191223.jpg", "t": "Hongya Cave 20180429 191223.jpg", "y": "2018", "c": "Hongyadong al anochecer"}, "p4": {"f": "img/p4.jpg", "w": 800, "h": 533, "a": "Suicasmo", "l": "CC0", "lu": "https://creativecommons.org/publicdomain/zero/1.0/", "u": "https://commons.wikimedia.org/wiki/File:Qiansimen_Bridge_20260507-1.jpg", "t": "Qiansimen Bridge 20260507-1.jpg", "y": "2026", "c": "Hongyadong y el puente Qiansimen desde la otra orilla, de noche"}, "p5": {"f": "img/p5.jpg", "w": 800, "h": 533, "a": "DvTor8303", "l": "CC0", "lu": "https://creativecommons.org/publicdomain/zero/1.0/", "u": "https://commons.wikimedia.org/wiki/File:Qiansimen_Bridge_at_night_20251027.jpg", "t": "Qiansimen Bridge at night 20251027.jpg", "y": "2025", "c": "El puente Qiansimen iluminado"}, "p6": {"f": "img/p6.jpg", "w": 800, "h": 533, "a": "王桁霽", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Lifebuoys_and_Qiansimen_Bridge_%2812_May_2025%29.jpg", "t": "Lifebuoys and Qiansimen Bridge (12 May 2025).jpg", "y": "2025", "c": "El puente Qiansimen de día"}, "p8": {"f": "img/p8.jpg", "w": 800, "h": 533, "a": "重庆轨交18", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E6%9D%A5%E7%A6%8F%E5%A3%AB%E6%9C%9B%E5%90%91%E6%B1%9F%E5%8C%97%E5%98%B4.jpg", "t": "来福士望向江北嘴.jpg", "y": "", "c": "La orilla de Jiangbeizui vista desde Raffles City"}, "p9": {"f": "img/p9.jpg", "w": 800, "h": 533, "a": "メイド理世", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Chongqing%2C_January_22%2C_2024_%2811%29.jpg", "t": "Chongqing, January 22, 2024 (11).jpg", "y": "2024", "c": "Shibati, ya restaurado (2024)"}, "p11": {"f": "img/p11.jpg", "w": 800, "h": 533, "a": "rheins", "l": "CC BY 3.0", "lu": "https://creativecommons.org/licenses/by/3.0/", "u": "https://commons.wikimedia.org/wiki/File:%E5%8D%81%E5%85%AB%E6%A2%AF%E8%80%81%E8%A1%97_-_Old_Street_in_Shibati_Area_-_2015.04_-_panoramio.jpg", "t": "十八梯老街 - Old Street in Shibati Area - 2015.04 - panoramio.jpg", "y": "2015", "c": "Shibati en 2015, antes de la restauración"}, "p12": {"f": "img/p12.jpg", "w": 800, "h": 533, "a": "HoweyYuan", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Shancheng_Alley%2C_Chongqing.jpg", "t": "Shancheng Alley, Chongqing.jpg", "y": "2024", "c": "Shancheng Lane"}, "p13": {"f": "img/p13.jpg", "w": 800, "h": 533, "a": "HoweyYuan", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Jiefangbei_CBD_20240721.jpg", "t": "Jiefangbei CBD 20240721.jpg", "y": "2024", "c": "Jiefangbei de día"}, "p14": {"f": "img/p14.jpg", "w": 800, "h": 533, "a": "Baycrest", "l": "CC BY-SA 2.5", "lu": "https://creativecommons.org/licenses/by-sa/2.5/", "u": "https://commons.wikimedia.org/wiki/File:Jiefangbei_night.jpg", "t": "Jiefangbei night.jpg", "y": "2016", "c": "Jiefangbei de noche"}, "p16": {"f": "img/p16.jpg", "w": 800, "h": 533, "a": "Suicasmo", "l": "CC0", "lu": "https://creativecommons.org/publicdomain/zero/1.0/", "u": "https://commons.wikimedia.org/wiki/File:Raffles_City_Chongqing_20260507-1.jpg", "t": "Raffles City Chongqing 20260507-1.jpg", "y": "2026", "c": "Raffles City al anochecer"}, "p20": {"f": "img/p20.jpg", "w": 800, "h": 533, "a": "Limingqimonkey", "l": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0/", "u": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E5%B8%82%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%E4%BD%8D%E4%BA%8E%E5%8D%97%E5%B2%B8%E5%8C%BA%E9%BE%99%E9%97%A8%E6%B5%A9%E7%9A%84%E7%B4%A2%E9%81%93%E7%AB%99.JPG", "t": "重庆市长江索道位于南岸区龙门浩的索道站.JPG", "y": "2012", "c": "La estación sur del teleférico, en Longmenhao (2012, antes de restaurar la calle)"}, "p24": {"f": "img/p24.jpg", "w": 800, "h": 533, "a": "Chen Huang", "l": "CC BY 3.0", "lu": "https://creativecommons.org/licenses/by/3.0/", "u": "https://commons.wikimedia.org/wiki/File:%E9%B9%85%E5%B2%AD%E8%BF%9C%E7%9C%BA_-_View_from_Eling_Mountain_-_2016.03_-_panoramio.jpg", "t": "鹅岭远眺 - View from Eling Mountain - 2016.03 - panoramio.jpg", "y": "2016", "c": "La vista desde Eling, junto a la fábrica"}, "p25": {"f": "img/p25.jpg", "w": 800, "h": 533, "a": "Chen Huang", "l": "CC BY 3.0", "lu": "https://creativecommons.org/licenses/by/3.0/", "u": "https://commons.wikimedia.org/wiki/File:%E9%B9%85%E5%B2%AD%E5%85%AC%E5%9B%AD_-_Eling_Park_-_2016.03_-_panoramio.jpg", "t": "鹅岭公园 - Eling Park - 2016.03 - panoramio.jpg", "y": "2016", "c": "El parque de Eling, al lado de la fábrica"}, "p27": {"f": "img/p27.jpg", "w": 800, "h": 533, "a": "Qa003qa003", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Liziba_Station_20180430_162756.jpg", "t": "Liziba Station 20180430 162756.jpg", "y": "2018", "c": "Liziba: la estación dentro del edificio"}, "p28": {"f": "img/p28.jpg", "w": 800, "h": 533, "a": "David290", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png", "t": "李子坝站轻轨穿楼 0023.png", "y": "2019", "c": "Liziba: el tren entrando en el edificio"}, "p29": {"f": "img/p29.jpg", "w": 800, "h": 533, "a": "A Chinese ID", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Train_going_through_resident_building_in_Liziba_Station%2C_Aug_14_2016.jpg", "t": "Train going through resident building in Liziba Station, Aug 14 2016.jpg", "y": "2016", "c": "Liziba: el tren atravesando el bloque"}, "p30": {"f": "img/p30.jpg", "w": 800, "h": 533, "a": "Fxqf", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E8%A7%82%E9%9F%B3%E6%A1%A5.jpg", "t": "观音桥.jpg", "y": "2017", "c": "El monumento de la plaza de Guanyinqiao"}, "p32": {"f": "img/p32.jpg", "w": 800, "h": 533, "a": "木棉", "l": "CC BY 3.0", "lu": "https://creativecommons.org/licenses/by/3.0/", "u": "https://commons.wikimedia.org/wiki/File:%E8%A7%82%E9%9F%B3%E6%A1%A5%E6%A0%87%E5%BF%97%E6%80%A7%E5%BB%BA%E7%AD%91%EF%BC%8D%E6%9C%A8%E6%A3%89_-_panoramio.jpg", "t": "观音桥标志性建筑－木棉 - panoramio.jpg", "y": "", "c": "Guanyinqiao de noche"}, "p34": {"f": "img/p34.jpg", "w": 800, "h": 533, "a": "Nyx Ning", "l": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0/", "u": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86-%E6%9C%9D%E5%A4%A9%E9%97%A8%E4%B8%8A%E6%9C%9B%E5%8D%97%E5%B2%B8_-_panoramio.jpg", "t": "重庆-朝天门上望南岸 - panoramio.jpg", "y": "", "c": "La orilla sur (Nanbin Road) vista desde Chaotianmen"}, "p35": {"f": "img/p35.jpg", "w": 800, "h": 533, "a": "Xiumuzidiao", "l": "CC BY 4.0", "lu": "https://creativecommons.org/licenses/by/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E5%BC%B9%E5%AD%90%E7%9F%B3%E8%80%81%E8%A1%97.jpg", "t": "弹子石老街.jpg", "y": "2024", "c": "La entrada de Danzishi"}, "p36": {"f": "img/p36.jpg", "w": 800, "h": 533, "a": "HoweyYuan", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Danzishi_Street.jpg", "t": "Danzishi Street.jpg", "y": "2024", "c": "Las casas restauradas de Danzishi"}, "p37": {"f": "img/p37.jpg", "w": 800, "h": 533, "a": "夏枫水月", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E7%9C%BA%E6%9C%9B%E9%87%8D%E5%BA%86%E5%B8%82%E6%B8%9D%E4%B8%AD%E5%8C%BA%E5%A4%9C%E6%99%AF.jpg", "t": "眺望重庆市渝中区夜景.jpg", "y": "2019", "c": "Desde la orilla de Jiangbeizui: el puente Qiansimen y la península de noche"}, "p38": {"f": "img/p38.jpg", "w": 800, "h": 533, "a": "Maple Doctor", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Chongqing_Skyline_At_Night.png", "t": "Chongqing Skyline At Night.png", "y": "2025", "c": "Hongyadong y el puente Qiansimen de noche, con los barcos del crucero"}, "p42": {"f": "img/p42.jpg", "w": 800, "h": 533, "a": "Zhangzhugang", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Chongqing_Zhongguo_Sanxia_Bowuguan_2014.04.21_11-11-06.jpg", "t": "Chongqing Zhongguo Sanxia Bowuguan 2014.04.21 11-11-06.jpg", "y": "2014", "c": "Museo de las Tres Gargantas"}, "p44": {"f": "img/p44.jpg", "w": 800, "h": 533, "a": "Willi Weasel", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Street_in_the_Old_Town_of_Ciqikou.jpg", "t": "Street in the Old Town of Ciqikou.jpg", "y": "2024", "c": "Una calle de Ciqikou"}, "p45": {"f": "img/p45.jpg", "w": 800, "h": 533, "a": "Xiumuzidiao", "l": "CC BY 4.0", "lu": "https://creativecommons.org/licenses/by/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E7%A3%81%E5%99%A8%E5%8F%A3%E5%8F%A4%E9%95%87-%E8%BF%8E%E9%BE%99%E9%97%A8.jpg", "t": "磁器口古镇-迎龙门.jpg", "y": "2024", "c": "La puerta de Ciqikou (Yinglongmen)"}, "p48": {"f": "img/p48.jpg", "w": 800, "h": 533, "a": "TarnishedPath", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Giant_Panda_at_Chongqing_Zoo_image_2.jpg", "t": "Giant Panda at Chongqing Zoo image 2.jpg", "y": "2025", "c": "Panda gigante en el zoo de Chongqing"}, "p50": {"f": "img/p50.jpg", "w": 800, "h": 533, "a": "虹色分子", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E6%B8%A3%E6%BB%93%E6%B4%9E%E9%9B%86%E4%B8%AD%E7%87%9F.jpg", "t": "渣滓洞集中營.jpg", "y": "2023", "c": "Zhazidong"}, "p60": {"f": "img/p60.jpg", "w": 800, "h": 533, "a": "Oliver Ren", "l": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0/", "u": "https://commons.wikimedia.org/wiki/File:SkylineOfChongqing.jpg", "t": "SkylineOfChongqing.jpg", "y": "2010", "c": "La península desde Nanshan, de día (2010: hoy hay más rascacielos)"}, "p62": {"f": "img/p62.jpg", "w": 800, "h": 533, "a": "HoweyYuan", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Dongshuimen_Yangtze_River_Bridge_with_Huguang_Huiguan.jpg", "t": "Dongshuimen Yangtze River Bridge with Huguang Huiguan.jpg", "y": "2024", "c": "Los tejados del Huguang Huiguan con el puente Dongshuimen detrás"}, "p63": {"f": "img/p63.jpg", "w": 800, "h": 533, "a": "源義信", "l": "CC BY 4.0", "lu": "https://creativecommons.org/licenses/by/4.0/", "u": "https://commons.wikimedia.org/wiki/File:2023-06-23_%E9%87%8D%E6%85%B6%E6%B9%96%E5%BB%A3%E6%9C%83%E9%A4%A8_01.jpg", "t": "2023-06-23 重慶湖廣會館 01.jpg", "y": "2023", "c": "El Huguang Huiguan sobre el Yangtsé"}, "p65": {"f": "img/p65.jpg", "w": 800, "h": 533, "a": "不秋齋主人", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E6%B9%96%E5%B9%BF%E4%BC%9A%E9%A6%86%E6%88%8F%E6%A5%BC.jpg", "t": "重庆湖广会馆戏楼.jpg", "y": "2018", "c": "El patio del teatro del Huguang Huiguan"}, "p67": {"f": "img/p67.jpg", "w": 800, "h": 533, "a": "Qa003qa003", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Chongqing_Changjiang_Cableway_20180430_114902.jpg", "t": "Chongqing Changjiang Cableway 20180430 114902.jpg", "y": "2018", "c": "La vista desde dentro de la cabina"}, "p68": {"f": "img/p68.jpg", "w": 800, "h": 533, "a": "Chen Hualin (Harveychl)", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:A_aerial_tramway_across_Yangtse_river_in_Chongqing_CBD_Photo_by_Chen_Hualin_.jpeg", "t": "A aerial tramway across Yangtse river in Chongqing CBD Photo by Chen Hualin .jpeg", "y": "2019", "c": "Una cabina del teleférico del Yangtsé"}, "p69": {"f": "img/p69.jpg", "w": 800, "h": 533, "a": "Liziyuan0216", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:An_aerial_tramway.jpg", "t": "An aerial tramway.jpg", "y": "2021", "c": "El teleférico cruzando, con la orilla sur detrás"}, "p70": {"f": "img/p70.jpg", "w": 800, "h": 533, "a": "Limingqimonkey", "l": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0/", "u": "https://commons.wikimedia.org/wiki/File:%E4%BB%8E%E5%8D%97%E5%B2%B8%E5%8C%BA%E9%81%A5%E6%9C%9B%E9%87%8D%E5%BA%86%E6%B8%9D%E4%B8%AD%E5%8D%8A%E5%B2%9B.JPG", "t": "从南岸区遥望重庆渝中半岛.JPG", "y": "", "c": "La península desde la orilla sur, junto al teleférico"}, "p71": {"f": "img/p71.jpg", "w": 800, "h": 533, "a": "HoweyYuan", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Nanbin_Road_Bell_Tower.jpg", "t": "Nanbin Road Bell Tower.jpg", "y": "2024", "c": "La torre del reloj de Nanbin Road"}, "p72": {"f": "img/p72.jpg", "w": 800, "h": 533, "a": "虹色分子", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E6%BF%B1%E8%B7%AF%E9%90%98%E6%A8%93.jpg", "t": "南濱路鐘樓.jpg", "y": "2023", "c": "La plaza de la torre del reloj, con Raffles City al otro lado del río"}, "p73": {"f": "img/p73.jpg", "w": 800, "h": 533, "a": "重庆轨交18", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E6%BB%A8%E8%B7%AF.jpg", "t": "南滨路.jpg", "y": "2024", "c": "Nanbin Road desde lo alto: la torre del reloj, abajo en el centro"}, "p80": {"f": "img/p80.jpg", "w": 800, "h": 533, "a": "Marym1718", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:View_of_Dongshuimen_bridge_from_Baixiang_Ju_Chongqing.jpg", "t": "View of Dongshuimen bridge from Baixiang Ju Chongqing.jpg", "y": "2025", "c": "Desde los pasillos de Baixiangju: el puente Dongshuimen sobre el Yangtsé"}, "p81": {"f": "img/p81.jpg", "w": 800, "h": 533, "a": "Marym1718", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:Dongshuimen_Bridge_Chongqing.jpg", "t": "Dongshuimen Bridge Chongqing.jpg", "y": "2025", "c": "El puente Dongshuimen y los cables del teleférico, desde lo alto de la orilla norte"}, "p82": {"f": "img/p82.jpg", "w": 800, "h": 533, "a": "重庆轨交18", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "u": "https://commons.wikimedia.org/wiki/File:%E7%99%BD%E8%B1%A1%E8%A1%97.jpg", "t": "白象街.jpg", "y": "2020", "c": "Baixiang Street (白象街), la calle histórica de al lado (2020)"}};
+const PP={"hyd": ["p2", "p1", "p3"], "qsm": ["p5", "p6"], "jtp": ["p37", "p4", "p38", "p8"], "sbt": ["p9", "p11"], "scl": ["p12"], "jfb": ["p14", "p13"], "ctm": ["p16"], "cwn": ["p68", "p69", "p67"], "cws": ["p20", "p68", "p70"], "lmh": ["p70", "p20"], "eling": ["p24", "p25"], "lzb": ["p28", "p29", "p27"], "gyq": ["p30", "p32"], "zl": ["p72", "p71", "p73", "p34"], "dzs": ["p35", "p36"], "ns": ["p60"], "cruise": ["p38"], "sx": ["p42"], "hg": ["p62", "p63", "p65"], "cqk": ["p44", "p45"], "zoo": ["p48"], "zzd": ["p50"], "bxj": ["p80", "p81", "p82"]};/*PH:end*/
+const licA=p=>p.lu?`<a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.l)}</a>`:esc(p.l);
+const credit=p=>`Foto: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.a||'autor sin nombre')}</a>${p.y?' ('+esc(p.y)+')':''}, ${licA(p)}, recortada`;
+function gallery(id){const ks=PP[id]||[];if(!ks.length)return '';
+ return `<div class="gal"><div class="gtrack" tabindex="0" aria-label="Fotos de ${esc(PL[id].n)}">${ks.map(k=>{const p=PH[k];return `<figure class="gi"><img src="${esc(p.f)}" alt="${esc(p.c||PL[id].n)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"><figcaption>${p.c?esc(p.c)+'. ':''}${credit(p)}</figcaption></figure>`}).join('')}</div>${ks.length>1?`<div class="gnav"><button class="gb" data-gal="-1" aria-label="Foto anterior">‹</button><button class="gb" data-gal="1" aria-label="Foto siguiente">›</button></div>`:''}</div>`}
+
+/* ---------- plan ---------- */
+const DAYS=[
+{id:'d1',tab:'Lun 28',sub:'Llegada',title:'Llegada y Hongyadong de noche',
+ sum:'Día suave para el jet lag: todo a pie desde el hotel salvo el taxi del aeropuerto. Por la noche, lo más famoso: Hongyadong encendido y la vista desde la otra orilla.',
+ facts:['Anochece ~18:05','8–12 °C'],
+ items:[
+  {t:'08:00',p:'ckg',ic:'plane',h:'Aterrizaje en Chongqing',d:'Inmigración y maletas: contad una hora. Llevad a mano la dirección del hotel para la tarjeta de llegada.'},
+  {mv:'taxi',d:'Taxi o DiDi, ~40 min con la hora punta, ~¥55–75'},
+  {t:'10:30',p:'hotel',ic:'bed',h:'Dejar las maletas',d:'Consigna gratis; el check-in suele ser a partir de las 14:00.'},
+  {mv:'walk',d:'A pie, 2–5 min'},
+  {t:'11:00',ic:'food',h:'Brunch de 小面',d:'Los fideos picantes del desayuno local, en cualquier local de barrio. Con menos picante: 豌杂面.'},
+  {t:'11:45',p:'jfb',h:'Jiefangbei y Bayi Road',d:'La plaza del monumento y, pegada, la calle de snacks. Sin prisa.'},
+  {ch:'d1pm',t:'13:30',q:'Primera tarde',opts:[
+   {k:'a',l:'Siesta corta',rec:true,why:'Habréis dormido poco en el avión: una siesta de dos horas como mucho os deja enteros para la noche.',items:[
+    {t:'14:00',p:'hotel',ic:'bed',h:'Check-in y siesta',d:'Con alarma: más de dos horas os descoloca la noche.'},
+    {mv:'walk',d:'A pie, 5 min'},
+    {t:'16:15',p:'sbt',h:'Shibati',d:'La escalinata restaurada del Chongqing antiguo. Empezad arriba y bajad.'}]},
+   {k:'b',l:'Sin parar',why:'Aprovecháis la luz con los callejones y descansáis justo antes de la noche.',items:[
+    {mv:'walk',d:'A pie, 5 min'},
+    {t:'13:30',p:'sbt',h:'Shibati',d:'La escalinata restaurada del Chongqing antiguo. Empezad arriba y bajad.'},
+    {mv:'walk',d:'A pie, ~10 min'},
+    {t:'14:30',p:'scl',h:'Shancheng Lane',d:'Callejón colgado sobre el Yangtsé, con casas viejas, cafés y miradores.'},
+    {mv:'taxi',d:'Taxi corto o a pie, 10–20 min'},
+    {t:'16:00',p:'hotel',ic:'bed',h:'Check-in y descanso',d:'Una hora tumbados antes de salir.'}]}]},
+  {mv:'walk',d:'A pie, ~15 min'},
+  {t:'17:30',p:'hyd',h:'Hongyadong',d:'Entrad por arriba, a nivel de calle, y bajad planta a planta. Las luces se encienden hacia las 18:00–18:30.'},
+  {mv:'walk',d:'A pie, 5 min hasta el puente'},
+  {t:'18:45',p:'qsm',h:'Cruzar el puente Qiansimen',d:'Desde aquí sale la foto clásica de Hongyadong encendido. Cruzadlo entero, unos 15 min.'},
+  {mv:'walk',d:'Bajando a la orilla, 5–10 min'},
+  {t:'19:15',p:'jtp',h:'Jiangtan Park',d:'La vista de frente de Hongyadong y la península iluminada, junto al Gran Teatro.'},
+  {mv:'metro',d:'Metro L6 de Grand Theater a Xiaoshizi, una parada (o taxi)'},
+  {t:'20:15',ic:'food',h:'Primer hotpot',d:'Cerca del hotel. Pedid 鸳鸯锅, la olla mitad picante y mitad suave; la chuleta está en Comer.'},
+  {t:'22:00',p:'hotel',ic:'bed',h:'Al hotel',d:'Jiefangbei encendido desde la habitación.'}],
+ planB:['Si llueve: Hongyadong está casi todo cubierto y Jiefangbei tiene centros comerciales conectados, así que el día aguanta.','Con niebla, Hongyadong de cerca luce igual; desde la otra orilla se ve más difuso, pero merece la pena cruzar.'],
+ ojo:['Es lunes: los museos cierran, y por eso este día va de calles y vistas.','Del puente al parque hay escaleras: calzado cómodo.']},
+{id:'d2',tab:'Mar 29',sub:'Día completo',title:'Monorraíl, Guanyinqiao y la orilla sur',
+ sum:'Mañana tranquila al oeste (la fábrica de Eling y el tren que atraviesa un edificio), comida en Guanyinqiao y la tarde-noche en la orilla sur: Longmenhao, Nanshan, la torre del reloj y el teleférico.',
+ facts:['Anochece ~18:05','Teleférico hasta las 21:00'],
+ items:[
+  {t:'09:30',ic:'food',h:'Desayuno sin prisa',d:'El jet lag pesa por la mañana. 抄手 (wantanes) o 小面.'},
+  {mv:'taxi',d:'Taxi, ~15 min (o metro L1 hasta Eling y cuesta arriba)'},
+  {t:'10:15',p:'eling',h:'Eling No.2 Factory',d:'Una antigua imprenta convertida en parque creativo, con azoteas sobre los dos ríos.'},
+  {mv:'walk',d:'A pie, ~15 min, todo cuesta abajo'},
+  {t:'11:30',p:'lzb',h:'Liziba',d:'El monorraíl de la línea 2 atravesando un bloque de viviendas. Mirador gratis enfrente; esperad dos o tres trenes.'},
+  {mv:'metro',d:'L2 una parada hasta Niujiaotuo y L3 dos paradas, ~20 min'},
+  {t:'12:30',p:'gyq',h:'Guanyinqiao',d:'Comer y pasear. Pese al nombre no es un puente: es el gran barrio comercial de Jiangbei, con una food street enorme.'},
+  {mv:'taxi',d:'Taxi al hotel, ~20 min'},
+  {t:'14:15',p:'hotel',ic:'bed',h:'Descanso',d:'Una hora en el hotel: la noche es larga.'},
+  {ch:'d2pm',t:'15:30',q:'Orilla sur: ¿el teleférico a la vuelta o a la ida?',opts:[
+   {k:'b',l:'A la vuelta, de noche',rec:true,why:'Cruzáis de sur a norte con la península encendida delante, desde la estación con menos cola. Como en invierno cierra a las 21:00, se cruza antes de cenar.',items:[
+    {mv:'metro',d:'A pie a Xiaoshizi (10 min) y L6 una parada hasta Shangxinjie'},
+    {t:'15:50',p:'lmh',h:'Longmenhao',d:'La calle histórica restaurada de la orilla sur, con edificios de la época de los consulados extranjeros.'},
+    {mv:'walk',d:'A pie, 5 min'},
+    {t:'16:30',p:'xhl',h:'Xiahaoli',d:'Su continuación, al otro lado del puente Dongshuimen.'},
+    {mv:'taxi',d:'Taxi montaña arriba, ~20 min'},
+    {t:'17:20',p:'ns',h:'Nanshan, mirador Yikeshu',d:'Llegáis con luz, veis el atardecer y cómo se va encendiendo la ciudad.'},
+    {mv:'taxi',d:'Taxi, ~25 min'},
+    {t:'19:00',p:'zl',h:'Torre del reloj',d:'En Nanbin Road, frente a la confluencia de los dos ríos, con Raffles City enfrente.'},
+    {mv:'taxi',d:'Taxi, ~10 min'},
+    {t:'19:30',p:'cws',ic:'cable',h:'Teleférico, de sur a norte',d:'Con la península ya encendida. Comprad solo ida; en invierno cierra a las 21:00. Si hay demasiada cola, la L6 desde Shangxinjie os deja en Xiaoshizi en una parada.'},
+    {mv:'walk',d:'A pie, ~10 min'},
+    {t:'20:00',ic:'food',h:'Cena cerca del hotel',d:'Hotpot o 烤鱼 (pescado a la brasa) por Jiefangbei o Bayi Road (八一好吃街).'},
+    {t:'21:30',p:'hotel',ic:'bed',h:'Al hotel'}]},
+   {k:'a',l:'A la ida, de día',why:'Sin mirar el reloj del cierre: cruzáis a media tarde desde al lado del hotel y volvéis en taxi desde Nanshan.',items:[
+    {mv:'walk',d:'A pie hasta Xinhua Road, 10–15 min'},
+    {t:'15:45',p:'cwn',ic:'cable',h:'Teleférico, de norte a sur',d:'Comprad solo ida. Justo al lado está Baixiangju (白象居).'},
+    {t:'16:15',p:'lmh',h:'Longmenhao',d:'El teleférico os deja en la puerta.'},
+    {mv:'walk',d:'A pie, 5 min'},
+    {t:'17:00',p:'xhl',h:'Xiahaoli',d:'Su continuación, al otro lado del puente Dongshuimen.'},
+    {mv:'walk',d:'Paseo por Nanbin Road junto al río, ~30 min (o taxi, 10)'},
+    {t:'17:45',p:'zl',h:'Torre del reloj',d:'El atardecer frente a la confluencia, con la ciudad encendiéndose.'},
+    {t:'18:30',ic:'food',h:'Cena en la zona',d:'Hotpot o 烤鱼 con vistas.'},
+    {mv:'taxi',d:'Taxi, ~25 min'},
+    {t:'20:00',p:'ns',h:'Nanshan, mirador Yikeshu',d:'La vista nocturna completa. Según viajeros, entre semana algunos edificios apagan hacia las 21:30.'},
+    {mv:'taxi',d:'Taxi o DiDi al hotel, ~30 min'},
+    {t:'21:30',p:'hotel',ic:'bed',h:'Al hotel'}]}]}],
+ planB:['Con niebla densa (desde la habitación no se ve la otra orilla), Nanshan no compensa: quedaos en Nanbin Road o cambiadlo por el crucero nocturno de los Dos Ríos, ~¥138–198 y 45–60 min, que sale por la noche de Chaotianmen y Hongyadong.','Si llueve por la mañana: el Museo de las Tres Gargantas en lugar de Eling (gratis con reserva previa; el martes abre).'],
+ ojo:['Nanbin Road no tiene metro cerca: taxi o DiDi.','Para un rato de compras, Guanyinqiao es el sitio; Jiefangbei, más de marcas.']},
+{id:'d3',tab:'Mié 30',sub:'Salida',title:'Salida hacia Chiang Mai',
+ sum:'Día de tránsito: Chongqing, Bangkok y Chiang Mai, donde llegáis a las 17:40. Lo único importante es salir con margen.',
+ facts:['Check-out 12:00'],
+ items:[
+  {ch:'d3',t:'',q:'¿A qué hora sale el vuelo de Chongqing?',opts:[
+   {k:'a',l:'Por la mañana',why:'Solo desayunar y salir con margen.',items:[
+    {t:'3 h antes',p:'hotel',ic:'bed',h:'Check-out',d:'Si sale muy temprano, desayunad en el aeropuerto.'},
+    {mv:'taxi',d:'Taxi o DiDi, 40–50 min; la hora punta va de 7:30 a 9:30'},
+    {t:'2½ h antes',p:'ckg',ic:'plane',h:'Aeropuerto, T3',d:'Vuelo internacional: con 2,5–3 h de margen vais bien.'}]},
+   {k:'b',l:'A mediodía o más tarde',why:'Da para un paseo temprano por la punta de la península, vacía a esa hora.',items:[
+    {t:'08:00',p:'ctm',h:'Chaotianmen',d:'Donde se juntan el Jialing y el Yangtsé, al pie de Raffles City. Unos 20 min a pie.'},
+    {t:'09:00',ic:'food',h:'Último 小面',d:'Desayuno de despedida.'},
+    {t:'3 h antes',p:'hotel',ic:'bed',h:'Check-out',d:'Como muy tarde a las 12:00.'},
+    {mv:'taxi',d:'Taxi o DiDi, ~40 min'},
+    {t:'2½ h antes',p:'ckg',ic:'plane',h:'Aeropuerto, T3',d:'Vuelo internacional: con 2,5–3 h de margen vais bien.'}]}]},
+  {t:'17:40',ic:'plane',h:'Llegada a Chiang Mai',d:'Vía Bangkok.'}],
+ planB:[],
+ ojo:['Si el vuelo es por la tarde, tras el check-out la consigna del hotel os guarda las maletas.']}
+];
+const FAV=[{ids:['jtp'],l:'Jiangtan Park'},{ids:['gyq'],l:'Guanyinqiao'},{ids:['ns'],l:'Nanshan'},{ids:['lmh'],l:'Longmenhao'},{ids:['cws','cwn'],l:'Teleférico'},{ids:['zl'],l:'Torre del reloj'}];
+
+/* ---------- infographics triage ---------- */
+const VID=[
+ {g:'Ruta día 1',c:'#2e7d32',rows:[['1','Jiefangbei','jfb','opt',''],['2','Shancheng Trail','scl','opt','Entra si elegís la tarde “sin parar” del lunes.'],['3','Eighteen Ladders','sbt','opt','Es Shibati.'],['4','Baixiangju','bxj','opt','Junto al teleférico norte.'],['5','Huguang Guild Hall','hg','out','De pago y prescindible con dos días.'],['6','Laifushi','ctm','opt','Es Raffles City; se ve entera desde la torre del reloj.'],['7','Hongya Cave','hyd','opt',''],['8','Grand Theatre (Machine Hall)','jtp','opt','El Gran Teatro de Jiangbeizui, junto a Jiangtan Park.']]},
+ {g:'Ruta día 2',c:'#1d4fd8',rows:[['1–2','Egongyan Park (dos veces)','eling','opt','Nombre mal traducido: son el parque de Eling y Eling No.2 Factory.'],['3','Liziba Station','lzb','opt',''],['4','People’s Great Hall',null,'out','Edificio monumental; no compensa el desvío.','人民大礼堂'],['5','Three Gorges Museum','sx','out','Plan B si llueve el martes; cierra los lunes.'],['6','Beicang Cultural and Creative Street',null,'out','Parecido a Eling No.2: con uno basta.','北仓文创街区'],['7','Guanyin Bridge','gyq','opt','No es un puente: es el barrio de Guanyinqiao.']]},
+ {g:'Ruta día 3',c:'#5b2bd6',rows:[['1','Liangjiang Xiaodu (barco)',null,'out','Cruzáis el río en teleférico.','两江小渡'],['2','Danzishi Old Street','dzs','opt','Al lado de la torre del reloj.'],['3','Zhonglou Square','zl','opt','Es la torre del reloj de Nanbin Road.'],['4','Xiahaoli Old Street','xhl','opt',''],['5','Longmenhao Old Street','lmh','opt',''],['6','Nanbin Road','zl','opt','El paseo junto al río entre Longmenhao y la torre del reloj.']]},
+ {g:'Ruta día 4',c:'#d6246e',note:'Toda al oeste y suroeste, lejos del centro: da para un día entero que no tenéis.',rows:[['1','Chongqing Zoo','zoo','out','Pandas. Si son imprescindibles, cambiad la mañana del martes: está en la misma línea 2.'],['2','Traffic Teahouse',null,'out','Casa de té antigua en Huangjueping, al oeste.','交通茶馆'],['3','Tiji No.1 Street',null,'out','En la misma zona oeste.'],['4','“Chaotianmen Cave”','zzd','out','Nombre confuso: por el contexto parece Zhazidong, de la “ruta roja”.'],['5','Baigongguan','zzd','out','Junto al anterior.'],['6','Magnetic Port','cqk','out','Es Ciqikou.']]},
+ {g:'Las 4 rutas de “First Trip”',c:'#22406e',rows:[['1','Classic Chongqing Night',null,'plan','Es, más o menos, la tarde y la noche del lunes.'],['2','Mountain City Walk',null,'plan','Repartida: el martes por la mañana (Eling, Liziba) y el lunes por la tarde (Shibati, Shancheng).'],['3','River & Skyline',null,'plan','Es la tarde y la noche del martes.'],['4','Local Chongqing',null,'plan','Es la comida del martes en Guanyinqiao.']]}
+];
+const VIDNOTE='La tabla de “10 Chongqing Sights” ya está cubierta arriba: todo entra en el plan salvo Ciqikou (fuera, lejos) y Chaotianmen (si sobra tiempo).';
+
+/* ---------- food ---------- */
+const FOOD=[
+ ['火锅','huǒguō','Hotpot',3,'El plato de Chongqing: caldo de sebo con chile y pimienta de Sichuan donde cocéis todo. Pedid 鸳鸯锅 (yuānyāng guō), mitad picante y mitad suave. Lo clásico es 毛肚 (máodǔ, librillo de ternera, 10–15 segundos) y 鸭肠 (yācháng, tripa de pato), mojado en 油碟: aceite de sésamo con ajo.'],
+ ['重庆小面','Chóngqìng xiǎomiàn','Fideos de Chongqing',2,'Fideos con aceite de chile y pimienta de Sichuan: el desayuno local, en cualquier local de barrio.'],
+ ['豌杂面','wānzá miàn','Fideos con guisantes',1,'Con guisantes y carne picada: la versión menos picante.'],
+ ['抄手','chāoshǒu','Wantanes',1,'红油抄手 (hóngyóu) en aceite de chile o 清汤抄手 (qīngtāng) en caldo suave.'],
+ ['酸辣粉','suānlà fěn','Fideos agripicantes',2,'Fideos de boniato en caldo ácido y picante; snack de calle.'],
+ ['烤鱼','kǎoyú','Pescado a la brasa',2,'Pescado entero a la brasa, servido en bandeja con caldo y verduras. Para compartir.'],
+ ['辣子鸡','làzi jī','Pollo entre chiles',3,'Trocitos de pollo frito escondidos en una montaña de chile seco.'],
+ ['串串','chuànchuàn','Brochetas de hotpot',2,'Hotpot en palitos: cocéis las brochetas y se paga por palito.'],
+ ['冰粉','bīngfěn','Gelatina fría',0,'Postre con sirope de azúcar moreno: apaga el picante.'],
+ ['红糖糍粑','hóngtáng cíbā','Pastelitos de arroz',0,'Arroz glutinoso frito con sirope de azúcar moreno.']
+];
+const PHR=[['微辣','wēi là','Poco picante'],['不要辣','bú yào là','Sin picante'],['鸳鸯锅','yuānyāng guō','Olla mitad picante, mitad suave'],['不要香菜','bú yào xiāngcài','Sin cilantro'],['两个人','liǎng gè rén','Somos dos'],['买单','mǎidān','La cuenta, por favor'],['多少钱？','duōshao qián?','¿Cuánto es?'],['洗手间在哪里？','xǐshǒujiān zài nǎlǐ?','¿Dónde está el baño?'],['可以刷卡吗？','kěyǐ shuā kǎ ma?','¿Se puede pagar con tarjeta?'],['谢谢','xièxie','Gracias']];
+
+/* ---------- kit ---------- */
+const KIT=[
+ {h:'Hotel',hotel:true,b:['A 4 min del metro Jiaochangkou (L1/L2), en plena calle peatonal.','Consigna gratis; check-out a las 12:00.']},
+ {h:'Llegada al aeropuerto (T3)',b:['Taxi: parada oficial en la planta 1 del edificio de aparcamiento de la T3, abierta 24 h; o DiDi. ~40 min y ~¥55–75.','Metro: L10, transbordo en Hongtudi a la L6 hasta Xiaoshizi; ~1 h y ¥7–11. Con maletas y en hora punta, mejor taxi.']},
+ {h:'Visado',b:['Con pasaporte español ordinario se entra sin visado para estancias de hasta 30 días; la exención está prorrogada hasta el 31/12/2026, así que el 28–30 de diciembre entra.','En inmigración pueden preguntar por el hotel y el vuelo de salida: llevadlos a mano.','Si alguien viaja con otro pasaporte, comprobadlo aparte.']},
+ {h:'Internet',b:['Con roaming o una eSIM extranjera, Google, WhatsApp e Instagram suelen funcionar porque la conexión sale por fuera de China. Con el Wi-Fi del hotel, no.','Esta app vive en claude.ai: abridla con datos móviles, y haced capturas antes por si acaso.']},
+ {h:'Pagar',b:['Alipay (支付宝) y WeChat Pay (微信支付) aceptan tarjetas extranjeras y sirven para casi todo: tiendas, DiDi y metro.','Llevad algo de efectivo para algún puesto.']},
+ {h:'Moverse',b:['Metro junto al hotel: Jiaochangkou (L1/L2, 4 min) y Xiaoshizi (L1/L6, ~10 min).','La L6 cruza a cada orilla en una parada: de Xiaoshizi a Shangxinjie (sur) y a Grand Theater (norte).','Taxi o DiDi por el centro: aprox. ¥10–30. Chongqing tiene muchos niveles: planificad por zonas, no por distancia en el mapa.']},
+ {h:'Clima',b:['Diciembre: 8–12 °C, humedad ~85 %, niebla frecuente y llovizna.','Amanece ~07:45 y anochece ~18:05.','Muchos interiores no tienen calefacción: capas, algo impermeable y calzado cómodo para escaleras.']},
+ {h:'Mapas y apps',b:['iPhone: Apple Maps funciona bien en China. Android: Amap (高德地图). Google Maps allí es poco fiable.','DiDi (滴滴) tiene app en inglés y también funciona dentro de Alipay.']},
+ {h:'Jet lag',b:['Vais hacia el este (+7 h): costará dormirse por la noche y despertarse por la mañana.','Por eso el plan arranca tarde y deja las vistas para la noche, cuando estaréis más despiertos.']},
+ {h:'Básicos',b:['Hora: China = España/Berlín + 7 h.','220 V; enchufes de clavija plana (A/I) y a veces redonda (C): adaptador universal.','Emergencias: policía 110, ambulancia 120, bomberos 119.']}
+];
+const SRC=[
+ ['Trip Moments: experiencias y fotos de viajeros en Chongqing (Trip.com)','https://us.trip.com/moments/destination-chongqing-158/'],
+ ['Teleférico: cierre por mantenimiento del 7 al 21 de diciembre y horario de invierno 08:00–21:00 (Trip.com)','https://us.trip.com/travel-guide/attraction/chongqing/yangtze-river-cableway-91483'],
+ ['Exención de visado para españoles hasta el 31/12/2026 (Consulado de España en Shanghái)','https://www.exteriores.gob.es/Consulados/shanghai/es/Comunicacion/Noticias/Paginas/Articulos/Ampliaci%C3%B3n-en-duracion-de-exencion-de-visado-chino.aspx'],
+ ['Teleférico del Yangtsé: horario oficial (Gobierno de Chongqing)','https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912630.html'],
+ ['Teleférico: precios y estación sur (Chinatripedia)','https://chinatripedia.com/?p=10310'],
+ ['Teleférico: dirección sur-norte y timos de la cola (China for Travelers)','https://chinafortravelers.com/guides/yangtze-cable-car-chongqing/'],
+ ['Hongyadong: hora de encendido (China Highlights)','https://www.chinahighlights.com/chongqing/attraction/hongya-cave.htm'],
+ ['Nanshan Yikeshu (Trip.com)','https://nz.trip.com/travel-guide/chongqing/nanshan-tree-viewing-platform-82324/'],
+ ['Jiangbeizui Jiangtan Park (CGTN)','https://news.cgtn.com/news/2024-07-20/Jialing-River-night-view-in-Chongqing-1voi9OcNH0s/share_amp.html'],
+ ['Torre del reloj de Nanbin Road (Trip.com)','https://us.trip.com/travel-guide/attraction/chongqing/nanbin-road-bell-tower-34304419/'],
+ ['Longmenhao y Xiahaoli (The Paper)','https://m.thepaper.cn/baijiahao_20606877'],
+ ['Liziba (China for Travelers)','https://chinafortravelers.com/guides/liziba-monorail-station/'],
+ ['Guanyinqiao (China Highlights)','https://www.chinahighlights.com/chongqing/shopping.htm'],
+ ['Crucero de los Dos Ríos (China Discovery)','https://chinadiscovery.com/chongqing/two-rivers-night-cruise.html'],
+ 
+ ['Clima en diciembre (Travel China Guide)','https://www.travelchinaguide.com/cityguides/chongqing/weather-december.htm'],
+ ['Aeropuerto al centro (East China Trip)','https://www.eastchinatrip.com/chongqing-jiangbei-airport-guide/'],
+ ['Línea 6 del metro (Wikipedia)','https://en.wikipedia.org/wiki/Line_6_(Chongqing_Rail_Transit)']
+];
+
+/* ---------- plan logic ---------- */
+function pick(c){const def=(c.opts.find(o=>o.rec)||c.opts[0]).k;const k=st.get('ch.'+c.ch,def);return c.opts.find(o=>o.k===k)||c.opts[0]}
+function flat(d){const out=[];for(const it of d.items){if(it.ch){const o=pick(it);out.push({choice:it,sel:o});o.items.forEach(x=>out.push(x))}else out.push(it)}return out}
+function index(){const ix={};for(const d of DAYS){let n=0;const seen=new Set();for(const it of flat(d)){if(!it.p||it.p==='hotel'||it.p==='ckg'||seen.has(it.p))continue;seen.add(it.p);n++;(ix[it.p]=ix[it.p]||[]).push({day:d.id,n,t:it.t})}}return ix}
+const isFav=id=>FAV.some(f=>f.ids.includes(id));
+let DAY=st.get('day','d1');
+
+function renderFav(){const ix=index();$('#favs').innerHTML=FAV.map(f=>{const id=f.ids.find(i=>ix[i]);const h=id&&ix[id][0];return `<button class="fav" data-go="${h?h.day+'|'+id:''}"><b>${esc(f.l)}</b><span>${h?esc(DL[h.day]+', '+h.t):'Sin hueco'}</span></button>`}).join('')}
+function renderDays(){$('#days').innerHTML=DAYS.map(d=>`<button class="day ${d.id}" data-day="${d.id}" aria-pressed="${d.id===DAY}"><b>${d.tab}</b><span>${d.sub}</span></button>`).join('')}
+function renderDay(){
+ const d=DAYS.find(x=>x.id===DAY)||DAYS[0];
+ $('#dh').innerHTML=`<h2>${esc(d.title)}</h2><p>${esc(d.sum)}</p><ul class="chips">${d.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
+ const tl=$('#tl');tl.className='tl '+d.id;
+ tl.innerHTML=flat(d).map(it=>{
+  if(it.choice){const c=it.choice;return `<li class="ch"><div class="t">${esc(c.t)}</div><div class="r"><span class="dot"></span></div><div class="b"><p class="q">${esc(c.q)}</p><div class="seg" role="group" aria-label="${esc(c.q)}">${c.opts.map(o=>`<button data-ch="${c.ch}" data-k="${o.k}" aria-pressed="${o.k===it.sel.k}">${esc(o.l)}${o.rec?'<em>recomendada</em>':''}</button>`).join('')}</div>${it.sel.why?`<p class="why">${esc(it.sel.why)}</p>`:''}</div></li>`}
+  if(it.mv)return `<li class="mv"><div class="t"></div><div class="r"></div><div class="b">${ic(it.mv)}<span>${esc(it.d)}</span></div></li>`;
+  const p=it.p&&PL[it.p];const key=d.id+'|'+(it.p||it.h)+'|'+it.t;const done=st.get('done.'+key,false);
+  const name=p?`<button class="pl" data-sheet="${it.p}">${esc(it.h)}</button>`:`<span>${esc(it.h)}</span>`;
+  const sm=/^\d{1,2}:\d{2}$/.test(it.t)?'':' sm';
+  const ks=(it.p&&PP[it.p])||[],hero=ks.length?PH[ks[0]]:null;
+  const pic=hero?`<button class="thumb" data-sheet="${it.p}" aria-label="Ver las fotos de ${esc(p.n)}"><img src="${esc(hero.f)}" alt="${esc(hero.c||p.n)}" width="${hero.w}" height="${hero.h}" loading="lazy" decoding="async">${ks.length>1?`<span class="more">${ks.length} fotos</span>`:''}</button><p class="cr">${credit(hero)}</p>`:'';
+  return `<li class="st${done?' isdone':''}" data-p="${it.p||''}"><div class="t${sm}">${esc(it.t)}</div><div class="r"><span class="dot"></span></div><div class="b"><h3>${it.ic?ic(it.ic):''}${name}${it.p&&isFav(it.p)?ic('heart','hrt'):''}</h3>${it.d?`<p>${esc(it.d)}</p>`:''}${pic}<div class="meta">${p?`<button class="zhb" data-show="${it.p}" aria-label="Enseñar al taxista: ${esc(p.n)}">${ic('taxi')}${esc(p.zs||p.zh)}</button>`:''}${p&&it.p!=='hotel'&&it.p!=='ckg'?`<a class="fot" href="${photosOf(it.p)}" target="_blank" rel="noopener">${ic('photo')}Más fotos</a>`:''}<button class="done" data-done="${esc(key)}" aria-pressed="${done}">${ic('check')}Hecho</button></div></div></li>`;
+ }).join('');
+ $('#aside').innerHTML=(d.planB.length?`<div class="box"><h3>Si llueve o hay niebla</h3><ul>${d.planB.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+(d.ojo.length?`<div class="box"><h3>Ojo</h3><ul>${d.ojo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'');
+}
+
+/* ---------- place cards ---------- */
+function links(p){const q=encodeURIComponent(p.zh);const ll=p.ll;return `<a class="btn" href="https://maps.apple.com/?q=${q}${ll?`&sll=${ll[0]},${ll[1]}&z=16`:''}" target="_blank" rel="noopener">Apple Maps</a><a class="btn" href="https://uri.amap.com/search?keyword=${q}&city=${encodeURIComponent('重庆')}&callnative=1" target="_blank" rel="noopener">Amap</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.en||p.n)+' Chongqing')}" target="_blank" rel="noopener">Google</a>`}
+function card(id,ix){const p=PL[id];const h=(ix[id]||[])[0];
+ return `<article class="pc ${h?h.day:''}">${gallery(id)}<h3>${esc(p.n)}${isFav(id)?ic('heart','hrt'):''}</h3><p class="zhl"><span class="zh">${esc(p.zs||p.zh)}</span>${p.py?`<span class="py">${esc(p.py)}</span>`:''}</p>${h?`<p class="when">En el plan: ${esc(DL[h.day])}, ${esc(h.t)}</p>`:''}<p>${esc(p.w)}</p>${p.f?`<dl class="facts">${p.f.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}${p.tip?`<p class="tip">${esc(p.tip)}</p>`:''}${p.tv?`<p class="tip tv"><b>Viajeros en Trip.com:</b> ${esc(p.tv)}</p>`:''}<div class="acts"><button class="btn pri" data-show="${id}">${ic('taxi')}Taxista</button><a class="btn" href="${photosOf(id)}" target="_blank" rel="noopener">${ic('photo')}Más fotos</a>${p.tc?`<a class="btn" href="${esc(p.tc)}" target="_blank" rel="noopener">${ic('photo')}Trip.com${p.tr?` <span class="rt">★ ${esc(p.tr)}</span>`:''}</a>`:''}${links(p)}${p.ll?`<button class="btn" data-loc="${id}">${ic('pin')}Mapa</button>`:''}</div></article>`}
+function renderCards(){const ix=index(),f=MAP.filter();const ids=Object.keys(PL).filter(id=>id!=='hotel'&&id!=='ckg');
+ const byDay=day=>ids.filter(id=>(ix[id]||[]).some(x=>x.day===day)).sort((a,b)=>ix[a].find(x=>x.day===day).n-ix[b].find(x=>x.day===day).n);
+ const opt=ids.filter(id=>!ix[id]&&PL[id].st==='opt'),out=ids.filter(id=>!ix[id]&&PL[id].st==='out');
+ const groups=f==='d1'?[['En el plan del lunes',byDay('d1')]]:f==='d2'?[['En el plan del martes',byDay('d2')]]:f==='opt'?[['Si sobra tiempo',opt]]:[['En el plan',[...byDay('d1'),...byDay('d2'),...byDay('d3')]],['Si sobra tiempo',opt],['Fuera de este viaje',out]];
+ $('#cards').innerHTML=groups.filter(g=>g[1].length).map(([t,l])=>`<section class="grp"><h2>${esc(t)}</h2><div class="cards">${l.map(id=>card(id,ix)).join('')}</div></section>`).join('')}
+
+/* ---------- infographics, food, kit ---------- */
+function renderVid(){const ix=index();const lab={plan:'En el plan',opt:'Si sobra tiempo',out:'Fuera'};
+ $('#vid').innerHTML=VID.map(g=>`<section class="vg"><h2><span class="sw" style="--c:${g.c}"></span>${esc(g.g)}</h2>${g.note?`<p class="vnote">${esc(g.note)}</p>`:''}${g.rows.map(([n,name,id,def,note,zh])=>{const h=id&&ix[id]&&ix[id][0];const v=h?'plan':def;const z=zh||(id&&PL[id]?(PL[id].zs||PL[id].zh):'');const where=h?`${DL[h.day]}, ${h.t}. `:'';const ph=id?photosOf(id):(z&&z!=='—')?photos(name.replace(/[“”"]/g,'')+' Chongqing'):'';return `<div class="vr"><span class="vn">${esc(n)}</span><div><b>${esc(name)}</b>${z?` <span class="zh">${esc(z)}</span>`:''}${where||note?`<p>${esc(where+note)}</p>`:''}${id&&PP[id]?`<div class="vth">${PP[id].slice(0,3).map(k=>`<button class="vtb" data-sheet="${id}" aria-label="Ver las fotos de ${esc(PL[id].n)}"><img src="${esc(PH[k].f)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}${ph?`<a class="vf" href="${ph}" target="_blank" rel="noopener">${ic('photo')}Más fotos en Google</a>`:''}</div><span class="vb ${v}">${lab[v]}</span></div>`}).join('')}</section>`).join('')+`<p class="vnote">${esc(VIDNOTE)}</p>`}
+function renderStatic(){
+ $('#foods').innerHTML=FOOD.map(([zh,py,n,hot,d])=>`<article class="fd"><p class="zh">${zh}</p><p class="fpy">${py}</p><h3>${n}<span class="chili" role="img" aria-label="Picante ${hot} de 3">${[0,1,2].map(i=>`<svg class="${i<hot?'on':''}" aria-hidden="true"><use href="#i-chili"/></svg>`).join('')}</span></h3><p>${d}</p></article>`).join('');
+ $('#phr').innerHTML=PHR.map((r,i)=>`<div class="ph"><div><span class="zh">${r[0]}</span><span class="py">${r[1]}</span><p>${r[2]}</p></div><button class="btn" data-phr="${i}">Mostrar</button></div>`).join('');
+ $('#kit').innerHTML=KIT.map(k=>`<article class="kc"><h3>${k.h}</h3>${k.hotel?hotelBox():''}<ul>${k.b.map(x=>`<li>${x}</li>`).join('')}</ul>${k.hotel?`<div class="acts"><button class="btn pri" data-show="hotel">${ic('taxi')}Taxista</button>${links(PL.hotel)}</div>`:''}</article>`).join('');
+ $('#src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
+ const pk=Object.keys(PH);$('#credbox').hidden=!pk.length;
+ $('#cred').innerHTML=pk.map(k=>{const p=PH[k];return `<li>${esc(p.c||p.t)}: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.a||'autor sin nombre')}</a>, ${licA(p)}${p.y?', '+esc(p.y):''}</li>`}).join('')}
+
+/* ---------- schematic map ---------- */
+const MAP=(()=>{
+ const svg=$('#map'),box=$('#mapbox');
+ const B={w:106.522,e:106.622,n:29.582,s:29.538};
+ const MW=1000,MH=MW*(B.n-B.s)/((B.e-B.w)*Math.cos(29.56*Math.PI/180));
+ const XY=(la,lo)=>[(lo-B.w)/(B.e-B.w)*MW,(B.n-la)/(B.n-B.s)*MH];
+ const JL=[[106.505,29.5595],[106.518,29.5583],[106.530,29.5568],[106.541,29.5590],[106.551,29.5640],[106.560,29.5660],[106.568,29.5664],[106.575,29.5655],[106.580,29.5662],[106.585,29.5686],[106.5895,29.5706],[106.5945,29.5712]];
+ const YZ=[[106.505,29.5300],[106.520,29.5342],[106.535,29.5388],[106.548,29.5425],[106.560,29.5455],[106.571,29.5480],[106.580,29.5507],[106.5875,29.5547],[106.5912,29.5595],[106.5930,29.5650],[106.5948,29.5705],[106.5990,29.5760],[106.6060,29.5810],[106.6150,29.5855],[106.6260,29.5900]];
+ const f1=v=>v.toFixed(1);
+ const path=pts=>{const q=pts.map(([lo,la])=>XY(la,lo));let d=`M${f1(q[0][0])} ${f1(q[0][1])}`;for(let i=0;i<q.length-1;i++){const a=q[i-1]||q[i],b=q[i],c=q[i+1],e=q[i+2]||c;d+=` C${f1(b[0]+(c[0]-a[0])/6)} ${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)} ${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])} ${f1(c[1])}`}return d};
+ const LAB=[['Yuzhong',106.556,29.5530,0,'zl'],['Jiangbei',106.556,29.5745,0,'zl'],['Nan’an',106.573,29.5420,0,'zl'],['Río Jialing',106.5465,29.5617,-30,'rl'],['Río Yangtsé',106.5555,29.5443,-16,'rl']];
+ const cn=XY(...PL.cwn.ll),cs=XY(...PL.cws.ll);
+ svg.innerHTML=`<rect x="-3000" y="-3000" width="7000" height="7000" fill="var(--land)"/><path class="river" d="${path(YZ)}" stroke-width="52"/><path class="river" d="${path(JL)}" stroke-width="34"/><line class="cable" x1="${f1(cn[0])}" y1="${f1(cn[1])}" x2="${f1(cs[0])}" y2="${f1(cs[1])}" vector-effect="non-scaling-stroke"/><g class="mlab">${LAB.map(([t,lo,la,r,c])=>{const [x,y]=XY(la,lo);return `<g data-x="${f1(x)}" data-y="${f1(y)}"><text class="${c}" text-anchor="middle" transform="rotate(${r})">${t}</text></g>`}).join('')}</g><g id="pins"></g>`;
+ let vb=null,pins=[],sel=null,filter=st.get('mf','d1'),lastW=0;
+ const size=()=>[svg.clientWidth||box.clientWidth||1,svg.clientHeight||box.clientHeight||1];
+ function data(){const ix=index(),out=[];for(const [id,p] of Object.entries(PL)){if(!p.ll)continue;const hits=ix[id]||[];let cls='o',num='',show=false;
+  if(id==='hotel'){show=filter!=='opt';cls='h'}
+  else if(filter==='all'){show=hits.length>0||p.st==='opt';if(hits.length){cls=hits[0].day;num=hits[0].n}}
+  else if(filter==='opt'){show=!hits.length&&p.st==='opt'}
+  else{const h=hits.find(x=>x.day===filter);if(h){show=true;cls=filter;num=h.n}}
+  if(show){const [x,y]=XY(p.ll[0],p.ll[1]);out.push({id,p,cls,num,x,y})}}return out}
+ function draw(){pins=data();$('#pins').innerHTML=pins.map(q=>`<g class="pin ${q.cls}" data-id="${q.id}">${q.id===sel?'<circle class="ring" r="18"/>':''}${q.cls==='h'?'<rect class="c" x="-11" y="-11" width="22" height="22" rx="6"/><path class="hm" d="M-6 1.5 0-4.5 6 1.5V6.5H-6Z"/>':q.num?`<circle class="c" r="12"/><text class="num" text-anchor="middle" y="5">${q.num}</text>`:'<circle class="c" r="7"/>'}<text class="lb"></text></g>`).join('');update()}
+ function update(){if(!vb)return;const [W,H]=size();const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.x+=Math.min(Math.max(cx,-60),MW+60)-cx;vb.y+=Math.min(Math.max(cy,-60),MH+60)-cy;
+  svg.setAttribute('viewBox',`${f1(vb.x)} ${f1(vb.y)} ${f1(vb.w)} ${f1(vb.h)}`);const k=vb.w/W;
+  $$('.mlab>g',svg).forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${k})`));
+  const gs=$$('#pins>g'),sc=pins.map(q=>[(q.x-vb.x)/k,(q.y-vb.y)/k]),placed=sc.map(([x,y])=>[x-13,y-13,26,26]);
+  const order=pins.map((q,i)=>i).sort((a,b)=>(pins[b].id===sel)-(pins[a].id===sel)||(pins[a].cls==='o')-(pins[b].cls==='o'));
+  for(const i of order){const q=pins[i],g=gs[i],[sx,sy]=sc[i];g.setAttribute('transform',`translate(${f1(q.x)} ${f1(q.y)}) scale(${k})`);
+   const t=g.querySelector('.lb'),s=q.p.s||q.p.n,w=s.length*7+6,r=q.cls==='o'?10:15;
+   const cand=[[r,-8,'start',r,4.5],[-r-w,-8,'end',-r,4.5],[-w/2,-r-18,'middle',0,-r-5],[-w/2,r+2,'middle',0,r+14]];let ok=null;
+   for(const c of cand){const bx=[sx+c[0],sy+c[1],w,16];if(bx[0]<4||bx[1]<4||bx[0]+w>W-58||bx[1]+16>H-4)continue;if(placed.some(p=>bx[0]<p[0]+p[2]&&bx[0]+w>p[0]&&bx[1]<p[1]+p[3]&&bx[1]+16>p[1]))continue;ok=[c,bx];break}
+   if(ok){placed.push(ok[1]);t.textContent=s;t.setAttribute('x',ok[0][3]);t.setAttribute('y',ok[0][4]);t.setAttribute('text-anchor',ok[0][2]);t.removeAttribute('display')}else t.setAttribute('display','none')}}
+ function fit(){const [W,H]=size();if(W<2)return;const L=pins.length?pins:[{x:MW/2,y:MH/2}];const xs=L.map(q=>q.x),ys=L.map(q=>q.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const px=Math.min(90,W*.2),py=Math.min(48,H*.14);
+  const k=Math.min(Math.max((x1-x0)/Math.max(W-2*px,40),(y1-y0)/Math.max(H-2*py,40),.3),1400/W);
+  vb={w:W*k,h:H*k,x:(x0+x1)/2-W*k/2,y:(y0+y1)/2-H*k/2};update()}
+ function zoom(f,px,py){if(!vb)return;const [W,H]=size();if(px==null){px=W/2;py=H/2}const k=vb.w/W,nk=Math.min(Math.max(k/f,.15),1600/W);const wx=vb.x+px*k,wy=vb.y+py*k;vb={w:W*nk,h:H*nk,x:wx-px*nk,y:wy-py*nk};update()}
+ function select(id){sel=id;draw();const p=PL[id],h=(index()[id]||[])[0];
+  $('#msel').innerHTML=`<div class="msel"><div><b>${esc(p.n)}</b><span class="zh">${esc(p.zs||p.zh)}</span><span class="mw">${h?esc('En el plan: '+DL[h.day]+', '+h.t):id==='hotel'?'Vuestra base':'Fuera del plan'}</span></div><div class="acts"><button class="btn" data-sheet="${id}">Ficha</button><button class="btn pri" data-show="${id}">${ic('taxi')}Taxista</button></div></div>`}
+ function focus(id){if(!data().some(q=>q.id===id)){filter='all';st.set('mf',filter);renderFilt();renderCards()}select(id);const q=pins.find(x=>x.id===id);if(q&&vb){const [W,H]=size();const k=Math.min(vb.w/W,.9);vb={w:W*k,h:H*k,x:q.x-W*k/2,y:q.y-H*k/2};update()}}
+ function renderFilt(){$('#filt').innerHTML=[['d1','Lunes'],['d2','Martes'],['all','Todo'],['opt','Opcionales']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join('')}
+ function setFilter(f){filter=f;st.set('mf',f);sel=null;$('#msel').innerHTML='';renderFilt();draw();fit();renderCards()}
+ const P=new Map();let G=null,moved=0;
+ const snap=()=>({vb:{...vb},a:[...P.values()].map(p=>[...p])});
+ svg.addEventListener('pointerdown',e=>{if(!vb)return;try{svg.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;G=snap()});
+ svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!G)return;P.set(e.pointerId,[e.clientX,e.clientY]);const a=[...P.values()],r=svg.getBoundingClientRect(),k0=G.vb.w/r.width;
+  if(a.length===1||G.a.length<2){const dx=a[0][0]-G.a[0][0],dy=a[0][1]-G.a[0][1];moved=Math.max(moved,Math.hypot(dx,dy));vb={...G.vb,x:G.vb.x-dx*k0,y:G.vb.y-dy*k0}}
+  else{const d0=Math.hypot(G.a[0][0]-G.a[1][0],G.a[0][1]-G.a[1][1])||1,d1=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1;moved=99;
+   const m0=[(G.a[0][0]+G.a[1][0])/2-r.left,(G.a[0][1]+G.a[1][1])/2-r.top],m1=[(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top];
+   const k1=Math.min(Math.max(k0*d0/d1,.15),1600/r.width),wx=G.vb.x+m0[0]*k0,wy=G.vb.y+m0[1]*k0;vb={w:r.width*k1,h:r.height*k1,x:wx-m1[0]*k1,y:wy-m1[1]*k1}}
+  update()});
+ const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);
+  if(!P.size&&moved<6&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const g=el&&el.closest?el.closest('.pin'):null;if(g)select(g.dataset.id)}
+  G=P.size?snap():null};
+ svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+ svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ $('#zin').addEventListener('click',()=>zoom(1.6));$('#zout').addEventListener('click',()=>zoom(1/1.6));$('#zfit').addEventListener('click',fit);
+ const mapRO=new ResizeObserver(()=>{const [W,H]=size();if(W<2)return;if(!vb||Math.abs(W-lastW)>1){lastW=W;fit();return}const k=vb.w/W,cy=vb.y+vb.h/2;vb.h=H*k;vb.y=cy-vb.h/2;update()});
+ mapRO.observe(box);
+ renderFilt();draw();
+ return {filter:()=>filter,setFilter,focus,redraw:()=>{draw();if(sel)select(sel)}};
+})();
+
+/* ---------- skyline ---------- */
+function drawSky(){let s=20261228;const R=()=>(s=s*16807%2147483647)/2147483647;const o=[],win=[],lamps=[],rip=[];
+ o.push('<rect width="1600" height="400" fill="var(--sky)"/><circle cx="1300" cy="118" r="40" fill="var(--sun)" opacity=".9"/>');
+ o.push('<path d="M0 252C150 216 270 238 380 224C520 204 640 236 780 214C920 192 1030 224 1170 204C1290 188 1400 214 1600 196V400H0Z" fill="var(--hill)"/>');
+ let x=-6;o.push('<g fill="var(--far)">');while(x<1606){const w=18+R()*30,t=170+R()*75;o.push(`<rect x="${x|0}" y="${t|0}" width="${w|0}" height="${(330-t)|0}"/>`);x+=w+3+R()*8}o.push('</g>');
+ o.push(`<g fill="#fff" opacity="var(--fogo)"><rect x="-30" y="200" width="900" height="14" rx="7"/><rect x="700" y="230" width="950" height="12" rx="6"/></g>`);
+ x=10;o.push('<g fill="var(--mid)">');while(x<1590){const w=26+R()*34,t=184+R()*66;if(x>950&&x<1235){x+=24;continue}o.push(`<rect x="${x|0}" y="${t|0}" width="${w|0}" height="${(336-t)|0}"/>`);for(let yy=t+8;yy<322;yy+=11)for(let xx=x+5;xx<x+w-6;xx+=9)if(R()<.4)win.push(`<rect x="${xx|0}" y="${yy|0}" width="4" height="5"/>`);x+=w+6+R()*14}o.push('</g>');
+ o.push(`<g fill="var(--win)">${win.join('')}</g>`);
+ const rf=[[968,104,28],[1008,150,30],[1046,146,30],[1084,146,30],[1122,150,30],[1162,108,28]];
+ o.push('<defs><pattern id="fl" width="8" height="7" patternUnits="userSpaceOnUse"><rect width="8" height="2" fill="var(--win)" opacity=".7"/></pattern></defs><g>');
+ rf.forEach(([x0,t,w])=>{const d=`M${x0} 340V${t+12}Q${x0} ${t} ${x0+w/2} ${t}Q${x0+w} ${t} ${x0+w} ${t+12}V340Z`;o.push(`<path d="${d}" fill="var(--tower)"/><path d="${d}" fill="url(#fl)"/>`)});
+ o.push('</g><rect x="1002" y="132" width="156" height="15" rx="7.5" fill="var(--glass)"/>');
+ const a0=330,a1=700;o.push(`<path d="M${a0-50} 400V276L${a0-10} 266H${a1+10}L${a1+50} 278V400Z" fill="var(--cliff)"/>`);
+ for(let i=0;i<7;i++){const y=266+i*12.5,a=a0+16-i*5,b=a1-14+i*5;o.push(`<rect x="${a}" y="${y+3}" width="${b-a}" height="9.5" fill="var(--wall)"/><path d="M${a-9} ${y+5.5}Q${a-2} ${y+1} ${a+6} ${y+1}H${b-6}Q${b+2} ${y+1} ${b+9} ${y+5.5}" fill="none" stroke="var(--roof)" stroke-width="2.6" stroke-linecap="round"/>`);for(let xx=a+5;xx<b-6;xx+=10)if(R()<.78)lamps.push(`<rect x="${xx}" y="${(y+5.5).toFixed(1)}" width="5" height="5" rx="1"/>`)}
+ [380,470,560,650].forEach(px=>o.push(`<path d="M${px-16} 268Q${px} 252 ${px+16} 268Z" fill="var(--wall)" stroke="var(--roof)" stroke-width="2.4" stroke-linejoin="round"/>`));
+ o.push(`<g fill="var(--lamp)">${lamps.join('')}</g>`);
+ for(let px=a0+10;px<a1+40;px+=16)o.push(`<path d="M${px} 353V364" stroke="var(--roof)" stroke-width="2"/>`);
+ o.push('<rect y="356" width="1600" height="44" fill="var(--water)"/>');
+ for(let i=0;i<46;i++){const rx=R()*1600,ry=362+R()*34,rw=16+R()*60;rip.push(`<rect x="${rx|0}" y="${ry|0}" width="${rw|0}" height="2" rx="1"/>`)}
+ for(let px=a0;px<a1;px+=18)rip.push(`<rect x="${px}" y="360" width="3" height="${(10+R()*24)|0}" rx="1.5"/>`);
+ o.push(`<g fill="var(--ripple)" opacity=".5">${rip.join('')}</g>`);
+ o.push('<rect x="786" y="324" width="28" height="18" rx="3" fill="var(--wall)" stroke="var(--roof)" stroke-width="2"/>');
+ o.push('<path id="cab-l" d="M1620 150Q1180 250 800 326" fill="none" stroke="var(--cable)" stroke-width="2"/>');
+ o.push(`<g id="cab"><path d="M0 0V9" stroke="var(--cable)" stroke-width="2"/><rect x="-17" y="9" width="34" height="24" rx="5" fill="var(--cabin)"/><rect x="-13" y="14" width="26" height="8" rx="2" fill="var(--sky)"/>${RM?'':'<animateMotion dur="20s" repeatCount="indefinite" path="M1620 150Q1180 250 800 326" keyPoints="0;1;1;0;0" keyTimes="0;.45;.5;.95;1" calcMode="linear"/>'}</g>`);
+ const sky=$('#sky');sky.innerHTML=o.join('');if(RM)$('#cab').setAttribute('transform','translate(1195 246)')}
+
+/* ---------- overlays ---------- */
+let back=null,cur='';
+function show(l1,l2,l3,l4,l5,copy){$('#sw1').textContent=l1;$('#sw1').hidden=!l1;$('#sw2').textContent=l2;$('#sw3').textContent=l3||'';$('#sw3').hidden=!l3;$('#sw4').textContent=l4||'';$('#sw5').textContent=l5||'';cur=copy||l2;back=document.activeElement;$('#show').hidden=false;$('#swx').focus()}
+function showPlace(id){const p=PL[id];show('请带我去',p.zs||p.zh,p.addr||(p.zs?p.zh:''),p.py||'','Lléveme a: '+p.n,p.addr?p.zh+' '+p.addr:p.zh)}
+function closeShow(){if($('#show').hidden)return;$('#show').hidden=true;back&&back.focus&&back.focus()}
+function openSheet(id){$('#shc').innerHTML=card(id,index());back=document.activeElement;$('#sheet').hidden=false;$('#shx').focus()}
+function closeSheet(){if($('#sheet').hidden)return;$('#sheet').hidden=true;back&&back.focus&&back.focus()}
+let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},2200)}
+$('#swx').addEventListener('click',closeShow);$('#shx').addEventListener('click',closeSheet);
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('#swc').addEventListener('click',()=>{try{navigator.clipboard.writeText(cur).then(()=>toast('Copiado'),()=>toast('No se pudo copiar: mantened pulsado el texto'))}catch(e){toast('No se pudo copiar: mantened pulsado el texto')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeShow();closeSheet()}});
+
+/* ---------- views ---------- */
+const VIEWS=['plan','sitios','videos','comer','kit'];
+function go(v,push){if(!VIEWS.includes(v))v='plan';VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('#tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(push){try{history.replaceState(null,'','#'+v)}catch(e){}const top=$('.top').offsetHeight;if(scrollY>top)scrollTo(0,top)}}
+$('#tabs').addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();go(a.dataset.v,true)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+function refresh(){renderFav();renderDay();renderCards();renderVid();MAP.redraw()}
+const galMove=(tr,d)=>tr.scrollBy({left:d*tr.clientWidth,behavior:RM?'auto':'smooth'});
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('gtrack')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();galMove(e.target,e.key==='ArrowRight'?1:-1)}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
+ if(ds.gal){const tr=t.closest('.gal').querySelector('.gtrack');galMove(tr,+ds.gal);return}
+ if(ds.day){DAY=ds.day;st.set('day',DAY);renderDays();renderDay();return}
+ if(ds.ch){st.set('ch.'+ds.ch,ds.k);refresh();return}
+ if(ds.done){const k='done.'+ds.done,v=!st.get(k,false);st.set(k,v);t.setAttribute('aria-pressed',String(v));const li=t.closest('li');if(li)li.classList.toggle('isdone',v);return}
+ if(ds.show){showPlace(ds.show);return}
+ if(ds.sheet){openSheet(ds.sheet);return}
+ if(ds.phr!=null){const r=PHR[+ds.phr];show('',r[0],'',r[1],r[2],r[0]);return}
+ if(ds.f){MAP.setFilter(ds.f);return}
+ if(ds.loc){closeSheet();go('sitios',true);MAP.focus(ds.loc);$('#mapbox').scrollIntoView({block:'center'});return}
+ if(ds.go){const [day,id]=ds.go.split('|');if(!day)return;DAY=day;st.set('day',DAY);renderDays();renderDay();const li=$(`#tl li[data-p="${id}"]`);if(li){li.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')}return}
+});
+
+/* ---------- countdown and boot ---------- */
+function todayUTC(){try{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return Date.UTC(g('year'),g('month')-1,g('day'))}catch(e){const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}}
+const diff=Math.round((Date.UTC(2026,11,28)-todayUTC())/864e5);
+if(diff>1)$('#count').innerHTML=`<b>${diff}</b><span>días para aterrizar</span>`;
+else if(diff===1)$('#count').innerHTML='<b>Mañana</b><span>aterrizáis a las 08:00</span>';
+else if(diff>=-2){const d=DAYS[-diff];DAY=d.id;$('#count').innerHTML=`<b>Hoy</b><span>${d.tab}: ${d.sub.toLowerCase()}</span>`}
+drawSky();renderStatic();renderFav();renderDays();renderDay();renderCards();renderVid();
+go(location.hash.slice(1));
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})}</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis viajes</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis viajes">
+<meta name="theme-color" content="#d3241b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a0b09" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#1d1514;--mute:#6b5d5a;--line:#ebe1de;--panel:#fbf6f4;
+--red:#d3241b;--on-red:#ffffff;--jade:#0d7a63;--on-jade:#ffffff;--dk:#1d1514;--on-dk:#ffffff;--gold:#b07000;
+--land:#f7f1ec;--river:#bcdcd3;--rink:#2f6f62;
+--sky:#d3241b;--sun:#ffd7c7;--hill:#e04a3d;--far:#ec7466;--mid:#f6c2b8;--win:#e98c7e;--tower:#fff1ec;--glass:#ffffff;--cliff:#7d2216;--wall:#f9e3c6;--roof:#2b0e0b;--lamp:#f2a51c;--water:#0f6e5d;--ripple:#7cc8b5;--cable:#2b0e0b;--cabin:#ffffff;--fogo:.16;
+--disp:"Sofia Sans Condensed","Arial Narrow",sans-serif;--text:"Sofia Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--zh:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#170e0d;--ink:#f6ede9;--mute:#b9a7a2;--line:#3a2523;--panel:#211514;
+--red:#ff5a4a;--on-red:#1a0705;--jade:#43c6a5;--on-jade:#06231c;--dk:#f6ede9;--on-dk:#170e0d;--gold:#ffc451;
+--land:#1d1312;--river:#173a34;--rink:#86d0bf;
+--sky:#2a0b09;--sun:#f3e4c6;--hill:#3a110d;--far:#4a1712;--mid:#5a1e17;--win:#ffc861;--tower:#6a2419;--glass:#ffe0a0;--cliff:#1e0907;--wall:#3d130e;--roof:#ffb23f;--lamp:#ffd56b;--water:#0a2a25;--ripple:#ffc861;--cable:#c98a3a;--cabin:#ff5a4a;--fogo:.08}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#170e0d;--ink:#f6ede9;--mute:#b9a7a2;--line:#3a2523;--panel:#211514;
+--red:#ff5a4a;--on-red:#1a0705;--jade:#43c6a5;--on-jade:#06231c;--dk:#f6ede9;--on-dk:#170e0d;--gold:#ffc451;
+--land:#1d1312;--river:#173a34;--rink:#86d0bf;
+--sky:#2a0b09;--sun:#f3e4c6;--hill:#3a110d;--far:#4a1712;--mid:#5a1e17;--win:#ffc861;--tower:#6a2419;--glass:#ffe0a0;--cliff:#1e0907;--wall:#3d130e;--roof:#ffb23f;--lamp:#ffd56b;--water:#0a2a25;--ripple:#ffc861;--cable:#c98a3a;--cabin:#ff5a4a;--fogo:.08}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.top{background:var(--sky);color:#fff;padding:clamp(28px,7vw,48px) 0 22px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:end}
+h1{font:800 clamp(44px,12vw,64px)/.98 var(--disp);letter-spacing:-.02em;margin:0}
+.sub{margin:8px 0 0;font-size:17px;opacity:.92}
+.count{margin:0;text-align:right;line-height:1.1}
+.count b{display:block;font:800 clamp(46px,12vw,68px)/.9 var(--disp)}
+.count span{font-size:15px;opacity:.92}
+.route{display:flex;align-items:center;margin:24px 0 0;font:700 15px/1.2 var(--text)}
+.route .st{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.route .dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;flex:none}
+.route .on .dot{background:#fff}
+.route .ln{flex:1;min-width:12px;margin:0 9px;border-top:2px dashed rgba(255,255,255,.6)}
+main{padding:20px 0 6px}
+.off{display:block;margin:0 0 14px;padding:11px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.35}
+.off.ok{border-color:color-mix(in srgb,var(--jade) 45%,var(--line));color:var(--ink)}
+.off.ok b{color:var(--jade)}
+.off[hidden],.hint[hidden],.upd[hidden]{display:none}
+.hint{margin:0 0 16px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);font-size:15px;line-height:1.45;color:var(--mute)}
+.hint b{color:var(--ink)}
+.guides{display:grid;gap:16px}
+@media (min-width:720px){.guides{grid-template-columns:1fr 1fr}.card.big{grid-column:1/-1}}
+.card{border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.card .ph{display:block;aspect-ratio:3/2;background:#1d1514}
+@media (min-width:720px){.card .ph{aspect-ratio:21/9}}
+.card .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.bd{padding:15px 16px 16px}
+.kick{margin:0;font:700 13px/1.25 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--red)}
+.card h2{font:800 34px/1 var(--disp);letter-spacing:-.01em;margin:5px 0 6px}
+.card h2 a{text-decoration:none}
+.meta{margin:0;color:var(--mute);font-size:15.5px;line-height:1.45}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--red);color:var(--on-red);font:700 17px/1 var(--text);padding:13px 18px 13px 20px;border-radius:999px;text-decoration:none}
+.cr{margin:12px 0 0;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.soon{background:transparent;border-style:dashed}
+.soon h2{color:var(--mute)}
+.tag{display:inline-block;margin-top:12px;font:700 13px/1 var(--text);padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.foot{color:var(--mute);font-size:13px;line-height:1.5;padding:14px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+.upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;
+  padding:10px 10px 10px 16px;border-radius:999px;background:var(--dk);color:var(--on-dk);font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.25);white-space:nowrap}
+.upd button{border:0;border-radius:999px;padding:9px 14px;background:var(--red);color:var(--on-red);font:700 15px/1 var(--text);cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="hd">
+      <div><h1>Mis viajes</h1><p class="sub">Del 27 de diciembre al 23 de enero</p></div>
+      <p class="count"><b>1</b><span>guía lista</span></p>
+    </div>
+    <div class="route" role="list" aria-label="Ruta del viaje"><span class="st on"><span class="dot" aria-hidden="true"></span>Chongqing</span><span class="ln" aria-hidden="true"></span><span class="st"><span class="dot" aria-hidden="true"></span>Tailandia</span><span class="ln" aria-hidden="true"></span><span class="st"><span class="dot" aria-hidden="true"></span>Sri Lanka</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="off" id="off" role="status" hidden></p>
+  <p class="hint" id="hint" hidden>Se instala como app desde <b>Compartir → «Añadir a pantalla de inicio»</b>. La primera vez que se abre desde el icono, con conexión, guarda todas las guías para usarlas sin internet.</p>
+  <div class="guides">
+<article class="card big"><a class="ph" href="chongqing/index.html" tabindex="-1" aria-hidden="true"><img src="chongqing/img/p2.jpg" alt="" width="800" height="533"></a><div class="bd"><p class="kick">China · lun 28 – mié 30 dic</p><h2><a href="chongqing/index.html">Chongqing en 2 días</a></h2><p class="meta">Plan día a día, mapa con 26 sitios y fotos, dónde comer, frases en chino y kit.</p><a class="go" href="chongqing/index.html">Abrir guía<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="cr">Foto: <a href="https://commons.wikimedia.org/wiki/File:202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg" target="_blank" rel="noopener">Jonashtand</a> (2023), <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, recortada</p></div></article>
+<article class="card soon"><div class="bd"><p class="kick">Desde el 30 de diciembre</p><h2>Tailandia</h2><p class="meta">Chiang Mai · Krabi o Phuket · Phi Phi · Bangkok</p><span class="tag">Guía en preparación</span></div></article>
+<article class="card soon"><div class="bd"><p class="kick">Enero</p><h2>Sri Lanka</h2><p class="meta">Ella · Udawalawe · Mirissa · Galle · Colombo</p><span class="tag">Guía en preparación</span></div></article>
+  </div>
+</main>
+<footer class="wrap foot">
+  Fotos de Wikimedia Commons, con autor y licencia en cada guía. Consejos de viajeros resumidos de Trip.com, con enlace a la fuente. Tipografía Sofia Sans (SIL Open Font License).
+</footer>
+<div class="upd" id="upd" role="status" hidden>Guías actualizadas <button id="reload" type="button">Recargar</button></div>
+<script>(function(){
+  var off=document.getElementById('off'), hint=document.getElementById('hint'), upd=document.getElementById('upd');
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&!standalone) hint.hidden=false;
+  if(!('serviceWorker' in navigator)) return;
+  var had=!!navigator.serviceWorker.controller, reg0=null, done=false;
+  function show(html,ok){off.hidden=false;off.className='off'+(ok?' ok':'');off.innerHTML=html;}
+  function ask(){var w=navigator.serviceWorker.controller||(reg0&&reg0.active);if(w)w.postMessage('status');}
+  show('Guardando las guías en este dispositivo para usarlas sin conexión…');
+  navigator.serviceWorker.addEventListener('message',function(e){
+    var d=e.data||{}; if(d.type!=='status') return;
+    if(d.cached>=d.total){done=true;show('<b>✓ Lista para usar sin conexión</b> · '+d.mb+' MB guardados en este dispositivo',true);}
+    else{show('Guardando para usar sin conexión… '+d.cached+' de '+d.total);setTimeout(ask,1500);}
+  });
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(had)upd.hidden=false;had=true;ask();});
+  document.getElementById('reload').addEventListener('click',function(){location.reload();});
+  navigator.serviceWorker.register('sw.js').then(function(reg){
+    reg0=reg; if(navigator.onLine) reg.update().catch(function(){});
+    return navigator.serviceWorker.ready;
+  }).then(function(reg){reg0=reg;ask();}).catch(function(){off.hidden=true;});
+  setTimeout(function(){if(!done&&!navigator.onLine)show('Sin conexión: la próxima vez que haya internet terminará de guardarse.');},20000);
+  if(standalone&&navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(function(){});
+})();</script>
+</body>
+</html>
