@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiang Mai en 4 días</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis viajes">
+<meta name="theme-color" content="#2a2152" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15102b" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* VOICE everyday travel tool for two: warm, practical, already decided
+   IDEA a Chongqing metro line map: each day is a line, each visit a station with its hanging time
+   PICTURE the Jialing riverfront under a chili-red sky: Hongyadong's lit tiers, Raffles City, the cable car crossing
+   COLOUR white ground, chili red leads, jade for day two and the rivers, lantern gold only for lights; night is the same scene in chili-oil dark
+   TYPE Sofia Sans Condensed for titles and times, Sofia Sans for text, the phone's own Heiti for Chinese
+   LAYOUT phone: title, skyline band, tabs, the day's line; laptop: line left with day notes right, map full width */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#1d1514;--mute:#6b5d5a;--line:#ebe1de;--panel:#fbf6f4;
+--red:#d3241b;--on-red:#ffffff;--jade:#0d7a63;--on-jade:#ffffff;--dk:#1d1514;--on-dk:#ffffff;--gold:#b07000;
+--land:#f7f1ec;--river:#bcdcd3;--rink:#2f6f62;
+--sky:#d3241b;--sun:#ffd7c7;--hill:#e04a3d;--far:#ec7466;--mid:#f6c2b8;--win:#e98c7e;--tower:#fff1ec;--glass:#ffffff;--cliff:#7d2216;--wall:#f9e3c6;--roof:#2b0e0b;--lamp:#f2a51c;--water:#0f6e5d;--ripple:#7cc8b5;--cable:#2b0e0b;--cabin:#ffffff;--fogo:.16;
+--disp:"Sofia Sans Condensed","Arial Narrow",sans-serif;--text:"Sofia Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--zh:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#170e0d;--ink:#f6ede9;--mute:#b9a7a2;--line:#3a2523;--panel:#211514;
+--red:#ff5a4a;--on-red:#1a0705;--jade:#43c6a5;--on-jade:#06231c;--dk:#f6ede9;--on-dk:#170e0d;--gold:#ffc451;
+--land:#1d1312;--river:#173a34;--rink:#86d0bf;
+--sky:#2a0b09;--sun:#f3e4c6;--hill:#3a110d;--far:#4a1712;--mid:#5a1e17;--win:#ffc861;--tower:#6a2419;--glass:#ffe0a0;--cliff:#1e0907;--wall:#3d130e;--roof:#ffb23f;--lamp:#ffd56b;--water:#0a2a25;--ripple:#ffc861;--cable:#c98a3a;--cabin:#ff5a4a;--fogo:.08}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#170e0d;--ink:#f6ede9;--mute:#b9a7a2;--line:#3a2523;--panel:#211514;
+--red:#ff5a4a;--on-red:#1a0705;--jade:#43c6a5;--on-jade:#06231c;--dk:#f6ede9;--on-dk:#170e0d;--gold:#ffc451;
+--land:#1d1312;--river:#173a34;--rink:#86d0bf;
+--sky:#2a0b09;--sun:#f3e4c6;--hill:#3a110d;--far:#4a1712;--mid:#5a1e17;--win:#ffc861;--tower:#6a2419;--glass:#ffe0a0;--cliff:#1e0907;--wall:#3d130e;--roof:#ffb23f;--lamp:#ffd56b;--water:#0a2a25;--ripple:#ffc861;--cable:#c98a3a;--cabin:#ff5a4a;--fogo:.08}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.hrt{color:var(--red);width:17px;height:17px}
+.zh{font-family:var(--zh)}
+.top{background:var(--sky);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;padding-top:clamp(22px,3.5vw,40px);padding-bottom:6px}
+h1{font:800 clamp(38px,6vw,52px)/1.05 var(--disp);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;font-size:17px;opacity:.92}
+.count{margin:0;text-align:right;line-height:1.1}
+.count b{display:block;font:800 clamp(44px,7vw,72px)/.9 var(--disp)}
+.count span{font-size:15px;opacity:.92}
+#sky{display:block;width:100%;height:clamp(140px,20vw,250px)}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:50px;padding:0 12px;text-decoration:none;font:700 18px var(--disp);color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--red);border-bottom-color:var(--red)}
+main{padding-top:20px;padding-bottom:72px}
+.view[hidden]{display:none}
+.vh{font:800 clamp(30px,4.5vw,42px)/1.05 var(--disp);letter-spacing:-.02em;margin:4px 0 8px;text-wrap:balance}
+.lead{margin:0 0 18px;max-width:64ch;color:var(--mute)}
+.favs{margin:0 0 16px}
+.favs h2{font:700 15px var(--text);margin:0 0 8px;display:flex;gap:6px;align-items:center}
+.favrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.fav{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:7px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;min-height:50px}
+.fav b{font-size:15px;line-height:1.25}
+.fav span{font-size:13px;color:var(--mute);white-space:nowrap}
+.fav:hover{border-color:var(--red)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.day{border:2px solid var(--dc);background:transparent;border-radius:14px;padding:8px 12px;text-align:left;cursor:pointer;min-height:62px;color:var(--ink)}
+.day b{display:block;font:800 23px/1.05 var(--disp)}
+.day span{font-size:13px;color:var(--mute)}
+.day[aria-pressed=true]{background:var(--dc);color:var(--on)}
+.day[aria-pressed=true] span{color:inherit;opacity:.9}
+.d1{--dc:var(--red);--on:var(--on-red)}
+.d2{--dc:var(--jade);--on:var(--on-jade)}
+.d3{--dc:var(--dk);--on:var(--on-dk)}
+.plan{display:grid;gap:22px}
+.dh h2{font:800 clamp(30px,4.5vw,42px)/1.05 var(--disp);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.dh p{margin:0 0 10px;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{display:grid;grid-template-columns:52px 24px minmax(0,1fr);column-gap:10px;border-radius:12px}
+.tl .t{font:700 20px/1.2 var(--disp);text-align:right;padding-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .t.sm{font-size:14px;line-height:1.15;white-space:normal;padding-top:5px}
+.tl .r{position:relative}
+.tl .r::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--dc)}
+.tl>li:first-child .r::before{top:12px}
+.tl>li:last-child .r::before{bottom:auto;height:14px}
+.tl .dot{position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--dc)}
+.tl .ch .dot{border-radius:4px;transform:rotate(45deg) scale(.85)}
+.st .b{padding-bottom:22px}
+.st h3{margin:0;font-size:18px;line-height:1.3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.pl{background:none;border:0;padding:0;cursor:pointer;font-weight:700;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--dc)}
+.st p{margin:4px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.zhb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:2px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:500 16px var(--zh);cursor:pointer}
+.fot{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:2px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:700}
+.thumb{position:relative;display:block;width:100%;max-width:440px;padding:0;margin:10px 0 0;border:0;background:none;cursor:pointer;border-radius:12px}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--panel)}
+.more{position:absolute;right:8px;bottom:8px;padding:2px 10px;border-radius:99px;background:rgba(10,4,3,.72);color:#fff;font-size:13px;font-weight:700}
+.cr{font-size:13px!important;color:var(--mute);margin:4px 0 0!important}
+.cr a,.gi figcaption a{color:inherit}
+.gal{position:relative}
+.gtrack{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px}
+.gtrack::-webkit-scrollbar{display:none}
+.gi{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start}
+.gi img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--panel)}
+.gi figcaption{font-size:13px;color:var(--mute);margin-top:5px;line-height:1.35}
+.gnav{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+.gb{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(10,4,3,.6);color:#fff;font:700 24px/1 var(--text);cursor:pointer;padding:0 0 3px}
+.vth{display:flex;gap:6px;margin-top:8px}
+.vtb{padding:0;border:0;background:none;cursor:pointer;border-radius:8px}
+.vtb img{display:block;width:84px;height:56px;object-fit:cover;border-radius:8px;background:var(--panel)}
+.vf{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px;font-weight:700;text-underline-offset:3px}
+.done{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:2px 12px;border-radius:99px;border:1px solid var(--line);background:none;font-size:14px;cursor:pointer;color:var(--mute)}
+.done[aria-pressed=true]{background:var(--dc);border-color:var(--dc);color:var(--on)}
+.st.isdone h3,.st.isdone p{opacity:.5}
+.mv .b{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:15px;padding:0 0 18px}
+.ch .b{padding-bottom:20px}
+.ch .q{margin:0 0 8px;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--dc);background:none;cursor:pointer;font-weight:700;text-align:left}
+.seg button[aria-pressed=true]{background:var(--dc);color:var(--on)}
+.seg em{font-style:normal;font-weight:500;font-size:13px;margin-left:6px;opacity:.85}
+.why{margin:8px 0 0;color:var(--mute);font-size:15px;max-width:60ch}
+.flash{animation:fl 1.8s ease-out}
+@keyframes fl{0%{background:color-mix(in srgb,var(--dc) 24%,transparent)}100%{background:transparent}}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--panel);margin-bottom:14px}
+.box h3{margin:0 0 6px;font:800 21px var(--disp)}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:5px 0}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.filt button{min-height:44px;padding:4px 12px;font-size:15px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mapbox{position:relative;height:clamp(300px,56vh,560px);height:clamp(300px,56svh,560px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--land)}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.zb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zb button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:700 24px/1 var(--text);cursor:pointer;padding:0}
+.mnote{font-size:14px;color:var(--mute);margin:8px 0 0}
+.river{fill:none;stroke:var(--river);stroke-linecap:round;stroke-linejoin:round}
+.cable{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4;opacity:.55}
+.mlab text{paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.zl{fill:var(--mute);font:700 17px var(--disp)}
+.rl{fill:var(--rink);font:italic 600 13px var(--text);stroke:var(--river)!important}
+.pin{cursor:pointer}
+.pin .lb{font:700 13px var(--text);fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.pin .num{font:800 14px var(--disp)}
+.pin .c{stroke:var(--land);stroke-width:2}
+.pin.d1 .c{fill:var(--red)}.pin.d1 .num{fill:var(--on-red)}
+.pin.d2 .c{fill:var(--jade)}.pin.d2 .num{fill:var(--on-jade)}
+.pin.d3 .c{fill:var(--dk)}.pin.d3 .num{fill:var(--on-dk)}
+.pin.o .c{fill:var(--mute)}
+.pin.h .c{fill:var(--dk)}.pin.h .hm{fill:var(--on-dk)}
+.pin .ring{fill:none;stroke:var(--gold);stroke-width:3}
+.msel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.msel b{font:800 21px var(--disp)}
+.msel .zh{margin-left:6px}
+.mw{display:block;font-size:14px;color:var(--mute)}
+.grp h2{font:800 28px/1.1 var(--disp);margin:30px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.pc{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.pc h3{margin:0;font:800 24px/1.1 var(--disp);display:flex;gap:6px;align-items:center}
+.pc p{margin:0}
+.zhl .zh{font-size:19px}
+.py{color:var(--mute);font-size:14px;margin-left:8px}
+.when{font-weight:700;color:var(--dc,var(--mute))}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:15px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.tip{font-size:15px;color:var(--mute)}
+.tv b{color:var(--ink);font-weight:700}
+.rt{font-weight:600;color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.pc .acts{margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);text-decoration:none;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
+.btn.pri{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.vg{margin:0 0 30px}
+.vg h2{font:800 26px/1.1 var(--disp);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.sw{width:16px;height:16px;border-radius:4px;background:var(--c);flex:none}
+.vnote{margin:0 0 6px;color:var(--mute);max-width:64ch}
+.vr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
+.vn{font:800 18px/1.3 var(--disp);color:var(--mute);text-align:right}
+.vr p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.vb{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.vb.plan{background:var(--red);color:var(--on-red)}
+.vb.opt{border:1px solid var(--ink)}
+.vb.out{background:var(--panel);color:var(--mute);border:1px solid var(--line)}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-bottom:34px}
+.fd{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.fd .zh{font-size:30px;font-weight:600;line-height:1.2;margin:0}
+.fd .fpy{margin:0;color:var(--mute);font-size:15px}
+.fd h3{margin:8px 0 4px;font-size:18px;display:flex;align-items:center;gap:8px}
+.fd p{margin:0}
+.chili{display:inline-flex;gap:1px}
+.chili svg{width:16px;height:16px;color:var(--line)}
+.chili svg.on{color:var(--red)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ph .zh{font-size:24px;font-weight:600}
+.ph p{margin:0;color:var(--mute)}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.kc{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kc h3{margin:0 0 6px;font:800 23px var(--disp)}
+.kc ul{margin:0;padding-left:18px}
+.kc li{margin:5px 0}
+.kc .zh{margin:0 0 4px;font-size:17px;font-weight:600}
+.src{margin-top:28px;font-size:15px}
+.src summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.src li{margin:4px 0}
+.src a{overflow-wrap:anywhere}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(10,4,3,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden],.show[hidden],.toast[hidden]{display:none}
+.sheet .in{background:var(--bg);width:min(620px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:10px 14px 22px}
+.sheet .pc{border:0;padding:4px 2px}
+.shd{display:flex;justify-content:flex-end}
+.show{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;overflow:auto}
+.show .x{position:absolute;top:14px;right:14px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#111;font-weight:700;cursor:pointer}
+.show .cp{position:absolute;top:14px;left:14px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#111;font-weight:700;cursor:pointer}
+.show p{margin:0}
+.show .l1{font:500 clamp(24px,6vw,40px)/1.2 var(--zh);color:#555;margin-bottom:8px}
+.show .l2{font:700 clamp(42px,12vw,112px)/1.15 var(--zh);word-break:break-all}
+.show .l3{font:500 clamp(20px,5vw,34px)/1.3 var(--zh);margin-top:14px}
+.show .l4{font-size:18px;color:#555;margin-top:16px}
+.show .l5{font-size:16px;color:#555;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;font-size:15px}
+@media (min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:20px}}
+@media (min-width:960px){.plan{grid-template-columns:minmax(0,1fr) 340px;gap:48px}.plan aside{position:sticky;top:76px;align-self:start}.tl>li{grid-template-columns:64px 24px minmax(0,1fr)}.tl .t{font-size:22px}}
+@media (max-width:600px){.hd{grid-template-columns:1fr}h1{font-size:36px}.count{text-align:left;display:flex;gap:8px;align-items:baseline}.count b{display:inline;font-size:30px}.tabs a{padding:0 9px;font-size:18px}#sky{height:124px}.favrow{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none}.favrow::-webkit-scrollbar{display:none}.fav{flex:none;min-width:138px;scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none;outline:2px solid var(--dc)}}
+
+/* ---- Chiang Mai ---- */
+:root{--sky:#2a2152;--blue:#1d4fd8;--on-blue:#ffffff;--plum:#7e2f9a;--on-plum:#ffffff;--amber:#9a5200;--on-amber:#ffffff;
+--zh:Thonburi,"Sukhumvit Set","Noto Sans Thai","Leelawadee UI",Tahoma,"PingFang SC",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#15102b;--blue:#86a8ff;--on-blue:#0a1433;--plum:#dba4f2;--on-plum:#2a0d36;--amber:#ffb75e;--on-amber:#2a1600}}
+:root[data-theme=dark]{--sky:#15102b;--blue:#86a8ff;--on-blue:#0a1433;--plum:#dba4f2;--on-plum:#2a0d36;--amber:#ffb75e;--on-amber:#2a1600}
+.d4{--dc:var(--blue);--on:var(--on-blue)}.d5{--dc:var(--plum);--on:var(--on-plum)}.d6{--dc:var(--amber);--on:var(--on-amber)}
+.pin.d4 .c{fill:var(--blue)}.pin.d4 .num{fill:var(--on-blue)}.pin.d5 .c{fill:var(--plum)}.pin.d5 .num{fill:var(--on-plum)}
+.pin.d6 .c{fill:var(--amber)}.pin.d6 .num{fill:var(--on-amber)}
+.moat{fill:var(--river);fill-opacity:.25;stroke:var(--river);stroke-width:9px;stroke-linejoin:round}
+#sky .cmf{fill:#fff;fill-opacity:.07}#sky .cmm{fill:#000;fill-opacity:.22}#sky .cmt{fill:#000;fill-opacity:.4}#sky .cmg{fill:#f4c04e}
+#sky .lan{animation:cmfloat 8s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes cmfloat{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+@media (prefers-reduced-motion:reduce){#sky .lan{animation:none}}
+.hset p{margin:0 0 8px;color:var(--mute);font-size:15px;line-height:1.45}.hset textarea{display:block;width:100%;font:15px/1.4 var(--text);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:0 0 10px;resize:vertical}.herr{color:var(--red);font-size:14px;margin:0 0 8px}.hnote{font-size:13px;color:var(--mute)}.lnk{border:0;background:none;padding:0;color:var(--red);font:inherit;text-decoration:underline;cursor:pointer}
+.back{display:inline-flex;align-items:center;gap:3px;margin:0 0 12px -2px;padding:7px 13px 7px 7px;border-radius:999px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font:600 15px/1 var(--text)}.back .ic{width:17px;height:17px;vertical-align:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4.5" r="1.9" fill="currentColor" stroke="none"/><path d="M12.8 8.6 10.6 14l-3 6.5M10.6 14l3.6 3 .9 4M12.4 9.4 8.8 12M12.9 9.1l2.8 3 2.6.6"/></symbol>
+<symbol id="i-metro" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8.5 21l2-4M15.5 21l-2-4M9 13.5h.01M15 13.5h.01"/></symbol>
+<symbol id="i-taxi" viewBox="0 0 24 24"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17zM4 13h16M10 4h4v3h-4z"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></symbol>
+<symbol id="i-cable" viewBox="0 0 24 24"><path d="M2 4l20 5M12 6.5V10"/><rect x="7" y="10" width="10" height="9" rx="2"/><path d="M7 14h10"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 2.5c.9 0 1.4.8 1.4 1.8V9l7 4v2l-7-2v4.5l2 1.5V21l-3.4-1-3.4 1v-2l2-1.5V13l-7 2v-2l7-4V4.3c0-1 .5-1.8 1.4-1.8z"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM14 3l-4 8M19 4l-6 7"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="12" r="1.6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-chili" viewBox="0 0 24 24"><path d="M15 6.5c-1 6-5 10.5-11 12.5 0 0 1 1.5 3 1.5 7 0 11-6 11-12 0-1.2-1.3-2.2-3-2z" fill="currentColor" stroke="none"/><path d="M16.5 6.5c0-2 1-3.2 3-3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-moto" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2.5-6H8.5M13.5 11l1.5-5h3M15 17l-2.5-6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap hd">
+    <div>
+      <a class="back" href="../index.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Mis viajes</a>
+      <h1>Chiang Mai en 4 días</h1>
+      <p class="sub">Del miércoles 30 de diciembre al lunes 4 de enero, con base en Chang Khlan.</p>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+  <svg id="sky" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Doi Suthep con su chedi dorado, templos lanna y farolillos de Nochevieja en el cielo"></svg>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap" id="tabs">
+    <a href="#plan" data-v="plan">Plan</a>
+    <a href="#sitios" data-v="sitios">Mapa</a>
+    <a href="#comer" data-v="comer">Comer</a>
+    <a href="#kit" data-v="kit">Kit</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="v-plan" class="view" aria-label="Plan día a día">
+    <div class="favs">
+      <h2><svg class="ic hrt" aria-hidden="true"><use href="#i-heart"/></svg>Vuestra lista, ya colocada</h2>
+      <div class="favrow" id="favs"></div>
+    </div>
+    <div class="days" id="days" role="group" aria-label="Elegir día"></div>
+    <div class="plan">
+      <div><div class="dh" id="dh"></div><ol class="tl" id="tl"></ol></div>
+      <aside id="aside" aria-label="Notas del día"></aside>
+    </div>
+  </section>
+
+  <section id="v-sitios" class="view" hidden aria-label="Mapa y sitios">
+    <div class="filt" id="filt" role="group" aria-label="Filtrar"></div>
+    <div class="mapbox" id="mapbox">
+      <svg id="map" role="img" aria-label="Mapa esquemático de Chiang Mai con los sitios del plan"></svg>
+      <div class="zb">
+        <button id="zin" aria-label="Acercar">+</button>
+        <button id="zout" aria-label="Alejar">−</button>
+        <button id="zfit" aria-label="Encajar todo"><svg class="ic" aria-hidden="true"><use href="#i-fit"/></svg></button>
+      </div>
+    </div>
+    <p class="mnote">Posiciones aproximadas: arrastrad y pellizcad para moveros, tocad un punto para ver qué es. Doi Inthanon, los elefantes y la fiesta de Nochevieja quedan fuera de este mapa de la ciudad; sus fichas están abajo. El botón Más fotos abre muchas más en Google y los de mapas sirven para ir de verdad.</p>
+    <div id="msel"></div>
+    <div id="cards"></div>
+  </section>
+
+  <section id="v-comer" class="view" hidden aria-label="Comer">
+    <h2 class="vh">Qué pedir</h2>
+    <p class="lead">Para el picante: ไม่เผ็ด (mai phet) es sin, เผ็ดนิดหน่อย (phet nit noi) un poco y เผ็ดมาก (phet mak) mucho. Las frases de abajo se pueden enseñar en grande.</p>
+    <div class="foods" id="foods"></div>
+    <h2 class="vh">Frases para enseñar</h2>
+    <div id="phr"></div>
+  </section>
+
+  <section id="v-kit" class="view" hidden aria-label="Kit práctico">
+    <h2 class="vh">Kit práctico</h2>
+    <div class="kit" id="kit"></div>
+    <details class="src"><summary>Fuentes de horarios, precios y datos</summary><ul id="src"></ul></details>
+    <details class="src" id="credbox" hidden><summary>Créditos de las fotos (Wikimedia Commons)</summary><ul id="cred"></ul><p class="cr">Recortadas y comprimidas para esta app. Tocad el autor para ver la foto original y su ficha en Wikimedia Commons.</p></details>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="in" role="dialog" aria-modal="true" aria-label="Ficha del sitio">
+    <div class="shd"><button class="btn" id="shx">Cerrar</button></div>
+    <div id="shc"></div>
+  </div>
+</div>
+<div class="show" id="show" hidden role="dialog" aria-modal="true" aria-label="Texto para enseñar">
+  <button class="cp" id="swc">Copiar</button>
+  <button class="x" id="swx">Cerrar</button>
+  <p class="l1" id="sw1"></p><p class="l2" id="sw2"></p><p class="l3" id="sw3"></p><p class="l4" id="sw4"></p><p class="l5" id="sw5"></p>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem('cm1.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cm1.'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DL={"d1":"Mié 30","d2":"Jue 31","d3":"Vie 1","d4":"Sáb 2","d5":"Dom 3","d6":"Lun 4"};
+
+/* ---------- places ---------- */
+const PL={"hotel":{"n":"Vuestro apartamento","s":"Apartamento","en":"Chang Khlan Road","zh":"ถนนช้างคลาน","zs":"ช้างคลาน","py":"Thanon Chang Khlan","addr":"","ll":[18.7745,99.0008],"st":"base","w":"Vuestra base en Chang Khlan, la zona del Night Bazaar, junto al río Ping. Su nombre y dirección se añaden en Kit y quedan solo en este dispositivo.","f":[["Night Bazaar","1,7 km, ~20 min a pie"],["Tha Phae Gate","2,9 km"],["Aeropuerto","4 km, ~15 min en coche"]],"tip":"Avisad a la anfitriona de que llegáis hacia las 18:30: en el edificio hay pisos con check-in solo hasta las 17:00."},"cnx":{"n":"Aeropuerto de Chiang Mai (CNX)","s":"Aeropuerto","en":"Chiang Mai International Airport","zh":"ท่าอากาศยานเชียงใหม่","zs":"สนามบินเชียงใหม่","py":"Sanam bin Chiang Mai","ll":[18.7668,98.9626],"st":"base","w":"Aeropuerto pequeño, a unos 15 minutos de la ciudad.","f":[["Al apartamento","~15 min en Grab o taxi"]]},"nb":{"n":"Night Bazaar","s":"Night Bazaar","en":"Chiang Mai Night Bazaar","zh":"ไนท์บาซาร์ เชียงใหม่","zs":"ไนท์บาซาร์","py":"Nai baa-saa","ll":[18.7853,99.0007],"st":"opt","w":"El mercado nocturno de todos los días en Chang Khlan Road: puestos de artesanía y ropa, y patios de comida (Kalare, Anusarn) con música en directo.","f":[["Horario","Todos los días, ~18:00–24:00"],["Precio","Gratis"]],"tip":"Se regatea con una sonrisa y sin prisa. En los patios de comida, efectivo."},"tpg":{"n":"Puerta de Tha Phae","s":"Tha Phae","en":"Tha Phae Gate","zh":"ประตูท่าแพ","zs":"ประตูท่าแพ","py":"Pratu Tha Phae","ll":[18.7877,98.9934],"st":"opt","w":"La puerta este de la muralla, de ladrillo rojo, junto al foso: el punto de encuentro de la ciudad y la salida del mercado del domingo.","f":[["Precio","Gratis"]]},"wcl":{"n":"Wat Chedi Luang","s":"Chedi Luang","en":"Wat Chedi Luang Varavihara","zh":"วัดเจดีย์หลวงวรวิหาร","zs":"วัดเจดีย์หลวง","py":"Wat Chedi Luang","ll":[18.7869,98.9867],"st":"opt","w":"El gran chedi de ladrillo del siglo XV, el más alto de la antigua Lanna, medio derruido por un terremoto. Elefantes de piedra en la base y el pilar de la ciudad en el recinto.","f":[["Precio","40–50 THB"],["Horario","~06:00–18:00"]],"tip":"Por la mañana hay \"monk chat\": monjes que charlan en inglés con quien se acerque."},"wpt":{"n":"Wat Phan Tao","s":"Phan Tao","en":"Wat Phan Tao","zh":"วัดพันเตา","zs":"วัดพันเตา","py":"Wat Phan Tao","ll":[18.7874,98.9874],"st":"opt","w":"Un vihara de teca oscura, antiguo salón de palacio, pegado a Chedi Luang. Pequeño y de lo más fotogénico de la ciudad.","f":[["Precio","Donativo"]]},"wps":{"n":"Wat Phra Singh","s":"Phra Singh","en":"Wat Phra Singh Woramahawihan","zh":"วัดพระสิงห์วรมหาวิหาร","zs":"วัดพระสิงห์","py":"Wat Phra Sing","ll":[18.7886,98.9819],"st":"opt","w":"El templo más venerado de la ciudad. El Buda Phra Singh está en el Viharn Lai Kham, un salón de madera dorada con murales antiguos.","f":[["Precio","Recinto gratis; Viharn Lai Kham ~40 THB"],["Horario","06:00–20:00 (salones 08:00–17:00)"]]},"wcm":{"n":"Wat Chiang Man","s":"Chiang Man","en":"Wat Chiang Man","zh":"วัดเชียงมั่น","zs":"วัดเชียงมั่น","py":"Wat Chiang Man","ll":[18.7939,98.9894],"st":"opt","w":"El templo más antiguo, de cuando se fundó la ciudad a finales del siglo XIII. Su chedi descansa sobre una fila de elefantes.","f":[["Precio","Gratis (donativo)"],["Horario","Desde las 08:00"]]},"ksy":{"n":"Khao Soi Khun Yai","s":"Khao Soi Khun Yai","en":"Khao Soi Khun Yai","zh":"ข้าวซอยคุณยาย","zs":"ข้าวซอยคุณยาย","py":"Khao soi khun yai","ll":[18.7952,98.9822],"st":"opt","w":"El khao soi \"de la abuela\": un puesto sencillo junto al foso norte, frente a Wat Lok Moli. De pollo o de ternera, con encurtidos, chalota y lima aparte.","f":[["Horario","10:00–14:00; cerrado los domingos"],["Dónde","Sri Poom Soi 8"]],"tip":"Se acaba pronto: mejor antes de las 13:00."},"wlm":{"n":"Wat Lok Moli","s":"Lok Moli","en":"Wat Lok Moli","zh":"วัดโลกโมฬี","zs":"วัดโลกโมฬี","py":"Wat Lok Moli","ll":[18.7967,98.9817],"st":"opt","w":"Un chedi de ladrillo del siglo XVI y un vihara de teca negra, justo fuera del foso norte."},"cap":{"n":"Punto de encuentro de Nochevieja","s":"Central Airport","en":"Central Chiang Mai Airport","zh":"เซ็นทรัล เชียงใหม่ แอร์พอร์ต","zs":"เซ็นทรัล แอร์พอร์ต","py":"Central Chiang Mai Airport","ll":[18.7674,98.9748],"st":"opt","w":"El centro comercial junto al aeropuerto. El punto de encuentro está delante del aparcamiento de Go Wholesale, y de aquí salen los traslados a la fiesta.","f":[["Cuándo","31 dic, 17:30–18:30"],["Desde el apartamento","~10–15 min en Grab"]]},"cad":{"n":"CAD Countdown (Nochevieja)","s":"CAD Countdown","en":"The CAD Cultural Lanna Mae On","zh":"อำเภอแม่ออน","zs":"แม่ออน","py":"Mae On","st":"opt","w":"La fiesta reservada, en Mae On, a las afueras: cena buffet lanna, espectáculos, suelta de farolillos antes de medianoche y fuegos artificiales.","f":[["Horario","18:30–01:00 (puede moverse)"],["Farolillos","23:30–23:59, 2 por persona"],["Fuegos","00:00–00:30"]],"tip":"Por la noche hace 12–15 °C: chaqueta. La cena no incluye alcohol y las entradas no se devuelven."},"eh":{"n":"Elephant Home","s":"Elephant Home","en":"Chiang Mai's Elephant Home Sanctuary","zh":"","zs":"","st":"opt","w":"Santuario pequeño de elefantes rescatados de campos de tala y de paseos turísticos: sin montar, sin ganchos ni cadenas. Grupos de 10 personas como máximo, a ~1 h al sur.","f":[["Programa","Medio día de tarde"],["Recogida","12:00–12:30 en el apartamento"],["Vuelta","17:30–18:00"],["Precio","1.700 THB por adulto, en efectivo allí"]],"tip":"Se les da de comer, se preparan bolas de vitaminas y hay baño de barro y en el río: ropa de cambio. Cancelación con al menos 24 h."},"hp":{"n":"Huen Phen","s":"Huen Phen","en":"Huen Phen restaurant","zh":"เฮือนเพ็ญ","zs":"เฮือนเพ็ญ","py":"Huean Phen","ll":[18.7838,98.9853],"st":"opt","w":"Cocina lanna de toda la vida en la ciudad antigua: de día, comedor sencillo; de noche, salones llenos de antigüedades.","f":[["Horario","08:30–16:30 y 17:00–22:00"],["Dónde","112 Ratchamankha Rd"]],"tip":"Para probar de todo: el plato del norte con sai ua, nam prik num y khaep mu."},"kmp":{"n":"Sendero Kew Mae Pan","s":"Kew Mae Pan","en":"Kew Mae Pan Nature Trail Doi Inthanon","zh":"เส้นทางศึกษาธรรมชาติกิ่วแม่ปาน","zs":"กิ่วแม่ปาน","py":"Kiu Mae Pan","st":"opt","w":"Un bucle de 3,2 km en Doi Inthanon: bosque nuboso y una cresta abierta con vistas al mar de nubes y a las pagodas gemelas.","f":[["Duración","2–3 h"],["Guía","Obligatorio, 200 THB por grupo"],["Horario","06:00–16:00; abierto de noviembre a mayo"]],"tip":"Mejor a primera hora: las mañanas despejadas dan las mejores vistas y la niebla puede taparlas."},"sum":{"n":"Cumbre de Doi Inthanon y Ang Ka","s":"Cumbre","en":"Doi Inthanon Summit Ang Ka Nature Trail","zh":"ยอดดอยอินทนนท์","zs":"ดอยอินทนนท์","py":"Doi Inthanon","st":"opt","w":"El techo de Tailandia, a 2.565 m. La cumbre es bosque y no tiene vistas; lo bonito es el paseo de pasarelas de Ang Ka entre árboles cubiertos de musgo.","f":[["Altitud","2.565 m"],["Entrada al parque","300 THB por extranjero"],["Ang Ka","Bucle de ~350 m"]],"tip":"Arriba hace frío de verdad, aunque abajo haga calor."},"tpd":{"n":"Pagodas gemelas del Rey y la Reina","s":"Pagodas","en":"Twin Royal Pagodas Doi Inthanon","zh":"พระมหาธาตุนภเมทนีดล นภพลภูมิสิริ","zs":"พระมหาธาตุเจดีย์","py":"Phra Mahathat Chedi","st":"opt","w":"Las dos pagodas levantadas en honor del rey Bhumibol y la reina Sirikit, entre jardines y con vistas sobre las montañas.","f":[["Precio","100 THB, aparte del parque"],["Horario","06:00–17:30"]],"tip":"A media mañana se llenan de gente."},"wach":{"n":"Cascada Wachirathan","s":"Wachirathan","en":"Wachirathan Waterfall","zh":"น้ำตกวชิรธาร","zs":"น้ำตกวชิรธาร","py":"Nam tok Wachirathan","st":"opt","w":"Una de las cascadas más bonitas del parque, junto a la carretera de subida. Parada corta."},"wsr":{"n":"Wat Sri Suphan (Templo de Plata)","s":"Templo de Plata","en":"Wat Sri Suphan Silver Temple","zh":"วัดศรีสุพรรณ","zs":"วัดศรีสุพรรณ","py":"Wat Si Suphan","ll":[18.7801,98.9853],"st":"opt","w":"El salón de ordenación forrado de plata, aluminio y níquel repujados, en el barrio de los plateros de Wua Lai.","f":[["Precio","50 THB"],["Horario","07:00–17:30; los sábados hasta las 23:00"]],"tip":"Las mujeres no pueden entrar en el salón de plata (ubosot), pero sí verlo por fuera y recorrer el resto del recinto."},"wls":{"n":"Mercado del sábado (Wua Lai)","s":"Mercado sábado","en":"Wua Lai Saturday Walking Street","zh":"ถนนคนเดินวัวลาย","zs":"ถนนคนเดินวัวลาย","py":"Thanon khon doen Wua Lai","ll":[18.7796,98.9862],"st":"opt","w":"La calle de los plateros se cierra al tráfico y se llena de puestos de artesanía y comida. Más tranquilo que el del domingo.","f":[["Horario","Sábados, ~16:00–22:00"],["Precio","Gratis"]]},"mtr":{"n":"Inicio del Monk's Trail","s":"Monk's Trail","en":"Wat Pha Lat Monk's Trail","zh":"เส้นทางเดินวัดผาลาด","zs":"ทางเดินวัดผาลาด","py":"Thang doen Wat Pha Lat","ll":[18.7995,98.9455],"st":"opt","w":"El sendero de los monjes empieza al final de Suthep Road, pasado el zoo, junto a la antena de la radio del ejército.","f":[["Entrada","100 THB por extranjero (desde octubre de 2025)"],["Taquilla","Desde las ~08:30, en efectivo"]]},"wpl":{"n":"Wat Pha Lat","s":"Pha Lat","en":"Wat Pha Lat","zh":"วัดผาลาด","zs":"วัดผาลาด","py":"Wat Pha Lat","ll":[18.7983,98.9332],"st":"opt","w":"El templo del bosque, entre rocas, agua y vistas a la ciudad. Muy tranquilo: a mucha gente le gusta más que Doi Suthep.","f":[["Caminata","~3 km, unos 45 min desde el inicio"],["Precio","Gratis (el sendero, 100 THB)"]]},"wds":{"n":"Wat Phra That Doi Suthep","s":"Doi Suthep","en":"Wat Phra That Doi Suthep","zh":"วัดพระธาตุดอยสุเทพราชวรวิหาร","zs":"วัดพระธาตุดอยสุเทพ","py":"Wat Phra That Doi Suthep","ll":[18.8048,98.9216],"st":"opt","w":"El templo más sagrado del norte: un chedi dorado en lo alto de la montaña, con escalinata de nagas y vistas a toda la ciudad.","f":[["Precio","30–50 THB"],["Horario","~06:00–20:00"],["Al centro","Songthaew o Grab, ~35–45 min"]],"tip":"Hombros y rodillas tapados (prestan pareos en la entrada)."},"nim":{"n":"Nimman","s":"Nimman","en":"Nimmanhaemin Road","zh":"ถนนนิมมานเหมินท์","zs":"นิมมาน","py":"Nimman","ll":[18.7998,98.9678],"st":"opt","w":"El barrio moderno junto a la universidad: cafés, tiendas de diseño y restaurantes. Buen sitio para comer al bajar de Doi Suthep."},"ttt":{"n":"Tong Tem Toh","s":"Tong Tem Toh","en":"TongTemToh Nimman","zh":"ตองเต็มโต๊ะ","zs":"ตองเต็มโต๊ะ","py":"Tong Tem To","ll":[18.8012,98.9669],"st":"opt","w":"Cocina del norte sin complicaciones en Nimman Soi 13: carnes a la brasa, dips y curris, con opción de poco picante.","f":[["Horario","Todos los días, 08:00–23:00"]],"tip":"Su plato estrella es el gaeng hang lay, el curri de cerdo de origen shan."},"wum":{"n":"Wat Umong","s":"Wat Umong","en":"Wat Umong Suan Puthatham","zh":"วัดอุโมงค์สวนพุทธธรรม","zs":"วัดอุโมงค์","py":"Wat U-mong","ll":[18.783,98.9512],"st":"opt","w":"Un templo del bosque con túneles de ladrillo llenos de budas, un estanque y árboles con proverbios colgados."},"sws":{"n":"Mercado del domingo (Tha Phae)","s":"Mercado domingo","en":"Chiang Mai Sunday Walking Street","zh":"ถนนคนเดินท่าแพ","zs":"ถนนคนเดินท่าแพ","py":"Thanon khon doen Tha Phae","ll":[18.788,98.9895],"st":"opt","w":"Cada domingo se cierra Ratchadamnoen Road desde Tha Phae Gate hacia Wat Phra Singh: casi un kilómetro de puestos de artesanía y comida.","f":[["Horario","Domingos, ~16:00–23:00"]],"tip":"A partir de las 19:00 hay muchísima gente: el móvil y la cartera, a buen recaudo."},"war":{"n":"Mercado Warorot (Kad Luang)","s":"Warorot","en":"Warorot Market","zh":"ตลาดวโรรส","zs":"กาดหลวง","py":"Kat Luang","ll":[18.7905,98.9996],"st":"opt","w":"El gran mercado local junto al río: comida del norte para llevar (sai ua, nam prik, khaep mu), frutas secas y telas."},"kms":{"n":"Khao Soi Mae Sai","s":"Khao Soi Mae Sai","en":"Khao Soi Mae Sai","zh":"ข้าวซอยแม่สาย","zs":"ข้าวซอยแม่สาย","py":"Khao soi Mae Sai","ll":[18.8025,98.9805],"st":"opt","w":"Khao soi con Bib Gourmand de Michelin, en un local pequeño al noroeste de la muralla. Solo efectivo.","f":[["Horario","Lunes a sábado, 08:00–16:00"]]},"wsd":{"n":"Wat Suan Dok","s":"Suan Dok","en":"Wat Suan Dok","zh":"วัดสวนดอก","zs":"วัดสวนดอก","py":"Wat Suan Dok","ll":[18.7881,98.9681],"st":"opt","w":"Un templo de chedis blancos, las tumbas de la familia real de Chiang Mai, al oeste de la ciudad antigua. Precioso al atardecer."},"crt":{"n":"Chiang Rai (Templo Blanco)","s":"Chiang Rai","en":"Wat Rong Khun White Temple","zh":"วัดร่องขุ่น","zs":"วัดร่องขุ่น","py":"Wat Rong Khun","st":"out","w":"Lo descartasteis por distancia: son 3–3,5 h de ida y otras tantas de vuelta. Queda para otro viaje."}};
+const TC={};
+for(const [k,v] of Object.entries(TC))Object.assign(PL[k],v);
+
+/* photo searches: the page cannot load images from other sites, so each place links out to real photos */
+const PQ={"nb":"Chiang Mai Night Bazaar","tpg":"Tha Phae Gate Chiang Mai","wcl":"Wat Chedi Luang Chiang Mai","wpt":"Wat Phan Tao Chiang Mai","wps":"Wat Phra Singh Chiang Mai Viharn Lai Kham","wcm":"Wat Chiang Man Chiang Mai","ksy":"Khao Soi Khun Yai Chiang Mai","wlm":"Wat Lok Moli Chiang Mai","cap":"Central Chiang Mai Airport mall","cad":"CAD Chiang Mai New Year countdown lanterns","eh":"Elephant Home sanctuary Chiang Mai","hp":"Huen Phen Chiang Mai","kmp":"Kew Mae Pan Nature Trail Doi Inthanon","sum":"Ang Ka Nature Trail Doi Inthanon","tpd":"Twin Royal Pagodas Doi Inthanon","wach":"Wachirathan Waterfall","wsr":"Wat Sri Suphan silver temple","wls":"Wua Lai Walking Street Saturday market","mtr":"Monk's Trail Wat Pha Lat","wpl":"Wat Pha Lat Chiang Mai","wds":"Wat Phra That Doi Suthep","nim":"Nimmanhaemin Road Chiang Mai","ttt":"TongTemToh Chiang Mai","wum":"Wat Umong Chiang Mai tunnels","sws":"Chiang Mai Sunday Walking Street","war":"Warorot Market Chiang Mai","kms":"Khao Soi Mae Sai Chiang Mai","wsd":"Wat Suan Dok Chiang Mai","crt":"Wat Rong Khun White Temple Chiang Rai","hotel":"Chang Khlan Road Chiang Mai"};
+
+/* hotel details are not in the published files: they are pasted once in Kit and kept only on this device */
+const HKEY='cm1.hotelLocal';
+const HOTEL_LOCAL=(()=>{try{const v=JSON.parse(localStorage.getItem(HKEY)||'null');return v&&typeof v==='object'?v:null}catch(e){return null}})();
+if(HOTEL_LOCAL){const {pq,...rest}=HOTEL_LOCAL;Object.assign(PL.hotel,rest);if(pq)PQ.hotel=pq;}
+function hotelBox(){
+ if(HOTEL_LOCAL)return `<p class="zh">${esc(PL.hotel.zh)}</p><p class="zh">${esc(PL.hotel.addr||'')}</p><p class="hnote">Guardado solo en este dispositivo. <button type="button" class="lnk" id="hdel">Quitar</button></p>`;
+ return `<div class="hset"><p>El nombre y la dirección del hotel no van en la web publicada. Pega aquí su código y se guardará solo en este dispositivo, también para la tarjeta del taxista.</p><textarea id="hcode" rows="3" placeholder="Código del hotel" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="herr" id="herr" hidden>Ese código no parece válido.</p><button type="button" class="btn pri" id="hsave">Guardar en este dispositivo</button></div>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target&&e.target.closest?e.target:null;if(!t)return;
+ if(t.closest('#hsave')){const raw=(document.getElementById('hcode').value||'').trim();let v=null;
+  try{v=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))}catch(err){}
+  const bad=document.getElementById('herr');
+  if(!v||typeof v!=='object'||Array.isArray(v)||!(v.zh||v.addr)){bad.hidden=false;return}
+  try{localStorage.setItem(HKEY,JSON.stringify(v))}catch(err){bad.textContent='No se ha podido guardar en este dispositivo.';bad.hidden=false;return}
+  location.reload()}
+ if(t.closest('#hdel')){try{localStorage.removeItem(HKEY)}catch(err){}location.reload()}
+});
+
+const photos=q=>`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`;
+const photosOf=id=>photos(PQ[id]||((PL[id].en||PL[id].n)+' Chiang Mai'));
+/* freely licensed photos from Wikimedia Commons, shipped with the page: PH = photo, PP = place -> photos */
+/*PH:start*/const PH={};const PP={};/*PH:end*/
+const licA=p=>p.lu?`<a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.l)}</a>`:esc(p.l);
+const credit=p=>`Foto: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.a||'autor sin nombre')}</a>${p.y?' ('+esc(p.y)+')':''}, ${licA(p)}, recortada`;
+function gallery(id){const ks=PP[id]||[];if(!ks.length)return '';
+ return `<div class="gal"><div class="gtrack" tabindex="0" aria-label="Fotos de ${esc(PL[id].n)}">${ks.map(k=>{const p=PH[k];return `<figure class="gi"><img src="${esc(p.f)}" alt="${esc(p.c||PL[id].n)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"><figcaption>${p.c?esc(p.c)+'. ':''}${credit(p)}</figcaption></figure>`}).join('')}</div>${ks.length>1?`<div class="gnav"><button class="gb" data-gal="-1" aria-label="Foto anterior">‹</button><button class="gb" data-gal="1" aria-label="Foto siguiente">›</button></div>`:''}</div>`}
+
+/* ---------- plan ---------- */
+const DAYS=[{"id":"d1","tab":"Mié 30","sub":"Llegada","title":"Llegada y Night Bazaar","sum":"Día de tránsito: llegáis por la tarde, dejáis las maletas y salís a cenar al mercado nocturno, a un paseo del apartamento.","facts":["Anochece ~18:00","Noches de 12–15 °C"],"items":[{"t":"17:40","p":"cnx","ic":"plane","h":"Aterrizaje en Chiang Mai","d":"Vuelo nacional desde Bangkok: la inmigración ya la habéis pasado allí. Maletas y salida, poco más de media hora."},{"mv":"taxi","d":"Grab o taxi del aeropuerto, ~15 min (4 km)"},{"t":"18:30","p":"hotel","ic":"bed","h":"Llegada al apartamento","d":"Check-in con la anfitriona; mejor avisarla antes de la hora."},{"mv":"walk","d":"A pie ~20 min, o Grab 5 min"},{"t":"19:30","p":"nb","ic":"food","h":"Night Bazaar y cena","d":"Paseo entre puestos y cena en los patios de comida de Kalare o Anusarn."}],"planB":["Si el vuelo se retrasa, no pasa nada: el Night Bazaar abre hasta medianoche."],"ojo":["Sacad bahts en el aeropuerto: cada retirada cuesta 220–250 THB de comisión, así que mejor una sola grande.","Grab instalado antes de salir: es lo más cómodo para moverse."]},{"id":"d2","tab":"Jue 31","sub":"Templos y Nochevieja","title":"Templos de la ciudad antigua y farolillos de Nochevieja","sum":"Mañana de templos a pie por la ciudad antigua y khao soi para comer. Tarde de descanso y, por la noche, la fiesta reservada: cena, espectáculos, farolillos y fuegos.","facts":["Templos: hombros y rodillas tapados","Noche 12–15 °C: chaqueta"],"items":[{"mv":"taxi","d":"Grab hasta Tha Phae Gate, ~10 min"},{"t":"09:00","p":"tpg","h":"Puerta de Tha Phae","d":"La foto en la muralla y a caminar hacia el centro de la ciudad antigua."},{"mv":"walk","d":"A pie, ~10 min"},{"t":"09:20","p":"wcl","h":"Wat Chedi Luang","d":"El gran chedi en ruinas. Por la mañana hay monjes que charlan con los visitantes."},{"mv":"walk","d":"Al lado"},{"t":"10:10","p":"wpt","h":"Wat Phan Tao","d":"El vihara de teca oscura, pegado a Chedi Luang."},{"mv":"walk","d":"A pie, ~10 min"},{"t":"10:40","p":"wps","h":"Wat Phra Singh","d":"El templo más venerado; merece la pena entrar en el Viharn Lai Kham."},{"mv":"walk","d":"A pie ~15 min, o Grab"},{"t":"11:45","p":"wcm","h":"Wat Chiang Man","d":"El más antiguo de la ciudad, con su chedi de elefantes."},{"mv":"walk","d":"A pie, ~10 min"},{"t":"12:30","p":"ksy","ic":"food","h":"Khao soi de Khun Yai","d":"El plato de Chiang Mai, en el puesto de la abuela. Cierra a las 14:00."},{"mv":"taxi","d":"Grab al apartamento, ~15 min"},{"t":"14:00","p":"hotel","ic":"bed","h":"Piscina y siesta","d":"La noche será larga: volvéis hacia las 2 de la madrugada."},{"mv":"taxi","d":"Grab, ~10–15 min; salid con margen, que es Nochevieja"},{"t":"17:30","p":"cap","h":"Punto de encuentro","d":"Central Chiang Mai Airport, delante del aparcamiento de Go Wholesale. Con la acreditación del evento."},{"mv":"taxi","d":"Traslado del evento hasta Mae On"},{"t":"18:30","p":"cad","ic":"food","h":"CAD Countdown: cena y espectáculos","d":"Cena buffet lanna (sin alcohol), mercado y espectáculos."},{"t":"23:30","p":"cad","h":"Suelta de farolillos","d":"Dos farolillos por persona antes de medianoche."},{"t":"00:00","p":"cad","h":"Fuegos artificiales","d":"Hasta las 00:30. Para la vuelta, mejor bajar en el Night Bazaar: es lo más cerca del apartamento."}],"planB":["Si os cansáis de templos, Wat Chiang Man puede quedar para el lunes por la mañana."],"ojo":["No recogen en el hotel: se sale desde el punto de encuentro.","El horario puede moverse y las entradas no se devuelven.","En Nochevieja el tráfico y Grab van cargados."]},{"id":"d3","tab":"Vie 1","sub":"Elefantes","title":"Año Nuevo con elefantes","sum":"Mañana libre para dormir después de la fiesta. Por la tarde, medio día en Elephant Home, con recogida en el apartamento.","facts":["Recogida 12:00–12:30","Vuelta 17:30–18:00"],"items":[{"t":"10:00","p":"hotel","ic":"food","h":"Despertar sin prisa","d":"Desayuno tranquilo; ropa de cambio y efectivo para el santuario."},{"t":"12:00","p":"eh","ic":"taxi","h":"Recogida de Elephant Home","d":"Os recogen en el apartamento entre las 12:00 y las 12:30; ~1 h de trayecto hacia el sur."},{"t":"13:30","p":"eh","h":"Con los elefantes","d":"Darles de comer, preparar bolas de vitaminas, baño de barro y baño en el río."},{"mv":"taxi","d":"Vuelta al apartamento entre las 17:30 y las 18:00"},{"t":"18:00","p":"hotel","ic":"bed","h":"Ducha","d":"Después del barro, imprescindible."},{"mv":"taxi","d":"Grab, ~10–15 min"},{"t":"19:30","p":"hp","ic":"food","h":"Cena en Huen Phen","d":"Cocina lanna en la ciudad antigua; de noche, en sus salones de antigüedades."}],"planB":["Si estáis muy cansados, cena cerca del apartamento, en el Night Bazaar."],"ojo":["El 1 de enero es festivo: confirmad la recogida el día 31.","Pago en efectivo allí mismo; cancelación con al menos 24 h."]},{"id":"d4","tab":"Sáb 2","sub":"Doi Inthanon","title":"Doi Inthanon, el techo de Tailandia","sum":"Día de montaña: el sendero Kew Mae Pan a primera hora, la cumbre, las pagodas gemelas y una cascada. Vuelta a tiempo para el mercado del sábado.","facts":["Arriba hace frío: abrigo","Parque 300 THB + pagodas 100 THB"],"items":[{"ch":"d4tr","t":"07:00","q":"Cómo ir","opts":[{"k":"a","l":"Coche con conductor","rec":true,"why":"Salís a las 7:00, descansáis en el coche y llegáis frescos a la caminata.","items":[{"t":"07:00","p":"hotel","ic":"taxi","h":"Recogida del conductor","d":"Desayuno para llevar."},{"mv":"taxi","d":"~1,5–2 h hasta el parque"}]},{"k":"b","l":"Scooter","why":"Solo con carnet de moto (A) y permiso internacional con la categoría A: sin ellos, el seguro no cubre. Son 106 km de ida, 48 de ellos de subida.","items":[{"t":"06:30","p":"hotel","h":"Salida en scooter","d":"Scooter de 150–160 cc, casco y abrigo."},{"mv":"moto","d":"~2,5 h de subida"}]}]},{"t":"09:00","p":"kmp","h":"Sendero Kew Mae Pan","d":"Bucle de 3,2 km con guía local obligatorio (200 THB por grupo); 2–3 h."},{"mv":"taxi","d":"~10 min"},{"t":"11:45","p":"sum","h":"Cumbre y pasarelas de Ang Ka","d":"El punto más alto de Tailandia y un paseo corto entre musgo."},{"mv":"taxi","d":"~10 min"},{"t":"12:30","p":"tpd","h":"Pagodas gemelas","d":"Jardines y vistas; entrada aparte (100 THB)."},{"t":"13:30","ic":"food","h":"Comida en la montaña","d":"En los puestos y restaurantes del parque o del mercado hmong de la carretera."},{"mv":"taxi","d":"Bajando, ~30 min"},{"t":"15:00","p":"wach","h":"Cascada Wachirathan","d":"Parada corta junto a la carretera."},{"mv":"taxi","d":"~1,5–2 h de vuelta"},{"t":"18:30","p":"wls","ic":"food","h":"Mercado del sábado en Wua Lai","d":"Cena de puestos y el Templo de Plata, abierto hasta tarde los sábados."},{"mv":"walk","d":"En la misma calle"},{"t":"19:30","p":"wsr","h":"Wat Sri Suphan","d":"El Templo de Plata, iluminado."}],"planB":["Si el día amanece nublado, las pagodas y la cascada lucen igual: Kew Mae Pan es lo que más depende del cielo."],"ojo":["Kew Mae Pan solo con guía local; abre de 06:00 a 16:00.","Efectivo para entradas y guía."]},{"id":"d5","tab":"Dom 3","sub":"Doi Suthep","title":"Monk's Trail, Doi Suthep y mercado del domingo","sum":"La caminata de los monjes hasta Wat Pha Lat y Doi Suthep por la mañana, comida en Nimman y, por la noche, el mercado más famoso de la ciudad.","facts":["Caminata ~3,5 h hasta arriba","Sendero: 100 THB en efectivo"],"items":[{"mv":"taxi","d":"Grab hasta el inicio del sendero, ~20 min"},{"t":"08:30","p":"mtr","h":"Inicio del Monk's Trail","d":"Entrada en la taquilla (desde las ~08:30) y a seguir las marcas del sendero."},{"mv":"walk","d":"A pie, ~45 min de subida suave"},{"t":"09:15","p":"wpl","h":"Wat Pha Lat","d":"El templo del bosque, entre rocas y agua."},{"ch":"d5up","t":"10:00","q":"Subida a Doi Suthep","opts":[{"k":"a","l":"Andando","rec":true,"why":"Es la parte más empinada: al menos 1,5 h más, con buen calzado y agua.","items":[{"mv":"walk","d":"A pie, 1,5–2 h, empinado"},{"t":"11:45","p":"wds","h":"Wat Phra That Doi Suthep","d":"El chedi dorado y las vistas sobre la ciudad."}]},{"k":"b","l":"En songthaew","why":"Desde Wat Pha Lat se sale a la carretera y se sube en songthaew rojo o en Grab.","items":[{"mv":"taxi","d":"Songthaew rojo o Grab desde la carretera, ~15 min"},{"t":"10:30","p":"wds","h":"Wat Phra That Doi Suthep","d":"El chedi dorado y las vistas sobre la ciudad."}]}]},{"mv":"taxi","d":"Songthaew o Grab hasta Nimman, ~35–45 min"},{"t":"13:30","p":"ttt","ic":"food","h":"Comida en Tong Tem Toh","d":"Cocina del norte en Nimman; el gaeng hang lay es su plato estrella."},{"ch":"d5pm","t":"15:00","q":"Tarde","opts":[{"k":"a","l":"Descanso","rec":true,"why":"Después de la caminata y antes del mercado: piscina en el apartamento.","items":[{"mv":"taxi","d":"Grab, ~20 min"},{"t":"15:30","p":"hotel","ic":"bed","h":"Piscina y descanso","d":"Una hora tumbados antes del mercado."}]},{"k":"b","l":"Wat Umong","why":"Si os quedan fuerzas: el templo de los túneles está a ~10 min en Grab desde Nimman.","items":[{"mv":"taxi","d":"Grab, ~10 min"},{"t":"15:15","p":"wum","h":"Wat Umong","d":"Túneles con budas y un bosque tranquilo."}]}]},{"mv":"taxi","d":"Grab hasta Tha Phae Gate"},{"t":"18:00","p":"sws","ic":"food","h":"Mercado del domingo","d":"Desde Tha Phae Gate por Ratchadamnoen; cena de puestos."}],"planB":["Si hace mucho calor o estáis cansados, subid a Doi Suthep en songthaew y bajad andando solo hasta Wat Pha Lat."],"ojo":["Doi Suthep: hombros y rodillas tapados.","En el sendero no hay tiendas: agua para todo el camino."]},{"id":"d6","tab":"Lun 4","sub":"Salida","title":"Última mañana y salida","sum":"Mañana libre según la hora del vuelo: un mercado local o el templo que quedara pendiente, y Grab al aeropuerto.","facts":["Aeropuerto a ~15 min"],"items":[{"ch":"d6am","t":"09:00","q":"Última mañana","opts":[{"k":"a","l":"Mercado Warorot","rec":true,"why":"Para ver un mercado local de verdad y llevaros comida del norte para el camino.","items":[{"mv":"taxi","d":"Grab, ~10 min"},{"t":"09:15","p":"war","h":"Mercado Warorot","d":"Sai ua, khaep mu y frutas secas para el viaje."}]},{"k":"b","l":"Templo pendiente","why":"Si el día 31 se quedó alguno: Wat Lok Moli o Wat Chiang Man.","items":[{"mv":"taxi","d":"Grab, ~15 min"},{"t":"09:15","p":"wlm","h":"Wat Lok Moli","d":"El chedi de ladrillo junto al foso norte."}]}]},{"mv":"taxi","d":"Grab al apartamento y al aeropuerto, ~15 min"},{"t":"Según vuelo","p":"cnx","ic":"plane","h":"Vuelo","d":"Con unas 2 h de margen antes de la salida."}],"planB":[],"ojo":["Check-out: confirmad la hora con la anfitriona."]}];
+const FAV=[{"ids":["cad"],"l":"Farolillos de Nochevieja"},{"ids":["eh"],"l":"Elefantes"},{"ids":["kmp"],"l":"Doi Inthanon"},{"ids":["wpl"],"l":"Monk's Trail"},{"ids":["wds"],"l":"Doi Suthep"},{"ids":["wcl"],"l":"Templos de la ciudad"}];
+
+/* ---------- infographics triage ---------- */
+const VID=[];const VIDNOTE='';
+const FOOD=[["ข้าวซอย","khao soi","Khao soi",2,"El plato de Chiang Mai: sopa de curri con leche de coco y fideos de huevo, unos cocidos y otros fritos y crujientes por encima. Se acompaña de encurtidos, chalota y lima. De pollo (gai) o de ternera (neua)."],["ไส้อั่ว","sai ua","Salchicha del norte",1,"Salchicha de cerdo con hierba limón, lima kaffir y guindilla, a la brasa. Para picar con arroz glutinoso."],["น้ำพริกหนุ่ม","nam phrik num","Dip de chile verde",3,"Chile verde asado y machacado con ajo y chalota; se moja con verduras, arroz glutinoso o chicharrones."],["แคบหมู","khaep mu","Chicharrones",0,"La corteza de cerdo frita del norte, crujiente; el acompañante del nam phrik num."],["แกงฮังเล","kaeng hang le","Curri hang lay",1,"Curri de panceta de origen shan, con jengibre y tamarindo: más dulce y especiado que picante."],["ข้าวเหนียว","khao niao","Arroz glutinoso",0,"En el norte es el arroz de cada día: se come con la mano, haciendo bolitas."],["ข้าวขาหมู","khao kha mu","Codillo guisado con arroz",0,"Cerdo guisado con anís estrellado y canela sobre arroz, con huevo y verdura encurtida."],["ส้มตำ","som tam","Ensalada de papaya",3,"Papaya verde machacada con lima, salsa de pescado y chile. Para que no queme: \"phet nit noi\"."],["ผัดไทย","phat thai","Pad thai",0,"Fideos de arroz salteados con huevo, tofu o gambas y cacahuete; la lima y el chile se añaden al gusto."],["ชาไทย","cha thai","Té tailandés",0,"Té negro con leche condensada, frío y de color naranja. Con menos azúcar: \"wan noi\"."]];
+const PHR=[["สวัสดีครับ / ค่ะ","sa-wat-dii khrap / kha","Hola (khrap si habla un hombre, kha si habla una mujer)"],["ขอบคุณครับ / ค่ะ","khop khun khrap / kha","Gracias"],["ขอโทษครับ / ค่ะ","kho thot khrap / kha","Perdón, disculpe"],["ไม่เผ็ด","mai phet","Sin picante"],["เผ็ดนิดหน่อย","phet nit noi","Un poco picante"],["อร่อยมาก","a-roi mak","Muy rico"],["เท่าไหร่","thao rai","¿Cuánto cuesta?"],["ลดได้ไหม","lot dai mai","¿Me hace descuento?"],["เช็คบิล","chek bin","La cuenta, por favor"],["ห้องน้ำอยู่ที่ไหน","hong nam yu thi nai","¿Dónde está el baño?"],["จอดตรงนี้","jot trong ni","Pare aquí"],["น้ำเปล่า","nam plao","Agua"],["ไม่ใส่น้ำแข็ง","mai sai nam khaeng","Sin hielo"],["หวานน้อย","wan noi","Poco dulce"],["ไม่เป็นไร","mai pen rai","No pasa nada"],["สวัสดีปีใหม่","sa-wat-dii pi mai","¡Feliz año nuevo!"]];
+const KIT=[{"h":"Apartamento","hotel":true,"b":["En Chang Khlan, la zona del Night Bazaar: a 1,7 km del mercado, 2,9 km de Tha Phae Gate y 4 km del aeropuerto.","Avisad a la anfitriona de la hora de llegada (~18:30): en el edificio hay pisos con check-in solo hasta las 17:00.","Piscina en la azotea."]},{"h":"Llegada (CNX)","b":["Vuelo nacional desde Bangkok: la inmigración se pasa allí.","Grab o taxi del aeropuerto hasta el apartamento: ~15 min.","Hay cajeros en llegadas, con la misma comisión que en la ciudad."]},{"h":"Moverse","b":["Grab y Bolt funcionan muy bien y se pagan con tarjeta en la app.","Songthaew rojo: el taxi compartido de Chiang Mai; el precio se acuerda antes de subir.","A Doi Suthep suben songthaews desde la universidad, por unos 50–100 THB por persona."]},{"h":"Dinero","b":["Solo bahts (THB). Cada retirada en cajero cuesta unos 220–250 THB de comisión fija, y con algunas Mastercard hasta 350: mejor sacar mucho de una vez.","Al pagar con tarjeta o sacar dinero, elegid cobrar siempre en bahts, nunca en euros.","Efectivo para comida de calle, mercados, songthaews, templos y Elephant Home."]},{"h":"Templos","b":["Hombros y rodillas tapados; los zapatos fuera al entrar en los salones.","Las mujeres no deben tocar a los monjes ni darles nada en mano.","En Wat Sri Suphan las mujeres no pueden entrar en el salón de plata."]},{"h":"Nochevieja (CAD Countdown)","b":["Punto de encuentro: Central Chiang Mai Airport, delante del aparcamiento de Go Wholesale, de 17:30 a 18:30. No recogen en el hotel.","Cena buffet lanna sin alcohol, espectáculos, farolillos (2 por persona) hacia las 23:30 y fuegos a medianoche.","A la vuelta se elige dónde bajar: Night Bazaar, Maya o Central Airport. El Night Bazaar es lo más cerca.","Acreditación y entrada a mano; no se devuelven. Chaqueta: 12–15 °C por la noche."]},{"h":"Elephant Home","b":["Medio día de tarde: recogida de 12:00 a 12:30 y vuelta de 17:30 a 18:00.","1.700 THB por adulto, en efectivo allí. Cancelación con al menos 24 h.","Sin montar, sin ganchos ni cadenas; grupos de 10 como máximo. Os dejan uniforme: llevad ropa de cambio."]},{"h":"Doi Inthanon","b":["Parque 300 THB por extranjero; pagodas gemelas 100 THB aparte; guía de Kew Mae Pan, 200 THB por grupo.","Coche con conductor: salida hacia las 7:00 para llegar arriba con el aire fresco.","Scooter: solo con carnet de moto (A) y permiso internacional con la categoría A; sin ellos el seguro no cubre. Son 106 km de ida.","Arriba hace frío: abrigo y calzado de montaña."]},{"h":"Útiles","b":["Policía turística: 1155. Ambulancia: 1669.","Hora: una menos que en Chongqing (UTC+7).","Enchufes de 220 V: los europeos de dos patas redondas suelen entrar."]}];
+const SRC=[["Nochevieja: CAD Countdown (horario, punto de encuentro y lo que incluye)","https://chiangmainewyearcountdown.com/"],["Elephant Home: programas, horarios y normas","https://elephantsanctuary-chiangmai.org/es/"],["Monk's Trail: entrada de 100 THB desde octubre de 2025","https://inbetweentravels.com/monks-trail-chiang-mai-wat-pha-lat-doi-suthep/"],["Monk's Trail: distancia, desnivel y tiempos","https://itsbetterinthailand.com/activities/hiking-the-monks-trail-to-wat-pha-lat-wat-phra-that-doi-suthep/"],["Kew Mae Pan abierto en la temporada 2026 (The Nation)","https://www.nationthailand.com/news/tourism/40073510"],["Doi Inthanon: entradas del parque y de las pagodas","https://www.nomadotravel.app/en/guides/doi-inthanon-day-trip-guide"],["Doi Inthanon en moto: distancias y tiempos","https://www.byklo.rent/en/blog/doi-inthanon-motorcycle-ride/"],["Carnet y permiso internacional para scooter en Tailandia","https://www.byklo.rent/blog/thai-motorbike-license-guide/"],["Mercados del sábado y del domingo: horarios","https://www.melia.com/en/blog/travel/chiang-mai-night-markets"],["Wat Chedi Luang: entrada y horario","https://www.thaiholidayguide.com/attraction/wat-chedi-luang-varavihara/"],["Wat Phra Singh: entrada y horario","https://www.thaiholidayguide.com/attraction/wat-phra-singh-chiang-mai/"],["Wat Sri Suphan: entrada y salón de plata","https://www.visitthailandtoday.com/temples-culture/chiang-mai/wat-sri-suphan-silver-temple"],["Khao Soi Khun Yai y Khao Soi Islam: horarios","https://www.bestpricetravel.com/travel-guide/khao-soi-in-chiang-mai-2383.html"],["Khao Soi Mae Sai (Guía Michelin)","https://guide.michelin.com/en/chiang-mai-region/chiang-mai/restaurant/khao-soi-mae-sai"],["Huen Phen: horario","https://www.thaiholidayguide.com/attraction/huen-phen-chiang-mai/"],["Tong Tem Toh (Time Out)","https://www.timeout.com/chiang-mai/restaurants/tongtemtoh"],["Cajeros en Tailandia: comisiones en 2026","https://www.thelongestwayhome.com/travel-guides/thailand/thailand-money-atms-credit-cards.html"]];
+function pick(c){const def=(c.opts.find(o=>o.rec)||c.opts[0]).k;const k=st.get('ch.'+c.ch,def);return c.opts.find(o=>o.k===k)||c.opts[0]}
+function flat(d){const out=[];for(const it of d.items){if(it.ch){const o=pick(it);out.push({choice:it,sel:o});o.items.forEach(x=>out.push(x))}else out.push(it)}return out}
+function index(){const ix={};for(const d of DAYS){let n=0;const seen=new Set();for(const it of flat(d)){if(!it.p||it.p==='hotel'||it.p==='cnx'||seen.has(it.p))continue;seen.add(it.p);n++;(ix[it.p]=ix[it.p]||[]).push({day:d.id,n,t:it.t})}}return ix}
+const isFav=id=>FAV.some(f=>f.ids.includes(id));
+let DAY=st.get('day','d1');
+
+function renderFav(){const ix=index();$('#favs').innerHTML=FAV.map(f=>{const id=f.ids.find(i=>ix[i]);const h=id&&ix[id][0];return `<button class="fav" data-go="${h?h.day+'|'+id:''}"><b>${esc(f.l)}</b><span>${h?esc(DL[h.day]+', '+h.t):'Sin hueco'}</span></button>`}).join('')}
+function renderDays(){$('#days').innerHTML=DAYS.map(d=>`<button class="day ${d.id}" data-day="${d.id}" aria-pressed="${d.id===DAY}"><b>${d.tab}</b><span>${d.sub}</span></button>`).join('')}
+function renderDay(){
+ const d=DAYS.find(x=>x.id===DAY)||DAYS[0];
+ $('#dh').innerHTML=`<h2>${esc(d.title)}</h2><p>${esc(d.sum)}</p><ul class="chips">${d.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
+ const tl=$('#tl');tl.className='tl '+d.id;
+ tl.innerHTML=flat(d).map(it=>{
+  if(it.choice){const c=it.choice;return `<li class="ch"><div class="t">${esc(c.t)}</div><div class="r"><span class="dot"></span></div><div class="b"><p class="q">${esc(c.q)}</p><div class="seg" role="group" aria-label="${esc(c.q)}">${c.opts.map(o=>`<button data-ch="${c.ch}" data-k="${o.k}" aria-pressed="${o.k===it.sel.k}">${esc(o.l)}${o.rec?'<em>recomendada</em>':''}</button>`).join('')}</div>${it.sel.why?`<p class="why">${esc(it.sel.why)}</p>`:''}</div></li>`}
+  if(it.mv)return `<li class="mv"><div class="t"></div><div class="r"></div><div class="b">${ic(it.mv)}<span>${esc(it.d)}</span></div></li>`;
+  const p=it.p&&PL[it.p];const key=d.id+'|'+(it.p||it.h)+'|'+it.t;const done=st.get('done.'+key,false);
+  const name=p?`<button class="pl" data-sheet="${it.p}">${esc(it.h)}</button>`:`<span>${esc(it.h)}</span>`;
+  const sm=/^\d{1,2}:\d{2}$/.test(it.t)?'':' sm';
+  const ks=(it.p&&PP[it.p])||[],hero=ks.length?PH[ks[0]]:null;
+  const pic=hero?`<button class="thumb" data-sheet="${it.p}" aria-label="Ver las fotos de ${esc(p.n)}"><img src="${esc(hero.f)}" alt="${esc(hero.c||p.n)}" width="${hero.w}" height="${hero.h}" loading="lazy" decoding="async">${ks.length>1?`<span class="more">${ks.length} fotos</span>`:''}</button><p class="cr">${credit(hero)}</p>`:'';
+  return `<li class="st${done?' isdone':''}" data-p="${it.p||''}"><div class="t${sm}">${esc(it.t)}</div><div class="r"><span class="dot"></span></div><div class="b"><h3>${it.ic?ic(it.ic):''}${name}${it.p&&isFav(it.p)?ic('heart','hrt'):''}</h3>${it.d?`<p>${esc(it.d)}</p>`:''}${pic}<div class="meta">${p&&(p.zs||p.zh)?`<button class="zhb" data-show="${it.p}" aria-label="Enseñar al taxista: ${esc(p.n)}">${ic('taxi')}${esc(p.zs||p.zh)}</button>`:''}${p&&it.p!=='hotel'&&it.p!=='cnx'?`<a class="fot" href="${photosOf(it.p)}" target="_blank" rel="noopener">${ic('photo')}Más fotos</a>`:''}<button class="done" data-done="${esc(key)}" aria-pressed="${done}">${ic('check')}Hecho</button></div></div></li>`;
+ }).join('');
+ $('#aside').innerHTML=(d.planB.length?`<div class="box"><h3>Si llueve o hay niebla</h3><ul>${d.planB.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+(d.ojo.length?`<div class="box"><h3>Ojo</h3><ul>${d.ojo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'');
+}
+
+/* ---------- place cards ---------- */
+function links(p){const ll=p.ll,nm=p.en||p.n;return `<a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(nm)}${ll?`&ll=${ll[0]},${ll[1]}&z=16`:''}" target="_blank" rel="noopener">Apple Maps</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nm+' Chiang Mai')}" target="_blank" rel="noopener">Google Maps</a>`}
+function card(id,ix){const p=PL[id];const h=(ix[id]||[])[0];
+ return `<article class="pc ${h?h.day:''}">${gallery(id)}<h3>${esc(p.n)}${isFav(id)?ic('heart','hrt'):''}</h3>${(p.zs||p.zh)?`<p class="zhl"><span class="zh">${esc(p.zs||p.zh)}</span>${p.py?`<span class="py">${esc(p.py)}</span>`:''}</p>`:''}${h?`<p class="when">En el plan: ${esc(DL[h.day])}, ${esc(h.t)}</p>`:''}<p>${esc(p.w)}</p>${p.f?`<dl class="facts">${p.f.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}${p.tip?`<p class="tip">${esc(p.tip)}</p>`:''}${p.tv?`<p class="tip tv"><b>Viajeros en Trip.com:</b> ${esc(p.tv)}</p>`:''}<div class="acts">${(PL[id].zs||PL[id].zh)?`<button class="btn pri" data-show="${id}">${ic('taxi')}Taxista</button>`:''}<a class="btn" href="${photosOf(id)}" target="_blank" rel="noopener">${ic('photo')}Más fotos</a>${p.tc?`<a class="btn" href="${esc(p.tc)}" target="_blank" rel="noopener">${ic('photo')}Trip.com${p.tr?` <span class="rt">★ ${esc(p.tr)}</span>`:''}</a>`:''}${links(p)}${p.ll?`<button class="btn" data-loc="${id}">${ic('pin')}Mapa</button>`:''}</div></article>`}
+function renderCards(){const ix=index(),f=MAP.filter();const ids=Object.keys(PL).filter(id=>id!=='hotel'&&id!=='cnx');
+ const DN={"d1":"miércoles","d2":"jueves","d3":"viernes","d4":"sábado","d5":"domingo","d6":"lunes"};
+ const byDay=day=>ids.filter(id=>(ix[id]||[]).some(x=>x.day===day)).sort((a,b)=>ix[a].find(x=>x.day===day).n-ix[b].find(x=>x.day===day).n);
+ const opt=ids.filter(id=>!ix[id]&&PL[id].st==='opt'),out=ids.filter(id=>!ix[id]&&PL[id].st==='out');
+ const inDay=DAYS.some(d=>d.id===f);
+ const groups=inDay?[['En el plan del '+DN[f],byDay(f)]]:f==='opt'?[['Si sobra tiempo',opt]]:[['En el plan',[...new Set(DAYS.flatMap(d=>byDay(d.id)))]],['Si sobra tiempo',opt],['Fuera de este viaje',out]];
+ $('#cards').innerHTML=groups.filter(g=>g[1].length).map(([t,l])=>`<section class="grp"><h2>${esc(t)}</h2><div class="cards">${l.map(id=>card(id,ix)).join('')}</div></section>`).join('')}
+
+/* ---------- infographics, food, kit ---------- */
+function renderVid(){}
+function renderStatic(){
+ $('#foods').innerHTML=FOOD.map(([zh,py,n,hot,d])=>`<article class="fd"><p class="zh">${zh}</p><p class="fpy">${py}</p><h3>${n}<span class="chili" role="img" aria-label="Picante ${hot} de 3">${[0,1,2].map(i=>`<svg class="${i<hot?'on':''}" aria-hidden="true"><use href="#i-chili"/></svg>`).join('')}</span></h3><p>${d}</p></article>`).join('');
+ $('#phr').innerHTML=PHR.map((r,i)=>`<div class="ph"><div><span class="zh">${r[0]}</span><span class="py">${r[1]}</span><p>${r[2]}</p></div><button class="btn" data-phr="${i}">Mostrar</button></div>`).join('');
+ $('#kit').innerHTML=KIT.map(k=>`<article class="kc"><h3>${k.h}</h3>${k.hotel?hotelBox():''}<ul>${k.b.map(x=>`<li>${x}</li>`).join('')}</ul>${k.hotel?`<div class="acts"><button class="btn pri" data-show="hotel">${ic('taxi')}Taxista</button>${links(PL.hotel)}</div>`:''}</article>`).join('');
+ $('#src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
+ const pk=Object.keys(PH);$('#credbox').hidden=!pk.length;
+ $('#cred').innerHTML=pk.map(k=>{const p=PH[k];return `<li>${esc(p.c||p.t)}: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.a||'autor sin nombre')}</a>, ${licA(p)}${p.y?', '+esc(p.y):''}</li>`}).join('')}
+
+/* ---------- schematic map ---------- */
+const MAP=(()=>{
+ const svg=$('#map'),box=$('#mapbox');
+ const B={w:98.912,e:99.016,n:18.812,s:18.762};
+ const MW=1000,MH=MW*(B.n-B.s)/((B.e-B.w)*Math.cos(18.787*Math.PI/180));
+ const XY=(la,lo)=>[(lo-B.w)/(B.e-B.w)*MW,(B.n-la)/(B.n-B.s)*MH];
+ const PING=[[99.011,18.8125],[99.0085,18.804],[99.0062,18.7975],[99.0048,18.7915],[99.0046,18.786],[99.0052,18.78],[99.006,18.7745],[99.0058,18.769],[99.0068,18.762]];
+ const MOAT=[[98.9796,18.7953],[98.9939,18.7955],[98.9941,18.781],[98.9797,18.7811]];
+ const f1=v=>v.toFixed(1);
+ const path=pts=>{const q=pts.map(([lo,la])=>XY(la,lo));let d=`M${f1(q[0][0])} ${f1(q[0][1])}`;for(let i=0;i<q.length-1;i++){const a=q[i-1]||q[i],b=q[i],c=q[i+1],e=q[i+2]||c;d+=` C${f1(b[0]+(c[0]-a[0])/6)} ${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)} ${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])} ${f1(c[1])}`}return d};
+ const LAB=[["Ciudad antigua",98.9752,18.787,0,"zl"],["Chang Khlan",99.002,18.7672,0,"zl"],["Río Ping",99.0078,18.793,-75,"rl"]];
+ const poly=pts=>pts.map(([lo,la],i)=>{const [x,y]=XY(la,lo);return (i?'L':'M')+f1(x)+' '+f1(y)}).join(' ')+'Z';
+ svg.innerHTML=`<rect x="-3000" y="-3000" width="7000" height="7000" fill="var(--land)"/><path class="moat" d="${poly(MOAT)}"/><path class="river" d="${path(PING)}" stroke-width="24"/><g class="mlab">${LAB.map(([t,lo,la,r,c])=>{const [x,y]=XY(la,lo);return `<g data-x="${f1(x)}" data-y="${f1(y)}"><text class="${c}" text-anchor="middle" transform="rotate(${r})">${t}</text></g>`}).join('')}</g><g id="pins"></g>`;
+ let vb=null,pins=[],sel=null,filter=st.get('mf','d1'),lastW=0;
+ const size=()=>[svg.clientWidth||box.clientWidth||1,svg.clientHeight||box.clientHeight||1];
+ function data(){const ix=index(),out=[];for(const [id,p] of Object.entries(PL)){if(!p.ll)continue;const hits=ix[id]||[];let cls='o',num='',show=false;
+  if(id==='hotel'){show=filter!=='opt';cls='h'}
+  else if(filter==='all'){show=hits.length>0||p.st==='opt';if(hits.length){cls=hits[0].day;num=hits[0].n}}
+  else if(filter==='opt'){show=!hits.length&&p.st==='opt'}
+  else{const h=hits.find(x=>x.day===filter);if(h){show=true;cls=filter;num=h.n}}
+  if(show){const [x,y]=XY(p.ll[0],p.ll[1]);out.push({id,p,cls,num,x,y})}}return out}
+ function draw(){pins=data();$('#pins').innerHTML=pins.map(q=>`<g class="pin ${q.cls}" data-id="${q.id}">${q.id===sel?'<circle class="ring" r="18"/>':''}${q.cls==='h'?'<rect class="c" x="-11" y="-11" width="22" height="22" rx="6"/><path class="hm" d="M-6 1.5 0-4.5 6 1.5V6.5H-6Z"/>':q.num?`<circle class="c" r="12"/><text class="num" text-anchor="middle" y="5">${q.num}</text>`:'<circle class="c" r="7"/>'}<text class="lb"></text></g>`).join('');update()}
+ function update(){if(!vb)return;const [W,H]=size();const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.x+=Math.min(Math.max(cx,-60),MW+60)-cx;vb.y+=Math.min(Math.max(cy,-60),MH+60)-cy;
+  svg.setAttribute('viewBox',`${f1(vb.x)} ${f1(vb.y)} ${f1(vb.w)} ${f1(vb.h)}`);const k=vb.w/W;
+  $$('.mlab>g',svg).forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${k})`));
+  const gs=$$('#pins>g'),sc=pins.map(q=>[(q.x-vb.x)/k,(q.y-vb.y)/k]),placed=sc.map(([x,y])=>[x-13,y-13,26,26]);
+  const order=pins.map((q,i)=>i).sort((a,b)=>(pins[b].id===sel)-(pins[a].id===sel)||(pins[a].cls==='o')-(pins[b].cls==='o'));
+  for(const i of order){const q=pins[i],g=gs[i],[sx,sy]=sc[i];g.setAttribute('transform',`translate(${f1(q.x)} ${f1(q.y)}) scale(${k})`);
+   const t=g.querySelector('.lb'),s=q.p.s||q.p.n,w=s.length*7+6,r=q.cls==='o'?10:15;
+   const cand=[[r,-8,'start',r,4.5],[-r-w,-8,'end',-r,4.5],[-w/2,-r-18,'middle',0,-r-5],[-w/2,r+2,'middle',0,r+14]];let ok=null;
+   for(const c of cand){const bx=[sx+c[0],sy+c[1],w,16];if(bx[0]<4||bx[1]<4||bx[0]+w>W-58||bx[1]+16>H-4)continue;if(placed.some(p=>bx[0]<p[0]+p[2]&&bx[0]+w>p[0]&&bx[1]<p[1]+p[3]&&bx[1]+16>p[1]))continue;ok=[c,bx];break}
+   if(ok){placed.push(ok[1]);t.textContent=s;t.setAttribute('x',ok[0][3]);t.setAttribute('y',ok[0][4]);t.setAttribute('text-anchor',ok[0][2]);t.removeAttribute('display')}else t.setAttribute('display','none')}}
+ function fit(){const [W,H]=size();if(W<2)return;const L=pins.length?pins:[{x:MW/2,y:MH/2}];const xs=L.map(q=>q.x),ys=L.map(q=>q.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const px=Math.min(90,W*.2),py=Math.min(48,H*.14);
+  const k=Math.min(Math.max((x1-x0)/Math.max(W-2*px,40),(y1-y0)/Math.max(H-2*py,40),.3),1400/W);
+  vb={w:W*k,h:H*k,x:(x0+x1)/2-W*k/2,y:(y0+y1)/2-H*k/2};update()}
+ function zoom(f,px,py){if(!vb)return;const [W,H]=size();if(px==null){px=W/2;py=H/2}const k=vb.w/W,nk=Math.min(Math.max(k/f,.15),1600/W);const wx=vb.x+px*k,wy=vb.y+py*k;vb={w:W*nk,h:H*nk,x:wx-px*nk,y:wy-py*nk};update()}
+ function select(id){sel=id;draw();const p=PL[id],h=(index()[id]||[])[0];
+  $('#msel').innerHTML=`<div class="msel"><div><b>${esc(p.n)}</b><span class="zh">${esc(p.zs||p.zh)}</span><span class="mw">${h?esc('En el plan: '+DL[h.day]+', '+h.t):id==='hotel'?'Vuestra base':'Fuera del plan'}</span></div><div class="acts"><button class="btn" data-sheet="${id}">Ficha</button>${(PL[id].zs||PL[id].zh)?`<button class="btn pri" data-show="${id}">${ic('taxi')}Taxista</button>`:''}</div></div>`}
+ function focus(id){if(!data().some(q=>q.id===id)){filter='all';st.set('mf',filter);renderFilt();renderCards()}select(id);const q=pins.find(x=>x.id===id);if(q&&vb){const [W,H]=size();const k=Math.min(vb.w/W,.9);vb={w:W*k,h:H*k,x:q.x-W*k/2,y:q.y-H*k/2};update()}}
+ function renderFilt(){$('#filt').innerHTML=[...DAYS.map(d=>[d.id,d.tab.split(' ')[0]]),['all','Todo'],['opt','Extras']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join('')}
+ function setFilter(f){filter=f;st.set('mf',f);sel=null;$('#msel').innerHTML='';renderFilt();draw();fit();renderCards()}
+ const P=new Map();let G=null,moved=0;
+ const snap=()=>({vb:{...vb},a:[...P.values()].map(p=>[...p])});
+ svg.addEventListener('pointerdown',e=>{if(!vb)return;try{svg.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;G=snap()});
+ svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!G)return;P.set(e.pointerId,[e.clientX,e.clientY]);const a=[...P.values()],r=svg.getBoundingClientRect(),k0=G.vb.w/r.width;
+  if(a.length===1||G.a.length<2){const dx=a[0][0]-G.a[0][0],dy=a[0][1]-G.a[0][1];moved=Math.max(moved,Math.hypot(dx,dy));vb={...G.vb,x:G.vb.x-dx*k0,y:G.vb.y-dy*k0}}
+  else{const d0=Math.hypot(G.a[0][0]-G.a[1][0],G.a[0][1]-G.a[1][1])||1,d1=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1;moved=99;
+   const m0=[(G.a[0][0]+G.a[1][0])/2-r.left,(G.a[0][1]+G.a[1][1])/2-r.top],m1=[(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top];
+   const k1=Math.min(Math.max(k0*d0/d1,.15),1600/r.width),wx=G.vb.x+m0[0]*k0,wy=G.vb.y+m0[1]*k0;vb={w:r.width*k1,h:r.height*k1,x:wx-m1[0]*k1,y:wy-m1[1]*k1}}
+  update()});
+ const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);
+  if(!P.size&&moved<6&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const g=el&&el.closest?el.closest('.pin'):null;if(g)select(g.dataset.id)}
+  G=P.size?snap():null};
+ svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+ svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ $('#zin').addEventListener('click',()=>zoom(1.6));$('#zout').addEventListener('click',()=>zoom(1/1.6));$('#zfit').addEventListener('click',fit);
+ const mapRO=new ResizeObserver(()=>{const [W,H]=size();if(W<2)return;if(!vb||Math.abs(W-lastW)>1){lastW=W;fit();return}const k=vb.w/W,cy=vb.y+vb.h/2;vb.h=H*k;vb.y=cy-vb.h/2;update()});
+ mapRO.observe(box);
+ renderFilt();draw();
+ return {filter:()=>filter,setFilter,focus,redraw:()=>{draw();if(sel)select(sel)}};
+})();
+
+/* ---------- skyline ---------- */
+function drawSky(){let s=20261230;const R=()=>(s=s*16807%2147483647)/2147483647;const o=[];
+ o.push('<defs><radialGradient id="lg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffc24a"/><stop offset="1" stop-color="#ee6a24"/></radialGradient><radialGradient id="lgl" r="50%"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>');
+ o.push('<path class="cmf" d="M0 400V246C140 228 250 196 380 204C520 212 610 150 760 122C860 104 960 136 1080 152C1180 164 1260 124 1380 142C1480 156 1540 188 1600 198V400Z"/>');
+ o.push('<g class="cmg"><rect x="752" y="112" width="16" height="10" rx="1"/><path d="M748 114c1-10 6-16 12-18 6 2 11 8 12 18z"/><path d="M758.6 97l1.4-22 1.4 22z"/></g>');
+ o.push('<path class="cmm" d="M0 400V302C180 284 330 304 520 288C700 272 830 302 1010 292C1200 282 1390 304 1600 286V400Z"/>');
+ o.push('<g class="cmt"><path d="M172 400V354H428V400Z"/><path d="M146 358L300 288L454 358Z"/><path d="M190 322L300 264L410 322Z"/><path d="M236 290L300 252L364 290Z"/><path d="M454 358l14-18-4 20zM146 358l-14-18 4 20zM410 322l12-16-3 18zM190 322l-12-16 3 18zM364 290l10-14-2 16zM236 290l-10-14 2 16zM296 254l4-16 4 16z"/><path d="M598 400V374H662V400Z"/><path d="M604 374C604 352 618 340 630 332C642 340 656 352 656 374Z"/><path d="M626 334L630 286L634 334Z"/><path d="M1150 400V362H1432V400Z"/><path d="M1174 362V334H1408V362Z"/><path d="M1198 334V310H1384V334Z"/><path d="M1222 310C1228 264 1258 240 1288 232L1298 240L1311 229C1339 243 1352 272 1358 310Z"/></g>');
+ for(let i=0;i<30;i++){const x=40+R()*1520,y=18+R()*230,w=8+R()*13,h=w*1.25,d=(5+R()*7).toFixed(1),dl=(-R()*8).toFixed(1);
+  o.push(`<g class="lan" style="animation-duration:${d}s;animation-delay:${dl}s"><circle cx="${x.toFixed(1)}" cy="${(y+h*.45).toFixed(1)}" r="${(w*1.6).toFixed(1)}" fill="url(#lgl)"/><rect x="${(x-w/2).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(w*.35).toFixed(1)}" fill="url(#lg)"/></g>`)}
+ $('#sky').innerHTML=o.join('');
+}
+
+let back=null,cur='';
+function show(l1,l2,l3,l4,l5,copy){$('#sw1').textContent=l1;$('#sw1').hidden=!l1;$('#sw2').textContent=l2;$('#sw3').textContent=l3||'';$('#sw3').hidden=!l3;$('#sw4').textContent=l4||'';$('#sw5').textContent=l5||'';cur=copy||l2;back=document.activeElement;$('#show').hidden=false;$('#swx').focus()}
+function showPlace(id){const p=PL[id];show('กรุณาไปส่งที่',p.zs||p.zh,p.addr||(p.zs?p.zh:''),p.py||'','Lléveme a: '+p.n,p.addr?p.zh+' '+p.addr:p.zh)}
+function closeShow(){if($('#show').hidden)return;$('#show').hidden=true;back&&back.focus&&back.focus()}
+function openSheet(id){$('#shc').innerHTML=card(id,index());back=document.activeElement;$('#sheet').hidden=false;$('#shx').focus()}
+function closeSheet(){if($('#sheet').hidden)return;$('#sheet').hidden=true;back&&back.focus&&back.focus()}
+let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},2200)}
+$('#swx').addEventListener('click',closeShow);$('#shx').addEventListener('click',closeSheet);
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('#swc').addEventListener('click',()=>{try{navigator.clipboard.writeText(cur).then(()=>toast('Copiado'),()=>toast('No se pudo copiar: mantened pulsado el texto'))}catch(e){toast('No se pudo copiar: mantened pulsado el texto')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeShow();closeSheet()}});
+
+/* ---------- views ---------- */
+const VIEWS=['plan','sitios','comer','kit'];
+function go(v,push){if(!VIEWS.includes(v))v='plan';VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('#tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(push){try{history.replaceState(null,'','#'+v)}catch(e){}const top=$('.top').offsetHeight;if(scrollY>top)scrollTo(0,top)}}
+$('#tabs').addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();go(a.dataset.v,true)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+function refresh(){renderFav();renderDay();renderCards();renderVid();MAP.redraw()}
+const galMove=(tr,d)=>tr.scrollBy({left:d*tr.clientWidth,behavior:RM?'auto':'smooth'});
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('gtrack')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();galMove(e.target,e.key==='ArrowRight'?1:-1)}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
+ if(ds.gal){const tr=t.closest('.gal').querySelector('.gtrack');galMove(tr,+ds.gal);return}
+ if(ds.day){DAY=ds.day;st.set('day',DAY);renderDays();renderDay();return}
+ if(ds.ch){st.set('ch.'+ds.ch,ds.k);refresh();return}
+ if(ds.done){const k='done.'+ds.done,v=!st.get(k,false);st.set(k,v);t.setAttribute('aria-pressed',String(v));const li=t.closest('li');if(li)li.classList.toggle('isdone',v);return}
+ if(ds.show){showPlace(ds.show);return}
+ if(ds.sheet){openSheet(ds.sheet);return}
+ if(ds.phr!=null){const r=PHR[+ds.phr];show('',r[0],'',r[1],r[2],r[0]);return}
+ if(ds.f){MAP.setFilter(ds.f);return}
+ if(ds.loc){closeSheet();go('sitios',true);MAP.focus(ds.loc);$('#mapbox').scrollIntoView({block:'center'});return}
+ if(ds.go){const [day,id]=ds.go.split('|');if(!day)return;DAY=day;st.set('day',DAY);renderDays();renderDay();const li=$(`#tl li[data-p="${id}"]`);if(li){li.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')}return}
+});
+
+/* ---------- countdown and boot ---------- */
+function todayUTC(){try{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return Date.UTC(g('year'),g('month')-1,g('day'))}catch(e){const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}}
+const diff=Math.round((Date.UTC(2026,11,30)-todayUTC())/864e5);
+if(diff>1)$('#count').innerHTML=`<b>${diff}</b><span>días para aterrizar</span>`;
+else if(diff===1)$('#count').innerHTML='<b>Mañana</b><span>aterrizáis a las 17:40</span>';
+else if(diff>=-(DAYS.length-1)){const d=DAYS[-diff];DAY=d.id;$('#count').innerHTML=`<b>Hoy</b><span>${d.tab}: ${d.sub.toLowerCase()}</span>`}
+drawSky();renderStatic();renderFav();renderDays();renderDay();renderCards();renderVid();
+go(location.hash.slice(1));
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})}</script>
+</body>
+</html>
