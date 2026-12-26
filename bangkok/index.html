@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangkok en 3 días</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis viajes">
+<meta name="theme-color" content="#0d3b45" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#072429" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* VOICE everyday travel tool for two: warm, practical, already decided
+   IDEA a Chongqing metro line map: each day is a line, each visit a station with its hanging time
+   PICTURE the Jialing riverfront under a chili-red sky: Hongyadong's lit tiers, Raffles City, the cable car crossing
+   COLOUR white ground, chili red leads, jade for day two and the rivers, lantern gold only for lights; night is the same scene in chili-oil dark
+   TYPE Sofia Sans Condensed for titles and times, Sofia Sans for text, the phone's own Heiti for Chinese
+   LAYOUT phone: title, skyline band, tabs, the day's line; laptop: line left with day notes right, map full width */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#1d1514;--mute:#6b5d5a;--line:#ebe1de;--panel:#fbf6f4;
+--red:#d3241b;--on-red:#ffffff;--jade:#0d7a63;--on-jade:#ffffff;--dk:#1d1514;--on-dk:#ffffff;--gold:#b07000;
+--land:#f7f1ec;--river:#bcdcd3;--rink:#2f6f62;
+--sky:#d3241b;--sun:#ffd7c7;--hill:#e04a3d;--far:#ec7466;--mid:#f6c2b8;--win:#e98c7e;--tower:#fff1ec;--glass:#ffffff;--cliff:#7d2216;--wall:#f9e3c6;--roof:#2b0e0b;--lamp:#f2a51c;--water:#0f6e5d;--ripple:#7cc8b5;--cable:#2b0e0b;--cabin:#ffffff;--fogo:.16;
+--disp:"Sofia Sans Condensed","Arial Narrow",sans-serif;--text:"Sofia Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--zh:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#170e0d;--ink:#f6ede9;--mute:#b9a7a2;--line:#3a2523;--panel:#211514;
+--red:#ff5a4a;--on-red:#1a0705;--jade:#43c6a5;--on-jade:#06231c;--dk:#f6ede9;--on-dk:#170e0d;--gold:#ffc451;
+--land:#1d1312;--river:#173a34;--rink:#86d0bf;
+--sky:#2a0b09;--sun:#f3e4c6;--hill:#3a110d;--far:#4a1712;--mid:#5a1e17;--win:#ffc861;--tower:#6a2419;--glass:#ffe0a0;--cliff:#1e0907;--wall:#3d130e;--roof:#ffb23f;--lamp:#ffd56b;--water:#0a2a25;--ripple:#ffc861;--cable:#c98a3a;--cabin:#ff5a4a;--fogo:.08}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#170e0d;--ink:#f6ede9;--mute:#b9a7a2;--line:#3a2523;--panel:#211514;
+--red:#ff5a4a;--on-red:#1a0705;--jade:#43c6a5;--on-jade:#06231c;--dk:#f6ede9;--on-dk:#170e0d;--gold:#ffc451;
+--land:#1d1312;--river:#173a34;--rink:#86d0bf;
+--sky:#2a0b09;--sun:#f3e4c6;--hill:#3a110d;--far:#4a1712;--mid:#5a1e17;--win:#ffc861;--tower:#6a2419;--glass:#ffe0a0;--cliff:#1e0907;--wall:#3d130e;--roof:#ffb23f;--lamp:#ffd56b;--water:#0a2a25;--ripple:#ffc861;--cable:#c98a3a;--cabin:#ff5a4a;--fogo:.08}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.hrt{color:var(--red);width:17px;height:17px}
+.zh{font-family:var(--zh)}
+.top{background:var(--sky);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;padding-top:clamp(22px,3.5vw,40px);padding-bottom:6px}
+h1{font:800 clamp(38px,6vw,52px)/1.05 var(--disp);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;font-size:17px;opacity:.92}
+.count{margin:0;text-align:right;line-height:1.1}
+.count b{display:block;font:800 clamp(44px,7vw,72px)/.9 var(--disp)}
+.count span{font-size:15px;opacity:.92}
+#sky{display:block;width:100%;height:clamp(140px,20vw,250px)}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:50px;padding:0 12px;text-decoration:none;font:700 18px var(--disp);color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--red);border-bottom-color:var(--red)}
+main{padding-top:20px;padding-bottom:72px}
+.view[hidden]{display:none}
+.vh{font:800 clamp(30px,4.5vw,42px)/1.05 var(--disp);letter-spacing:-.02em;margin:4px 0 8px;text-wrap:balance}
+.lead{margin:0 0 18px;max-width:64ch;color:var(--mute)}
+.favs{margin:0 0 16px}
+.favs h2{font:700 15px var(--text);margin:0 0 8px;display:flex;gap:6px;align-items:center}
+.favrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.fav{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:7px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;min-height:50px}
+.fav b{font-size:15px;line-height:1.25}
+.fav span{font-size:13px;color:var(--mute);white-space:nowrap}
+.fav:hover{border-color:var(--red)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.day{border:2px solid var(--dc);background:transparent;border-radius:14px;padding:8px 12px;text-align:left;cursor:pointer;min-height:62px;color:var(--ink)}
+.day b{display:block;font:800 23px/1.05 var(--disp)}
+.day span{font-size:13px;color:var(--mute)}
+.day[aria-pressed=true]{background:var(--dc);color:var(--on)}
+.day[aria-pressed=true] span{color:inherit;opacity:.9}
+.d1{--dc:var(--red);--on:var(--on-red)}
+.d2{--dc:var(--jade);--on:var(--on-jade)}
+.d3{--dc:var(--dk);--on:var(--on-dk)}
+.plan{display:grid;gap:22px}
+.dh h2{font:800 clamp(30px,4.5vw,42px)/1.05 var(--disp);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.dh p{margin:0 0 10px;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{display:grid;grid-template-columns:52px 24px minmax(0,1fr);column-gap:10px;border-radius:12px}
+.tl .t{font:700 20px/1.2 var(--disp);text-align:right;padding-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .t.sm{font-size:14px;line-height:1.15;white-space:normal;padding-top:5px}
+.tl .r{position:relative}
+.tl .r::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--dc)}
+.tl>li:first-child .r::before{top:12px}
+.tl>li:last-child .r::before{bottom:auto;height:14px}
+.tl .dot{position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--dc)}
+.tl .ch .dot{border-radius:4px;transform:rotate(45deg) scale(.85)}
+.st .b{padding-bottom:22px}
+.st h3{margin:0;font-size:18px;line-height:1.3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.pl{background:none;border:0;padding:0;cursor:pointer;font-weight:700;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--dc)}
+.st p{margin:4px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.zhb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:2px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:500 16px var(--zh);cursor:pointer}
+.fot{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:2px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:700}
+.thumb{position:relative;display:block;width:100%;max-width:440px;padding:0;margin:10px 0 0;border:0;background:none;cursor:pointer;border-radius:12px}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--panel)}
+.more{position:absolute;right:8px;bottom:8px;padding:2px 10px;border-radius:99px;background:rgba(10,4,3,.72);color:#fff;font-size:13px;font-weight:700}
+.cr{font-size:13px!important;color:var(--mute);margin:4px 0 0!important}
+.cr a,.gi figcaption a{color:inherit}
+.gal{position:relative}
+.gtrack{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px}
+.gtrack::-webkit-scrollbar{display:none}
+.gi{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start}
+.gi img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--panel)}
+.gi figcaption{font-size:13px;color:var(--mute);margin-top:5px;line-height:1.35}
+.gnav{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+.gb{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(10,4,3,.6);color:#fff;font:700 24px/1 var(--text);cursor:pointer;padding:0 0 3px}
+.vth{display:flex;gap:6px;margin-top:8px}
+.vtb{padding:0;border:0;background:none;cursor:pointer;border-radius:8px}
+.vtb img{display:block;width:84px;height:56px;object-fit:cover;border-radius:8px;background:var(--panel)}
+.vf{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px;font-weight:700;text-underline-offset:3px}
+.done{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:2px 12px;border-radius:99px;border:1px solid var(--line);background:none;font-size:14px;cursor:pointer;color:var(--mute)}
+.done[aria-pressed=true]{background:var(--dc);border-color:var(--dc);color:var(--on)}
+.st.isdone h3,.st.isdone p{opacity:.5}
+.mv .b{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:15px;padding:0 0 18px}
+.ch .b{padding-bottom:20px}
+.ch .q{margin:0 0 8px;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--dc);background:none;cursor:pointer;font-weight:700;text-align:left}
+.seg button[aria-pressed=true]{background:var(--dc);color:var(--on)}
+.seg em{font-style:normal;font-weight:500;font-size:13px;margin-left:6px;opacity:.85}
+.why{margin:8px 0 0;color:var(--mute);font-size:15px;max-width:60ch}
+.flash{animation:fl 1.8s ease-out}
+@keyframes fl{0%{background:color-mix(in srgb,var(--dc) 24%,transparent)}100%{background:transparent}}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--panel);margin-bottom:14px}
+.box h3{margin:0 0 6px;font:800 21px var(--disp)}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:5px 0}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.filt button{min-height:44px;padding:4px 12px;font-size:15px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mapbox{position:relative;height:clamp(300px,56vh,560px);height:clamp(300px,56svh,560px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--land)}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.zb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zb button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:700 24px/1 var(--text);cursor:pointer;padding:0}
+.mnote{font-size:14px;color:var(--mute);margin:8px 0 0}
+.river{fill:none;stroke:var(--river);stroke-linecap:round;stroke-linejoin:round}
+.cable{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4;opacity:.55}
+.mlab text{paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.zl{fill:var(--mute);font:700 17px var(--disp)}
+.rl{fill:var(--rink);font:italic 600 13px var(--text);stroke:var(--river)!important}
+.pin{cursor:pointer}
+.pin .lb{font:700 13px var(--text);fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.pin .num{font:800 14px var(--disp)}
+.pin .c{stroke:var(--land);stroke-width:2}
+.pin.d1 .c{fill:var(--red)}.pin.d1 .num{fill:var(--on-red)}
+.pin.d2 .c{fill:var(--jade)}.pin.d2 .num{fill:var(--on-jade)}
+.pin.d3 .c{fill:var(--dk)}.pin.d3 .num{fill:var(--on-dk)}
+.pin.o .c{fill:var(--mute)}
+.pin.h .c{fill:var(--dk)}.pin.h .hm{fill:var(--on-dk)}
+.pin .ring{fill:none;stroke:var(--gold);stroke-width:3}
+.msel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.msel b{font:800 21px var(--disp)}
+.msel .zh{margin-left:6px}
+.mw{display:block;font-size:14px;color:var(--mute)}
+.grp h2{font:800 28px/1.1 var(--disp);margin:30px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.pc{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.pc h3{margin:0;font:800 24px/1.1 var(--disp);display:flex;gap:6px;align-items:center}
+.pc p{margin:0}
+.zhl .zh{font-size:19px}
+.py{color:var(--mute);font-size:14px;margin-left:8px}
+.when{font-weight:700;color:var(--dc,var(--mute))}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:15px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.tip{font-size:15px;color:var(--mute)}
+.tv b{color:var(--ink);font-weight:700}
+.rt{font-weight:600;color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.pc .acts{margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);text-decoration:none;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
+.btn.pri{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.vg{margin:0 0 30px}
+.vg h2{font:800 26px/1.1 var(--disp);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.sw{width:16px;height:16px;border-radius:4px;background:var(--c);flex:none}
+.vnote{margin:0 0 6px;color:var(--mute);max-width:64ch}
+.vr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
+.vn{font:800 18px/1.3 var(--disp);color:var(--mute);text-align:right}
+.vr p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.vb{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.vb.plan{background:var(--red);color:var(--on-red)}
+.vb.opt{border:1px solid var(--ink)}
+.vb.out{background:var(--panel);color:var(--mute);border:1px solid var(--line)}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-bottom:34px}
+.fd{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.fd .zh{font-size:30px;font-weight:600;line-height:1.2;margin:0}
+.fd .fpy{margin:0;color:var(--mute);font-size:15px}
+.fd h3{margin:8px 0 4px;font-size:18px;display:flex;align-items:center;gap:8px}
+.fd p{margin:0}
+.chili{display:inline-flex;gap:1px}
+.chili svg{width:16px;height:16px;color:var(--line)}
+.chili svg.on{color:var(--red)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ph .zh{font-size:24px;font-weight:600}
+.ph p{margin:0;color:var(--mute)}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.kc{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kc h3{margin:0 0 6px;font:800 23px var(--disp)}
+.kc ul{margin:0;padding-left:18px}
+.kc li{margin:5px 0}
+.kc .zh{margin:0 0 4px;font-size:17px;font-weight:600}
+.src{margin-top:28px;font-size:15px}
+.src summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.src li{margin:4px 0}
+.src a{overflow-wrap:anywhere}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(10,4,3,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden],.show[hidden],.toast[hidden]{display:none}
+.sheet .in{background:var(--bg);width:min(620px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:10px 14px 22px}
+.sheet .pc{border:0;padding:4px 2px}
+.shd{display:flex;justify-content:flex-end}
+.show{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;overflow:auto}
+.show .x{position:absolute;top:14px;right:14px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#111;font-weight:700;cursor:pointer}
+.show .cp{position:absolute;top:14px;left:14px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#111;font-weight:700;cursor:pointer}
+.show p{margin:0}
+.show .l1{font:500 clamp(24px,6vw,40px)/1.2 var(--zh);color:#555;margin-bottom:8px}
+.show .l2{font:700 clamp(42px,12vw,112px)/1.15 var(--zh);word-break:break-all}
+.show .l3{font:500 clamp(20px,5vw,34px)/1.3 var(--zh);margin-top:14px}
+.show .l4{font-size:18px;color:#555;margin-top:16px}
+.show .l5{font-size:16px;color:#555;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;font-size:15px}
+@media (min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:20px}}
+@media (min-width:960px){.plan{grid-template-columns:minmax(0,1fr) 340px;gap:48px}.plan aside{position:sticky;top:76px;align-self:start}.tl>li{grid-template-columns:64px 24px minmax(0,1fr)}.tl .t{font-size:22px}}
+@media (max-width:600px){.hd{grid-template-columns:1fr}h1{font-size:36px}.count{text-align:left;display:flex;gap:8px;align-items:baseline}.count b{display:inline;font-size:30px}.tabs a{padding:0 9px;font-size:18px}#sky{height:124px}.favrow{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none}.favrow::-webkit-scrollbar{display:none}.fav{flex:none;min-width:138px;scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none;outline:2px solid var(--dc)}}
+
+/* ---- Bangkok ---- */
+:root{--sky:#0d3b45;--blue:#1d4fd8;--on-blue:#ffffff;--plum:#7e2f9a;--on-plum:#ffffff;
+--zh:Thonburi,"Sukhumvit Set","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#072429;--blue:#86a8ff;--on-blue:#0a1433;--plum:#dba4f2;--on-plum:#2a0d36}}
+:root[data-theme=dark]{--sky:#072429;--blue:#86a8ff;--on-blue:#0a1433;--plum:#dba4f2;--on-plum:#2a0d36}
+.d4{--dc:var(--blue);--on:var(--on-blue)}.d5{--dc:var(--plum);--on:var(--on-plum)}
+.pin.d4 .c{fill:var(--blue)}.pin.d4 .num{fill:var(--on-blue)}.pin.d5 .c{fill:var(--plum)}.pin.d5 .num{fill:var(--on-plum)}
+#sky .bkf{fill:#fff;fill-opacity:.07}#sky .bkm{fill:#000;fill-opacity:.24}#sky .bkt{fill:#000;fill-opacity:.42}
+#sky .bkr{fill:#fff;fill-opacity:.07}#sky .wire{fill:none;stroke:#000;stroke-opacity:.32;stroke-width:1.6}
+#sky .bulb{animation:bktw 3s ease-in-out infinite alternate}
+@keyframes bktw{from{opacity:1}to{opacity:.4}}
+@media (prefers-reduced-motion:reduce){#sky .bulb{animation:none}}
+.hset p{margin:0 0 8px;color:var(--mute);font-size:15px;line-height:1.45}.hset textarea{display:block;width:100%;font:15px/1.4 var(--text);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:0 0 10px;resize:vertical}.herr{color:var(--red);font-size:14px;margin:0 0 8px}.hnote{font-size:13px;color:var(--mute)}.lnk{border:0;background:none;padding:0;color:var(--red);font:inherit;text-decoration:underline;cursor:pointer}
+.back{display:inline-flex;align-items:center;gap:3px;margin:0 0 12px -2px;padding:7px 13px 7px 7px;border-radius:999px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font:600 15px/1 var(--text)}.back .ic{width:17px;height:17px;vertical-align:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4.5" r="1.9" fill="currentColor" stroke="none"/><path d="M12.8 8.6 10.6 14l-3 6.5M10.6 14l3.6 3 .9 4M12.4 9.4 8.8 12M12.9 9.1l2.8 3 2.6.6"/></symbol>
+<symbol id="i-metro" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8.5 21l2-4M15.5 21l-2-4M9 13.5h.01M15 13.5h.01"/></symbol>
+<symbol id="i-taxi" viewBox="0 0 24 24"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17zM4 13h16M10 4h4v3h-4z"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></symbol>
+<symbol id="i-cable" viewBox="0 0 24 24"><path d="M2 4l20 5M12 6.5V10"/><rect x="7" y="10" width="10" height="9" rx="2"/><path d="M7 14h10"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 2.5c.9 0 1.4.8 1.4 1.8V9l7 4v2l-7-2v4.5l2 1.5V21l-3.4-1-3.4 1v-2l2-1.5V13l-7 2v-2l7-4V4.3c0-1 .5-1.8 1.4-1.8z"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM14 3l-4 8M19 4l-6 7"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="12" r="1.6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-chili" viewBox="0 0 24 24"><path d="M15 6.5c-1 6-5 10.5-11 12.5 0 0 1 1.5 3 1.5 7 0 11-6 11-12 0-1.2-1.3-2.2-3-2z" fill="currentColor" stroke="none"/><path d="M16.5 6.5c0-2 1-3.2 3-3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-moto" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2.5-6H8.5M13.5 11l1.5-5h3M15 17l-2.5-6"/></symbol>
+<symbol id="i-boat" viewBox="0 0 24 24"><path d="M3 14h18l-2.6 4.5H5.6z"/><path d="M6 14v-4h8l3 4"/><path d="M2 21.5c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap hd">
+    <div>
+      <a class="back" href="../index.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Mis viajes</a>
+      <h1>Bangkok en 3 días</h1>
+      <p class="sub">Del domingo 10 al jueves 14 de enero: mercados, comida de la calle y el río.</p>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+  <svg id="sky" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Bangkok al anochecer: Wat Arun junto al río, rascacielos y guirnaldas de luces de mercado nocturno"></svg>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap" id="tabs">
+    <a href="#plan" data-v="plan">Plan</a>
+    <a href="#sitios" data-v="sitios">Mapa</a>
+    <a href="#comer" data-v="comer">Comer</a>
+    <a href="#kit" data-v="kit">Kit</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="v-plan" class="view" aria-label="Plan día a día">
+    <div class="favs">
+      <h2><svg class="ic hrt" aria-hidden="true"><use href="#i-heart"/></svg>Vuestra lista, ya colocada</h2>
+      <div class="favrow" id="favs"></div>
+    </div>
+    <div class="days" id="days" role="group" aria-label="Elegir día"></div>
+    <div class="plan">
+      <div><div class="dh" id="dh"></div><ol class="tl" id="tl"></ol></div>
+      <aside id="aside" aria-label="Notas del día"></aside>
+    </div>
+  </section>
+
+  <section id="v-sitios" class="view" hidden aria-label="Mapa y sitios">
+    <div class="filt" id="filt" role="group" aria-label="Filtrar"></div>
+    <div class="mapbox" id="mapbox">
+      <svg id="map" role="img" aria-label="Mapa esquemático de Bangkok con los sitios del plan"></svg>
+      <div class="zb">
+        <button id="zin" aria-label="Acercar">+</button>
+        <button id="zout" aria-label="Alejar">−</button>
+        <button id="zfit" aria-label="Encajar todo"><svg class="ic" aria-hidden="true"><use href="#i-fit"/></svg></button>
+      </div>
+    </div>
+    <p class="mnote">Posiciones aproximadas: arrastrad y pellizcad para moveros, tocad un punto para ver qué es. Los aeropuertos y la excursión a los mercados del tren y flotante quedan fuera de este mapa; sus fichas están abajo. El botón Más fotos abre muchas más en Google y los de mapas sirven para ir de verdad.</p>
+    <div id="msel"></div>
+    <div id="cards"></div>
+  </section>
+
+  <section id="v-comer" class="view" hidden aria-label="Comer">
+    <h2 class="vh">Qué pedir</h2>
+    <p class="lead">En Bangkok se come en la calle. Para el picante: ไม่เผ็ด (mai phet) es sin, เผ็ดนิดหน่อย (phet nit noi) un poco y เผ็ดมาก (phet mak) mucho. Las frases de abajo se pueden enseñar en grande.</p>
+    <div class="foods" id="foods"></div>
+    <h2 class="vh">Frases para enseñar</h2>
+    <div id="phr"></div>
+  </section>
+
+  <section id="v-kit" class="view" hidden aria-label="Kit práctico">
+    <h2 class="vh">Kit práctico</h2>
+    <div class="kit" id="kit"></div>
+    <details class="src"><summary>Fuentes de horarios, precios y datos</summary><ul id="src"></ul></details>
+    <details class="src" id="credbox" hidden><summary>Créditos de las fotos (Wikimedia Commons)</summary><ul id="cred"></ul><p class="cr">Recortadas y comprimidas para esta app. Tocad el autor para ver la foto original y su ficha en Wikimedia Commons.</p></details>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="in" role="dialog" aria-modal="true" aria-label="Ficha del sitio">
+    <div class="shd"><button class="btn" id="shx">Cerrar</button></div>
+    <div id="shc"></div>
+  </div>
+</div>
+<div class="show" id="show" hidden role="dialog" aria-modal="true" aria-label="Texto para enseñar">
+  <button class="cp" id="swc">Copiar</button>
+  <button class="x" id="swx">Cerrar</button>
+  <p class="l1" id="sw1"></p><p class="l2" id="sw2"></p><p class="l3" id="sw3"></p><p class="l4" id="sw4"></p><p class="l5" id="sw5"></p>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem('bk1.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bk1.'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DL={"d1":"Dom 10","d2":"Lun 11","d3":"Mar 12","d4":"Mié 13","d5":"Jue 14"};const AIRP=/^(bkk|dmk)$/;
+
+/* ---------- places ---------- */
+const PL={"hotel":{"n":"Vuestro hotel","s":"Hotel","en":"","zh":"","zs":"","addr":"","st":"base","w":"Aún sin reservar. Cuando lo tengáis, su nombre y dirección se añaden en Kit y quedan solo en este dispositivo, también para la tarjeta del taxista."},"bkk":{"n":"Aeropuerto de Suvarnabhumi (BKK)","s":"Suvarnabhumi","en":"Suvarnabhumi Airport, Samut Prakan","zh":"ท่าอากาศยานสุวรรณภูมิ","zs":"สนามบินสุวรรณภูมิ","py":"Sanam bin Suwannaphum","st":"base","w":"El aeropuerto grande, al este: vuelos internacionales y la mayoría de las aerolíneas tradicionales.","f":[["A la ciudad","Airport Rail Link hasta Phaya Thai, 26 min, 45 THB"],["En coche","~45–60 min, según el tráfico"]]},"dmk":{"n":"Aeropuerto de Don Mueang (DMK)","s":"Don Mueang","en":"Don Mueang International Airport, Bangkok","zh":"ท่าอากาศยานดอนเมือง","zs":"สนามบินดอนเมือง","py":"Sanam bin Don Mueang","st":"base","w":"El aeropuerto de las low cost (AirAsia, Nok Air, Thai Lion Air), al norte.","f":[["A la ciudad","Tren SRT Red Line hasta Krung Thep Aphiwat (MRT), 33 THB"],["En coche","~35–50 min"]]},"cjk":{"n":"Mercado de Chatuchak","s":"Chatuchak","en":"Chatuchak Weekend Market","zh":"ตลาดนัดจตุจักร","zs":"ตลาดนัดจตุจักร","py":"Talat nat Chatuchak","ll":[13.7999,100.5502],"st":"opt","w":"El mercado de fin de semana más grande del mundo: unos 15.000 puestos en 26 secciones de ropa, cerámica, plantas, antigüedades y comida.","f":[["Horario","Sábados y domingos, 09:00–18:00"],["Metro","MRT Chatuchak Park o Kamphaeng Phet; BTS Mo Chit"]],"tip":"Coco helado, helado servido en el coco y brochetas: se va comiendo por el camino. Efectivo y agua."},"otk":{"n":"Mercado Or Tor Kor","s":"Or Tor Kor","en":"Or Tor Kor Market","zh":"ตลาด อ.ต.ก.","zs":"ตลาด อ.ต.ก.","py":"Talat O-To-Ko","ll":[13.7985,100.5482],"st":"opt","w":"El mercado de producto fresco más cuidado de Bangkok, frente a Chatuchak: la mejor fruta del país, curris y dulces para llevar y un patio de comidas.","f":[["Horario","Todos los días, ~06:00–18:00"],["Metro","MRT Kamphaeng Phet, salida 3"]],"tip":"Mango con arroz glutinoso, mangostán y, si os atrevéis, durián ya cortado."},"yao":{"n":"Chinatown (Yaowarat)","s":"Chinatown","en":"Yaowarat Road","zh":"ถนนเยาวราช","zs":"เยาวราช","py":"Thanon Yaowarat","ll":[13.7406,100.5097],"st":"opt","w":"La calle de neones de Chinatown. De noche se llena de puestos en las aceras y en un carril de la calzada: guay jub, marisco a la brasa, tortilla de ostras, dim sum y postres chinos.","f":[["Puestos","~18:00–24:00, de martes a domingo"],["Metro","MRT Wat Mangkon"]],"tip":"Nai Ek (guay jub con cerdo crujiente, abre todos los días) y Pa Tong Go Savoey (buñuelos, cierra los lunes) son de los más conocidos."},"wpo":{"n":"Wat Pho","s":"Wat Pho","en":"Wat Pho","zh":"วัดพระเชตุพนวิมลมังคลาราม","zs":"วัดโพธิ์","py":"Wat Pho","ll":[13.7465,100.493],"st":"opt","w":"El templo del Buda reclinado, de 46 m y cubierto de pan de oro, y la cuna del masaje tailandés. El más antiguo y grande de la ciudad.","f":[["Precio","300 THB, mejor en efectivo"],["Horario","08:00–19:30"],["Metro","MRT Sanam Chai"]],"tip":"En el recinto está la escuela de masaje: masaje tailandés o de pies sin reserva."},"ttn":{"n":"Tha Tien","s":"Tha Tien","en":"Tha Tien Pier","zh":"ท่าเตียน","zs":"ท่าเรือท่าเตียน","py":"Tha Tian","ll":[13.7466,100.4907],"st":"opt","w":"El muelle junto a Wat Pho y una calle de tiendas antiguas de marisco y pescado seco. De aquí sale el ferry a Wat Arun.","f":[["Ferry a Wat Arun","~5–8 THB, cada pocos minutos"]]},"wat":{"n":"Wat Arun","s":"Wat Arun","en":"Wat Arun","zh":"วัดอรุณราชวราราม","zs":"วัดอรุณ","py":"Wat Arun","ll":[13.7437,100.4889],"st":"opt","w":"El Templo del Amanecer, en la otra orilla: una torre (prang) de 82 m cubierta de porcelana china. Desde el ferry ya se ve muy bien.","f":[["Precio","200 THB"],["Horario","08:00–18:00"]],"tip":"Al anochecer se ve iluminado desde la orilla de Tha Tien."},"pkt":{"n":"Mercado de flores (Pak Khlong Talat)","s":"Mercado de flores","en":"Pak Khlong Talat flower market","zh":"ปากคลองตลาด","zs":"ปากคลองตลาด","py":"Pak Khlong Talat","ll":[13.7428,100.4972],"st":"opt","w":"El mercado mayorista de flores y verduras: guirnaldas de jazmín para los templos, y orquídeas y caléndulas por montañas. Abre las 24 horas.","f":[["Horario","24 h; de madrugada es cuando llega todo"]],"tip":"De día está tranquilo y se pasea bien; entre medianoche y el amanecer es un hervidero."},"wgl":{"n":"Mercado de Wang Lang","s":"Wang Lang","en":"Wang Lang Market","zh":"ตลาดวังหลัง","zs":"ตลาดวังหลัง","py":"Talat Wang Lang","ll":[13.756,100.4866],"st":"opt","w":"Mercado de barrio en la orilla de Thonburi, junto al hospital Siriraj: callejuelas de comida para estudiantes y enfermeras, ropa y poco turismo.","f":[["Horario","Todos los días, ~09:00–18:00"],["Cómo llegar","Ferry de cruce desde el muelle de Tha Chang"]],"tip":"Famoso por su sushi a pocos baht la pieza, el hoi tod y el tub tim krob (castañas de agua con leche de coco)."},"gmt":{"n":"Golden Mount (Wat Saket)","s":"Golden Mount","en":"Golden Mount Wat Saket","zh":"ภูเขาทอง วัดสระเกศ","zs":"ภูเขาทอง","py":"Phu Khao Thong","ll":[13.7538,100.5068],"st":"opt","w":"Una colina artificial con un chedi dorado en lo alto: 344 escalones entre campanas y vistas de la ciudad vieja.","f":[["Precio","~100 THB"]],"tip":"Subid una hora antes de que anochezca (hacia las 18:10 en enero)."},"thp":{"n":"Thipsamai (pad thai)","s":"Thipsamai","en":"Thipsamai Pad Thai Pratu Phi","zh":"ทิพย์สมัย ผัดไทยประตูผี","zs":"ทิพย์สมัย ประตูผี","py":"Thipsamai Phat Thai Pratu Phi","addr":"313 ถนนมหาไชย","ll":[13.7528,100.5048],"st":"opt","w":"El pad thai más famoso de Bangkok, en Maha Chai Road desde 1966: woks al carbón y una cola que avanza rápido.","f":[["Horario","09:00–24:00, cierra los martes"]],"tip":"Pad thai envuelto en tortilla o el «superb», con aceite de gamba y langostinos de río. Y su zumo de naranja."},"jdf":{"n":"Jodd Fairs Ratchada","s":"Jodd Fairs","en":"Jodd Fairs Ratchada night market","zh":"จ๊อดแฟร์ รัชดา","zs":"จ๊อดแฟร์ รัชดา","py":"Jot Fae Ratchada","ll":[13.7652,100.5683],"st":"opt","w":"El mercado nocturno de moda: cientos de puestos de comida y ropa junto al metro. Famoso por el leng saeb, un costillar de cerdo en sopa picante servido en montaña.","f":[["Horario","Todos los días, 17:00–24:00"],["Metro","MRT Thailand Cultural Centre, salida 4"]],"tip":"Al lado, detrás del centro comercial Esplanade, está el Train Night Market Ratchada, por si queréis seguir."},"tnr":{"n":"Train Night Market Ratchada","s":"Train Night Market","en":"Train Night Market Ratchada","zh":"ตลาดนัดรถไฟรัชดา","zs":"ตลาดรถไฟรัชดา","py":"Talat Rot Fai Ratchada","ll":[13.767,100.572],"st":"opt","w":"El mercado nocturno de las carpas de colores, reabierto en 2026 detrás del centro comercial Esplanade.","f":[["Horario","Todos los días, 17:00–01:00"]]},"mkl":{"n":"Mercado del tren de Maeklong","s":"Mercado del tren","en":"Maeklong Railway Market, Samut Songkhram","zh":"ตลาดร่มหุบ แม่กลอง","zs":"ตลาดร่มหุบ","py":"Talat Rom Hup, Mae Klong","st":"opt","w":"Un mercado de verdad sobre las vías, a unos 80 km: cuando suena la campana, los vendedores recogen toldos y cestas y el tren pasa rozando los puestos.","f":[["Trenes","Hacia las 08:30, 11:10, 14:30 y 17:40 (confirmadlo allí)"],["Distancia","~1,5 h en coche"]],"tip":"Cuando pase el tren, pegaos a los puestos y fuera de la vía: pasa muy justo."},"dns":{"n":"Mercado flotante de Damnoen Saduak","s":"Mercado flotante","en":"Damnoen Saduak Floating Market, Ratchaburi","zh":"ตลาดน้ำดำเนินสะดวก","zs":"ตลาดน้ำดำเนินสะดวก","py":"Talat nam Damnoen Saduak","st":"opt","w":"El mercado flotante más conocido, a unos 100 km: barcas cargadas de fruta, fideos y mango con arroz por los canales. Muy turístico, pero temprano es bonito.","f":[["Horario","07:00–12:00; lo mejor, de 7 a 9"],["Barca","Se paga aparte: precio cerrado antes de subir"]]},"vmb":{"n":"Fideos de barca de Victory Monument","s":"Fideos de barca","en":"Boat Noodle Alley Victory Monument","zh":"ก๋วยเตี๋ยวเรือ อนุสาวรีย์ชัยสมรภูมิ","zs":"อนุสาวรีย์ชัยฯ","py":"Kuai tiao ruea, Anusawari Chai","ll":[13.7663,100.5376],"st":"opt","w":"Una fila de casas de comidas junto al canal, al pie del monumento: cuencos pequeños de caldo oscuro y especiado que se piden de varios en varios.","f":[["Horario","~09:00–20:30"],["Precio","~15–20 THB el cuenco"],["Metro","BTS Victory Monument, salida 4"]],"tip":"El caldo tradicional lleva sangre de cerdo; si no la queréis, pedid «mai sai lueat»."},"tno":{"n":"Talat Noi","s":"Talat Noi","en":"Talat Noi","zh":"ตลาดน้อย","zs":"ตลาดน้อย","py":"Talat Noi","ll":[13.733,100.513],"st":"opt","w":"El barrio chino más antiguo, entre Chinatown y el río: talleres de piezas de coche, murales, la mansión So Heng Tai, santuarios y cafés en casas viejas. Al lado, Song Wat Road es la calle de las especias y las semillas.","f":[["Metro","MRT Hua Lamphong o Wat Mangkon"],["Cuándo","Por la tarde; algunos cafés cierran lunes y martes"]],"tip":"Los «Transformers» de chatarra de Hia Seng están por Soi Wanit 2: si les hacéis fotos, compradle algo."},"btt":{"n":"Banthat Thong","s":"Banthat Thong","en":"Banthat Thong Road","zh":"ถนนบรรทัดทอง","zs":"ถนนบรรทัดทอง","py":"Thanon Banthat Thong","ll":[13.742,100.5225],"st":"opt","w":"La calle de comida de los estudiantes de la Universidad de Chulalongkorn, la «nueva Yaowarat»: tom yum con fideos, pato asado, suki, tortillas y postres.","f":[["Cuándo","Tarde y noche; varios sitios cierran los lunes"],["Metro","MRT Sam Yan o BTS National Stadium"]],"tip":"Jeh O Chula (tom yum Mama con marisco, Bib Gourmand) abre de 16:30 a 24:00 y tiene colas de horas: el turno se coge con la app QueQ."},"csc":{"n":"Silom Thai Cooking School","s":"Clase de cocina","en":"Silom Thai Cooking School","zh":"โรงเรียนสอนทำอาหาร 6/14 ถนนเดโช","zs":"ถนนเดโช สีลม","py":"Thanon Decho, Silom","addr":"6/14 ถนนเดโช แขวงสุริยวงศ์ เขตบางรัก","ll":[13.7262,100.5262],"st":"opt","w":"Clase de cocina con visita al mercado: se compran los ingredientes con la profesora y se cocinan cinco platos, pasta de curri al mortero incluida.","f":[["Horario","08:45 (con mercado), 13:40 o 17:40; ~4 h"],["Precio","~1.500 THB por persona, a reservar"],["Metro","BTS Chong Nonsi"]],"tip":"Está junto al hotel Luxx Silom. Id con poco desayuno: os coméis todo lo que cocináis."},"jfa":{"n":"Jay Fai","s":"Jay Fai","en":"Raan Jay Fai","zh":"ร้านเจ๊ไฝ","zs":"ร้านเจ๊ไฝ ถนนมหาไชย","py":"Ran Je Fai","addr":"327 ถนนมหาไชย","ll":[13.7524,100.5045],"st":"opt","w":"La cocinera de las gafas de esquí y la estrella Michelin: tortilla de cangrejo, fideos borrachos y tom yum al carbón, a pocos metros de Thipsamai.","f":[["Horario","De miércoles a sábado, 09:00–19:00"],["Precio","800–1.200 THB el plato, solo efectivo"]],"tip":"No hay reservas: se coge número a partir de las 9:00 y os dicen a qué hora volver. Puede ser de horas."},"nlm":{"n":"Mercado de Nang Loeng","s":"Nang Loeng","en":"Nang Loeng Market","zh":"ตลาดนางเลิ้ง","zs":"ตลาดนางเลิ้ง","py":"Talat Nang Loeng","ll":[13.762,100.5101],"st":"opt","w":"El primer mercado en tierra de Bangkok (1900), hoy casi un patio de comidas de barrio: curris, fideos con bolas de pescado y dulces tradicionales.","f":[["Horario","Lunes a sábado 08:00–15:00; domingo hasta las 17:00"]]},"ics":{"n":"ICONSIAM y Sook Siam","s":"ICONSIAM","en":"ICONSIAM","zh":"ไอคอนสยาม","zs":"ไอคอนสยาม","py":"Aikhon Sayam","ll":[13.7267,100.5103],"st":"opt","w":"Centro comercial gigante en la orilla de Thonburi. En la planta baja, Sook Siam recrea un mercado flotante con puestos de comida de todas las regiones.","f":[["Cómo llegar","Barco gratuito desde el muelle de Sathorn (BTS Saphan Taksin)"]],"tip":"Al anochecer hay espectáculo de agua y luces en la terraza del río."},"prk":{"n":"Prachak (pato asado)","s":"Prachak","en":"Prachak Roasted Duck","zh":"ประจักรเป็ดย่าง ถนนเจริญกรุง","zs":"ประจักรเป็ดย่าง ตรงข้ามโรบินสันบางรัก","py":"Prachak Pet Yang","addr":"1415 ถนนเจริญกรุง","ll":[13.7255,100.5168],"st":"opt","w":"Pato asado a la cantonesa desde 1909 en Charoen Krung, enfrente del centro comercial Robinson de Bang Rak.","f":[["Horario","Todos los días, ~08:00–20:30"],["Metro","BTS Saphan Taksin"]],"tip":"Arroz con pato (khao na pet) o el plato con todo: pato, cerdo rojo y cerdo crujiente."},"jkp":{"n":"Jok Prince","s":"Jok Prince","en":"Jok Prince Bangrak","zh":"โจ๊กปรินซ์ บางรัก","zs":"โจ๊กปรินซ์ ถนนเจริญกรุง","py":"Jok Prince","ll":[13.7247,100.517],"st":"opt","w":"Gachas de arroz (jok) con un punto ahumado, albóndigas de cerdo y huevo, en un puesto de Charoen Krung.","f":[["Cuándo","Por la mañana temprano y por la tarde-noche"]]},"ktm":{"n":"Mercado de Khlong Toei","s":"Khlong Toei","en":"Khlong Toei Market","zh":"ตลาดคลองเตย","zs":"ตลาดคลองเตย","py":"Talat Khlong Toei","ll":[13.7195,100.5573],"st":"opt","w":"El mercado de producto fresco más grande de Bangkok, donde compran los restaurantes: pescado, carne, fruta e insectos, sin ningún decorado.","f":[["Horario","24 h; lo mejor, de 5:00 a 9:00"],["Metro","MRT Khlong Toei o Queen Sirikit"]],"tip":"Suelos mojados: calzado cerrado. Algunas zonas no son para estómagos sensibles."},"gpl":{"n":"Gran Palacio","s":"Gran Palacio","en":"Grand Palace","zh":"พระบรมมหาราชวัง","zs":"พระบรมมหาราชวัง","py":"Phra Borom Maha Ratcha Wang","ll":[13.75,100.4913],"st":"opt","w":"El palacio real y el templo del Buda de Esmeralda (Wat Phra Kaew): lo más visitado de Bangkok, si os apetece un templo más.","f":[["Precio","500 THB"],["Venta de entradas","08:30–15:30"]],"tip":"Sanam Luang, al lado, está en obras para una cremación real hasta finales de enero: mirad antes si hay cortes."}};
+const TC={};
+for(const [k,v] of Object.entries(TC))Object.assign(PL[k],v);
+
+/* photo searches: the page cannot load images from other sites, so each place links out to real photos */
+const PQ={"hotel":"Bangkok","bkk":"Suvarnabhumi Airport","dmk":"Don Mueang Airport","cjk":"Chatuchak Weekend Market","otk":"Or Tor Kor market Bangkok","yao":"Yaowarat street food night","wpo":"Wat Pho reclining Buddha","ttn":"Tha Tien pier Bangkok","wat":"Wat Arun","pkt":"Pak Khlong Talat flower market","wgl":"Wang Lang market Bangkok","gmt":"Golden Mount Wat Saket","thp":"Thipsamai pad thai","jdf":"Jodd Fairs Ratchada","tnr":"Train Night Market Ratchada","mkl":"Maeklong railway market","dns":"Damnoen Saduak floating market","vmb":"Victory Monument boat noodle alley","tno":"Talat Noi Bangkok","btt":"Banthat Thong road food","csc":"Silom Thai Cooking School","jfa":"Jay Fai crab omelette","nlm":"Nang Loeng market","ics":"ICONSIAM Sook Siam","prk":"Prachak roast duck Bangkok","jkp":"Jok Prince Bangkok","ktm":"Khlong Toei market","gpl":"Grand Palace Bangkok"};
+
+/* hotel details are not in the published files: they are pasted once in Kit and kept only on this device */
+const HKEY='bk1.hotelLocal';
+const HOTEL_LOCAL=(()=>{try{const v=JSON.parse(localStorage.getItem(HKEY)||'null');return v&&typeof v==='object'?v:null}catch(e){return null}})();
+if(HOTEL_LOCAL){const {pq,...rest}=HOTEL_LOCAL;Object.assign(PL.hotel,rest);if(pq)PQ.hotel=pq;}
+function hotelBox(){
+ if(HOTEL_LOCAL)return `<p class="zh">${esc(PL.hotel.zh)}</p><p class="zh">${esc(PL.hotel.addr||'')}</p><p class="hnote">Guardado solo en este dispositivo. <button type="button" class="lnk" id="hdel">Quitar</button></p>`;
+ return `<div class="hset"><p>El nombre y la dirección del hotel no van en la web publicada. Pega aquí su código y se guardará solo en este dispositivo, también para la tarjeta del taxista.</p><textarea id="hcode" rows="3" placeholder="Código del hotel" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="herr" id="herr" hidden>Ese código no parece válido.</p><button type="button" class="btn pri" id="hsave">Guardar en este dispositivo</button></div>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target&&e.target.closest?e.target:null;if(!t)return;
+ if(t.closest('#hsave')){const raw=(document.getElementById('hcode').value||'').trim();let v=null;
+  try{v=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))}catch(err){}
+  const bad=document.getElementById('herr');
+  if(!v||typeof v!=='object'||Array.isArray(v)||!(v.zh||v.addr)){bad.hidden=false;return}
+  try{localStorage.setItem(HKEY,JSON.stringify(v))}catch(err){bad.textContent='No se ha podido guardar en este dispositivo.';bad.hidden=false;return}
+  location.reload()}
+ if(t.closest('#hdel')){try{localStorage.removeItem(HKEY)}catch(err){}location.reload()}
+});
+
+const photos=q=>`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`;
+const photosOf=id=>photos(PQ[id]||((PL[id].en||PL[id].n)+' Bangkok'));
+/* freely licensed photos from Wikimedia Commons, shipped with the page: PH = photo, PP = place -> photos */
+/*PH:start*/const PH={};const PP={};/*PH:end*/
+const licA=p=>p.lu?`<a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.l)}</a>`:esc(p.l);
+const credit=p=>`Foto: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.a||'autor sin nombre')}</a>${p.y?' ('+esc(p.y)+')':''}, ${licA(p)}, recortada`;
+function gallery(id){const ks=PP[id]||[];if(!ks.length)return '';
+ return `<div class="gal"><div class="gtrack" tabindex="0" aria-label="Fotos de ${esc(PL[id].n)}">${ks.map(k=>{const p=PH[k];return `<figure class="gi"><img src="${esc(p.f)}" alt="${esc(p.c||PL[id].n)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"><figcaption>${p.c?esc(p.c)+'. ':''}${credit(p)}</figcaption></figure>`}).join('')}</div>${ks.length>1?`<div class="gnav"><button class="gb" data-gal="-1" aria-label="Foto anterior">‹</button><button class="gb" data-gal="1" aria-label="Foto siguiente">›</button></div>`:''}</div>`}
+
+/* ---------- plan ---------- */
+const DAYS=[{"id":"d1","tab":"Dom 10","sub":"Llegada","title":"Llegada, Chatuchak si da tiempo y Chinatown","sum":"Día de llegada. Si aterrizáis pronto, hoy es la única ocasión para Chatuchak, que solo abre los fines de semana. Por la noche, Chinatown: en domingo están todos los puestos.","facts":["Anochece ~18:10","Noches de ~22 °C"],"items":[{"t":"","p":"bkk","ic":"plane","h":"Llegada a Bangkok","d":"A Suvarnabhumi (BKK) o a Don Mueang (DMK), según la aerolínea. En un vuelo nacional desde las islas no hay inmigración: maletas y salida."},{"mv":"taxi","d":"Grab o taxi al hotel: ~45–60 min desde BKK, ~35–50 desde DMK"},{"t":"","p":"hotel","ic":"bed","h":"Llegada al hotel","d":"Dejar las maletas y salir."},{"ch":"d1ll","t":"","q":"Según la hora de llegada","opts":[{"k":"a","l":"Antes de las 14:00","rec":true,"why":"Chatuchak cierra a las 18:00 y solo abre sábados y domingos: es hoy o nunca.","items":[{"mv":"metro","d":"MRT hasta Chatuchak Park o Kamphaeng Phet"},{"t":"14:30","p":"cjk","ic":"food","h":"Mercado de Chatuchak","d":"Paseo y picoteo entre miles de puestos: coco helado, helado servido en el coco, brochetas, pad thai de puesto."},{"mv":"walk","d":"Cruzando la calle, 5 min"},{"t":"17:00","p":"otk","ic":"food","h":"Mercado Or Tor Kor","d":"La mejor fruta de la ciudad, curris y dulces para llevar. Cierra hacia las 18:00."},{"mv":"metro","d":"MRT hasta Wat Mangkon, ~30 min"}]},{"k":"b","l":"Más tarde","why":"Sin prisas: un rato en el hotel y a cenar a Chinatown. Or Tor Kor abre todos los días y tiene sitio en la mañana del martes.","items":[{"t":"","p":"hotel","ic":"bed","h":"Descanso","d":"Ducha y piscina, si hay."},{"mv":"metro","d":"MRT hasta Wat Mangkon, o Grab"}]}]},{"t":"19:00","p":"yao","ic":"food","h":"Cena en Chinatown","d":"De puesto en puesto por Yaowarat: guay jub en Nai Ek, marisco a la brasa, hoi tod (tortilla de ostras) y, de postre, los buñuelos de Pa Tong Go Savoey o mango con arroz."}],"planB":["Si el vuelo llega muy tarde, Chinatown puede pasar a la noche del martes, que lo tiene como opción."],"ojo":["Los lunes Bangkok limpia las calles y muchos puestos callejeros descansan, también en Chinatown: por eso va hoy.","Sacad bahts en el aeropuerto: cada retirada cuesta ~220–250 THB de comisión, así que mejor pocas y grandes."]},{"id":"d2","tab":"Lun 11","sub":"Casco antiguo","title":"Wat Pho, el río y los mercados del casco antiguo","sum":"Mañana junto al río: el Buda reclinado, Wat Arun desde el ferry y el mercado de flores. Comida en Wang Lang, en la otra orilla. Por la noche, un mercado nocturno que también abre los lunes.","facts":["Hombros y rodillas tapados","Lunes: muchos puestos cerrados"],"items":[{"mv":"metro","d":"MRT hasta Sanam Chai (salida 1, 5 min a pie) o Grab"},{"t":"08:00","p":"wpo","h":"Wat Pho","d":"El Buda reclinado y los claustros de budas dorados. A primera hora hay menos gente y menos calor."},{"mv":"walk","d":"3 min hasta el muelle"},{"t":"09:15","p":"ttn","ic":"food","h":"Tha Tien","d":"Tiendas de marisco y pescado seco, y el ferry a la otra orilla."},{"mv":"boat","d":"Ferry de cruce, ~5–8 THB, 3 min"},{"t":"09:30","p":"wat","h":"Wat Arun","d":"La torre de porcelana. Entrar cuesta 200 THB; si no os apetece otro templo, la vista desde el ferry ya vale la pena."},{"mv":"boat","d":"Ferry de vuelta y 10 min a pie"},{"t":"10:45","p":"pkt","h":"Mercado de flores","d":"Guirnaldas de jazmín, orquídeas y caléndulas, con la parte de verduras al lado."},{"mv":"boat","d":"15 min a pie (o Grab) hasta el muelle de Tha Chang y ferry de cruce a Wang Lang"},{"t":"12:00","p":"wgl","ic":"food","h":"Comida en Wang Lang","d":"Sushi de mercado, hoi tod, cerdo asado con fideos y tub tim krob de postre, entre estudiantes y enfermeras."},{"mv":"taxi","d":"Grab al hotel"},{"t":"14:00","p":"hotel","ic":"bed","h":"Siesta","d":"De 13:00 a 16:00 es cuando más aprieta el calor."},{"ch":"d2pm","t":"18:00","q":"Por la noche","opts":[{"k":"a","l":"Mercado nocturno","rec":true,"why":"Jodd Fairs abre todos los días, también los lunes, y está junto al metro: cientos de puestos de comida y ambiente local.","items":[{"mv":"metro","d":"MRT hasta Thailand Cultural Centre, salida 4"},{"t":"18:30","p":"jdf","ic":"food","h":"Jodd Fairs Ratchada","d":"Leng saeb (costillar en sopa picante, servido en montaña), marisco a la brasa y zumos en cubo. Si os sabe a poco, el Train Night Market Ratchada está al lado."}]},{"k":"b","l":"Pad thai y Golden Mount","why":"Plan de ciudad vieja: atardecer en la colina dorada y cena en el pad thai más famoso, que los lunes abre (cierra los martes).","items":[{"mv":"taxi","d":"Grab al casco antiguo"},{"t":"17:15","p":"gmt","h":"Golden Mount","d":"344 escalones hasta el chedi dorado y la ciudad a vuestros pies al atardecer."},{"mv":"walk","d":"10 min a pie"},{"t":"18:45","p":"thp","ic":"food","h":"Cena en Thipsamai","d":"Pad thai envuelto en tortilla o con langostinos de río, y su zumo de naranja."}]}]}],"planB":["Si hace demasiado calor, Wat Arun luce más iluminado: se ve desde la orilla de Tha Tien al anochecer."],"ojo":["Sanam Luang, junto al Gran Palacio, está en obras para la cremación real de la princesa Bajrakitiyabha hasta finales de enero: puede haber calles cortadas por la zona.","Si un conductor de tuk-tuk os dice que el templo está cerrado hoy y os ofrece llevaros a otro sitio, es un timo clásico: seguid andando."]},{"id":"d3","tab":"Mar 12","sub":"Mercados","title":"Mercados del tren y flotante, Talat Noi y cena de puestos","sum":"Mañana de mercados, fuera de la ciudad o en Bangkok si preferís no madrugar. Por la tarde, las calles de Talat Noi y, para cenar, la calle de comida de Banthat Thong o Chinatown.","facts":["La excursión se reserva antes","Thipsamai cierra los martes"],"items":[{"ch":"d3am","t":"07:00","q":"Por la mañana","opts":[{"k":"a","l":"Tren y mercado flotante","rec":true,"why":"El tren que pasa rozando los puestos de Maeklong y las barcas de Damnoen Saduak, en un tour de medio día con recogida (desde ~700–900 THB por persona).","items":[{"t":"07:00","p":"hotel","ic":"taxi","h":"Recogida del tour","d":"En furgoneta; desayuno para llevar."},{"mv":"taxi","d":"~1,5 h hasta Samut Songkhram"},{"t":"08:30","p":"mkl","ic":"food","h":"Mercado del tren de Maeklong","d":"Puestos de pescado, fruta y curris sobre las vías; suena la campana, recogen los toldos y pasa el tren."},{"mv":"taxi","d":"~20 min"},{"t":"09:30","p":"dns","ic":"food","h":"Mercado flotante de Damnoen Saduak","d":"Paseo en barca entre barcas de fruta y de fideos, y mango con arroz glutinoso en el agua."},{"mv":"taxi","d":"Vuelta, ~2 h; llegada hacia las 13:30"}]},{"k":"b","l":"Mercados de Bangkok","why":"Sin madrugar: el mejor mercado de producto fresco y los fideos de barca de Victory Monument. Si el domingo ya fuisteis a Or Tor Kor, cambiadlo por Khlong Toei a primera hora.","items":[{"t":"09:30","p":"otk","ic":"food","h":"Mercado Or Tor Kor","d":"Fruta, curris y dulces; a primera hora está fresco y tranquilo."},{"mv":"metro","d":"MRT a Chatuchak Park y BTS a Victory Monument, ~20 min"},{"t":"11:30","p":"vmb","ic":"food","h":"Fideos de barca","d":"Cuencos pequeños de caldo especiado, de 15–20 THB: se piden varios y se apilan."}]}]},{"mv":"taxi","d":"Al hotel"},{"t":"14:00","p":"hotel","ic":"bed","h":"Descanso","d":"Piscina o siesta."},{"mv":"metro","d":"MRT hasta Hua Lamphong o Wat Mangkon"},{"t":"16:00","p":"tno","h":"Paseo por Talat Noi","d":"Callejones con talleres de coches viejos, murales, la mansión So Heng Tai y un café junto al río. Seguid por Song Wat Road, con sus tiendas de especias, hacia Chinatown."},{"ch":"d3pm","t":"19:00","q":"Cena","opts":[{"k":"a","l":"Banthat Thong","rec":true,"why":"La calle de comida de los estudiantes, más local que Chinatown: tom yum con fideos en Jeh O Chula, pato asado y postres.","items":[{"mv":"metro","d":"MRT de Wat Mangkon a Sam Yan, ~10 min"},{"t":"19:00","p":"btt","ic":"food","h":"Cena en Banthat Thong","d":"Si la cola de Jeh O Chula es eterna, la calle tiene decenas de sitios más: suki, tortilla de cangrejo, helados."}]},{"k":"b","l":"Chinatown","why":"Si el domingo llegasteis tarde o queréis repetir: está a 10 minutos a pie de Talat Noi.","items":[{"mv":"walk","d":"~10 min a pie"},{"t":"19:00","p":"yao","ic":"food","h":"Cena en Chinatown","d":"Puestos de Yaowarat: guay jub, marisco a la brasa y postres chinos."}]}]}],"planB":["Si os quedáis sin tour, la opción de los mercados de Bangkok no necesita reserva."],"ojo":["El tour se reserva como tarde el día antes (Klook, GetYourGuide o en el hotel); mirad si incluye la barca de Damnoen Saduak.","En Damnoen Saduak, acordad el precio de la barca y de lo que compréis antes de pagar."]},{"id":"d4","tab":"Mié 13","sub":"Cocina y río","title":"Clase de cocina, masaje y el río al anochecer","sum":"Último día completo. Por la mañana, clase de cocina con visita al mercado, o Jay Fai, que solo abre de miércoles a sábado. Tarde tranquila y cena junto al río.","facts":["Clase: reservar antes","Jay Fai: solo efectivo"],"items":[{"ch":"d4am","t":"08:45","q":"Por la mañana","opts":[{"k":"a","l":"Clase de cocina","rec":true,"why":"Mercado con la profesora y cinco platos hechos por vosotros, con el recetario para casa. Silom Thai Cooking School, ~1.500 THB por persona.","items":[{"mv":"metro","d":"BTS hasta Chong Nonsi"},{"t":"08:45","p":"csc","ic":"food","h":"Clase de cocina","d":"Visita al mercado, pasta de curri al mortero, sopa, salteado, ensalada y postre. Termina hacia las 12:45."}]},{"k":"b","l":"Jay Fai","why":"La tortilla de cangrejo con estrella Michelin. Se coge número desde las 9:00 y la espera puede ser de horas; mientras, un mercado antiguo cerca. Platos de 800–1.200 THB, en efectivo.","items":[{"t":"09:00","p":"jfa","ic":"food","h":"Número en Jay Fai","d":"Os dicen a qué hora volver."},{"mv":"taxi","d":"Grab, ~10 min"},{"t":"10:00","p":"nlm","ic":"food","h":"Mercado de Nang Loeng","d":"El primer mercado en tierra de Bangkok: curris, fideos y dulces tradicionales."},{"mv":"taxi","d":"Vuelta a Jay Fai a la hora del número"}]}]},{"mv":"taxi","d":"Al hotel"},{"t":"14:00","p":"hotel","ic":"bed","h":"Siesta o masaje","d":"Un masaje tailandés o de pies en cualquier calle del barrio."},{"mv":"boat","d":"BTS a Saphan Taksin y barco gratuito de ICONSIAM desde el muelle de Sathorn"},{"t":"17:30","p":"ics","ic":"food","h":"ICONSIAM y Sook Siam","d":"El mercado flotante de interior de la planta baja, con comida de todas las regiones, y el río al anochecer desde la terraza."}],"planB":["Si os apetece más calle que centro comercial, Chinatown o Banthat Thong valen para la última cena."],"ojo":["La clase de cocina y Jay Fai no caben en la misma mañana: elegid una.","Para la clase, ropa cómoda y poco desayuno."]},{"id":"d5","tab":"Jue 14","sub":"Salida","title":"Última mañana y salida","sum":"Día de vuelo. Si sale por la tarde, da tiempo a un desayuno de mercado; si es por la mañana, directos al aeropuerto.","facts":["Vuelo internacional: 3 h antes","Atascos de 7:00 a 9:30"],"items":[{"ch":"d5am","t":"08:00","q":"Si el vuelo es por la tarde","opts":[{"k":"a","l":"Desayuno en Bang Rak","rec":true,"why":"Gachas de arroz en Jok Prince y pato asado en Prachak, a dos pasos el uno del otro y junto al BTS Saphan Taksin.","items":[{"t":"08:00","p":"jkp","ic":"food","h":"Jok Prince","d":"Jok con albóndigas de cerdo y huevo."},{"mv":"walk","d":"2 min"},{"t":"08:45","p":"prk","ic":"food","h":"Pato asado en Prachak","d":"Arroz con pato, o pato para llevar."}]},{"k":"b","l":"Khlong Toei","why":"El gran mercado mayorista, crudo y auténtico, en su mejor hora. No es para estómagos sensibles.","items":[{"t":"07:00","p":"ktm","ic":"food","h":"Mercado de Khlong Toei","d":"Pescado, fruta tropical y puestos de desayuno entre los camiones."}]}]},{"mv":"taxi","d":"Hotel y aeropuerto: Grab o taxi, ~45–60 min a Suvarnabhumi; o Airport Rail Link desde Phaya Thai, 26 min"},{"t":"","p":"bkk","ic":"plane","h":"Vuelo de salida","d":"Mirad en la reserva si sale de Suvarnabhumi (BKK) o de Don Mueang (DMK): están en lados opuestos de la ciudad."}],"planB":["Si el vuelo es por la mañana, desayuno en el hotel y al aeropuerto con margen."],"ojo":["Guardad efectivo para el taxi y los peajes."]}];
+const FAV=[{"ids":["cjk"],"l":"Chatuchak"},{"ids":["yao"],"l":"Chinatown de noche"},{"ids":["mkl","dns"],"l":"Tren y mercado flotante"},{"ids":["tno"],"l":"Talat Noi"},{"ids":["csc"],"l":"Clase de cocina"},{"ids":["jdf"],"l":"Jodd Fairs"}];
+
+/* ---------- infographics triage ---------- */
+const VID=[];const VIDNOTE='';
+const FOOD=[["ผัดไทย","phat thai","Pad thai",0,"Fideos de arroz salteados con tamarindo, gambas o tofu, huevo y cacahuete. Se termina en la mesa con lima, azúcar y guindilla al gusto."],["ก๋วยจั๊บ","kuai chap","Guay jub",1,"Sopa de pimienta blanca con fideos de arroz enrollados, cerdo crujiente, tripa y huevo. El clásico de Chinatown."],["ก๋วยเตี๋ยวเรือ","kuai tiao ruea","Fideos de barca",2,"Cuencos pequeños de caldo oscuro y especiado, espesado con sangre de cerdo, con fideos y ternera o cerdo. Se piden de varios en varios."],["หอยทอด","hoi thot","Tortilla de ostras",0,"Masa crujiente con ostras o mejillones a la plancha, brotes de soja y salsa de guindilla. Pedidla crujiente (krob)."],["ต้มยำกุ้ง","tom yam kung","Tom yum de gambas",3,"Sopa ácida y picante de hierba limón, galanga y lima kaffir. La versión con leche (nam khon) es más suave."],["ส้มตำ","som tam","Ensalada de papaya",3,"Papaya verde machacada con lima, guindilla, ajo, cacahuete y salsa de pescado. Mejor «phet nit noi», poco picante."],["ข้าวมันไก่","khao man kai","Arroz con pollo",0,"Pollo hervido sobre arroz cocido en su caldo, con salsa de soja fermentada, jengibre y guindilla aparte."],["หมูปิ้ง","mu ping","Brochetas de cerdo",0,"Cerdo marinado con leche de coco y asado a la brasa, con arroz glutinoso: el desayuno de la calle."],["ข้าวเหนียวมะม่วง","khao niao mamuang","Mango con arroz glutinoso",0,"Arroz glutinoso con leche de coco salada y mango maduro. Está en casi todos los mercados."],["ปาท่องโก๋","pa thong ko","Pa tong go",0,"Buñuelos chinos fritos para mojar en natillas de pandan o en leche condensada. En Chinatown, por la noche."]];
+const PHR=[["สวัสดีครับ / ค่ะ","sa-wat-dii khrap / kha","Hola (khrap si habla un hombre, kha si habla una mujer)"],["ขอบคุณครับ / ค่ะ","khop khun khrap / kha","Gracias"],["ขอโทษครับ / ค่ะ","kho thot khrap / kha","Perdón, disculpe"],["ไม่เผ็ด","mai phet","Sin picante"],["เผ็ดนิดหน่อย","phet nit noi","Un poco picante"],["อร่อยมาก","a-roi mak","Muy rico"],["เท่าไหร่","thao rai","¿Cuánto cuesta?"],["ลดได้ไหม","lot dai mai","¿Me hace descuento?"],["เอาอันนี้","ao an nii","Este, por favor"],["ห่อกลับบ้าน","ho klap baan","Para llevar"],["เช็คบิล","chek bin","La cuenta, por favor"],["ห้องน้ำอยู่ที่ไหน","hong nam yu thi nai","¿Dónde está el baño?"],["จอดตรงนี้","jot trong ni","Pare aquí"],["น้ำเปล่า","nam plao","Agua"],["ไม่ใส่น้ำแข็ง","mai sai nam khaeng","Sin hielo"],["หวานน้อย","wan noi","Poco dulce"],["ไม่เป็นไร","mai pen rai","No pasa nada"]];
+const KIT=[{"h":"Hotel","hotel":true,"b":["Cuando lo reservéis, su código se pega aquí: el nombre y la dirección quedan solo en este dispositivo y aparecen en el plan y en la tarjeta del taxista."]},{"h":"Dónde dormir","b":["Río y Chinatown (Talat Noi, Charoen Krung): comida en la puerta, barcos y MRT Wat Mangkon o Hua Lamphong. Lo más cerca del plan.","Silom y Sathorn: céntrico, con BTS y MRT, cerca del río (Saphan Taksin), de Bang Rak y de la clase de cocina.","Sukhumvit (Asok, Phrom Phong): moderno y con BTS y MRT, pero a 30–45 min del casco antiguo.","Lo que más importa: tener una estación de MRT o BTS a pocos minutos."]},{"h":"Llegada","b":["Suvarnabhumi (BKK): Airport Rail Link hasta Phaya Thai (BTS) en 26 min por 45 THB; o Grab o taxi con taxímetro, ~45–60 min, más peajes.","Don Mueang (DMK): tren SRT Red Line hasta Krung Thep Aphiwat (MRT) por 33 THB; autobús A1 hasta Mo Chit (BTS) por 30 THB; o taxi, 250–400 THB más peajes.","Desde las islas es un vuelo nacional: no hay inmigración."]},{"h":"Moverse","b":["MRT (metro): se entra tocando el torno con la tarjeta Visa o Mastercard sin contacto.","BTS (Skytrain): todavía no acepta tarjetas bancarias; billete en la máquina o tarjeta Rabbit.","Río: de día, barco público de bandera amarilla (~24 THB) o turístico de bandera azul (40 THB, o pase de día de 150 THB). Los ferris de una orilla a otra, ~5–8 THB.","Grab o Bolt para todo lo demás. En taxi, siempre con taxímetro («meter»).","Tuk-tuk: precio cerrado antes de subir. Si ofrecen un tour baratísimo, es para llevaros a tiendas."]},{"h":"Comer en la calle","b":["Los lunes muchos puestos callejeros descansan: es el día de limpieza de calles.","Elegid puestos con cola y mucha rotación. El hielo en cilindros con agujero es de fábrica.","Efectivo, en billetes pequeños.","Picante: mai phet (sin), phet nit noi (un poco)."]},{"h":"Templos","b":["Hombros y rodillas tapados, y zapatos fuera en las salas. Wat Pho 300 THB, Wat Arun 200 THB, Gran Palacio 500 THB.","Sanam Luang, junto al Gran Palacio, está en obras para la cremación real de la princesa Bajrakitiyabha hasta finales de enero: pueden cambiar accesos u horarios."]},{"h":"Dinero","b":["Cada retirada en cajero cuesta ~220–250 THB de comisión: mejor pocas y grandes.","Mercados y puestos, en efectivo; hoteles, centros comerciales y restaurantes aceptan tarjeta."]},{"h":"Tiempo","b":["Enero es temporada seca: unos 22–32 °C, sol y casi nada de lluvia.","Crema solar, agua y siesta de 13:00 a 16:00."]},{"h":"Timos clásicos","b":["«El templo está cerrado hoy»: suele ser el anzuelo para llevaros a una tienda de joyas. Seguid andando.","Taxis que no quieren poner el taxímetro en zonas turísticas: otro taxi o Grab."]},{"h":"Salida","b":["Mirad en la reserva si el vuelo sale de Suvarnabhumi (BKK) o de Don Mueang (DMK): están en lados opuestos de la ciudad.","Vuelo internacional: en el aeropuerto 3 h antes. De 7:00 a 9:30 hay mucho tráfico."]}];
+const SRC=[["Chatuchak: horarios por días (completo, sábados y domingos de 09:00 a 18:00)","https://thailandmagazine.com/bangkok/see-do/chatuchak-weekend-market/"],["Or Tor Kor: horario y metro","https://www.visitthailandtoday.com/markets-shopping/bangkok/or-tor-kor-market"],["Puestos callejeros: los lunes, día de limpieza","https://migrationology.com/top-16-bangkok-street-food-sanctuaries"],["Chinatown: qué comer, horarios y cierres de los lunes","https://thesmartlocal.com/thailand/yaowarat-food-guide"],["Jodd Fairs: ahora en Ratchada, junto al MRT Thailand Cultural Centre","https://thaiest.com/blog/jodd-fairs-night-market-bangkok"],["Train Night Market Ratchada: reapertura en 2026","https://www.phuket101.net/bangkok/train-night-market-ratchada/"],["Mercado del tren de Maeklong: horarios de los trenes","https://thebettervacation.com/bangkok-city/maeklong-railway-market/"],["Mercado flotante de Damnoen Saduak: horario y mejor hora","https://www.thaiholidayguide.com/attraction/damnoen-saduak-floating-market/"],["Wat Pho y Wat Arun: precios y horarios de 2026","https://thebettervacation.com/bangkok-city/wat-arun-official-website/"],["Barcos del río: tipos de bandera y precios","https://thaiest.com/thailand/bangkok/river-boats"],["Aeropuertos: cómo ir a la ciudad desde BKK y DMK","https://www.visitthailandtoday.com/guides/bangkok-airport-to-city"],["MRT: pago con tarjeta sin contacto desde junio de 2026","https://www.nationthailand.com/news/policy/40063062"],["BTS: todavía sin pago con tarjeta bancaria","https://mileasia.com/thailand/bkk-airport-to-bangkok-city-center/"],["Thipsamai: horario (cierra los martes)","https://www.thaiholidayguide.com/attraction/thipsamai-bangkok/"],["Jay Fai: de miércoles a sábado, número desde las 9:00","https://tablejourney.com/thailand/bangkok/street-food/"],["Wang Lang: qué comer y cómo llegar","https://www.phuket101.net/bangkok/wang-lang-market/"],["Banthat Thong: guía de la calle y de Jeh O Chula","https://timeout.com/bangkok/your-ultimate-guide-to-banthat-thong"],["Talat Noi: paseo por el barrio","https://www.phuket101.net/bangkok/talat-noi-in-bangkok"],["Silom Thai Cooking School: clase de mañana con mercado","https://www.cookly.me/en-au/do/3743-silom-thai-morning-cooking-class-in-bangkok-with-market-tour/in/bangkok"],["Nang Loeng: horario del mercado","https://www.lovethailand.org/travel/en/17-Bangkok/980-Nang-Loeng-Market.html"],["Fideos de barca de Victory Monument: horario y precios","https://www.visitthailandtoday.com/restaurants/bangkok/boat-noodle-alley-victory-monument"],["Sanam Luang: obras para la cremación real hasta finales de enero","https://khaosodenglish.com/featured/2026/12/23/over-150000-visit-queen-mothers-royal-crematorium-in-three-days"]];
+function pick(c){const def=(c.opts.find(o=>o.rec)||c.opts[0]).k;const k=st.get('ch.'+c.ch,def);return c.opts.find(o=>o.k===k)||c.opts[0]}
+function flat(d){const out=[];for(const it of d.items){if(it.ch){const o=pick(it);out.push({choice:it,sel:o});o.items.forEach(x=>out.push(x))}else out.push(it)}return out}
+function index(){const ix={};for(const d of DAYS){let n=0;const seen=new Set();for(const it of flat(d)){if(!it.p||it.p==='hotel'||AIRP.test(it.p)||seen.has(it.p))continue;seen.add(it.p);n++;(ix[it.p]=ix[it.p]||[]).push({day:d.id,n,t:it.t})}}return ix}
+const isFav=id=>FAV.some(f=>f.ids.includes(id));
+let DAY=st.get('day','d1');
+
+function renderFav(){const ix=index();$('#favs').innerHTML=FAV.map(f=>{const id=f.ids.find(i=>ix[i]);const h=id&&ix[id][0];return `<button class="fav" data-go="${h?h.day+'|'+id:''}"><b>${esc(f.l)}</b><span>${h?esc(DL[h.day]+', '+h.t):'Sin hueco'}</span></button>`}).join('')}
+function renderDays(){$('#days').innerHTML=DAYS.map(d=>`<button class="day ${d.id}" data-day="${d.id}" aria-pressed="${d.id===DAY}"><b>${d.tab}</b><span>${d.sub}</span></button>`).join('')}
+function renderDay(){
+ const d=DAYS.find(x=>x.id===DAY)||DAYS[0];
+ $('#dh').innerHTML=`<h2>${esc(d.title)}</h2><p>${esc(d.sum)}</p><ul class="chips">${d.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
+ const tl=$('#tl');tl.className='tl '+d.id;
+ tl.innerHTML=flat(d).map(it=>{
+  if(it.choice){const c=it.choice;return `<li class="ch"><div class="t">${esc(c.t)}</div><div class="r"><span class="dot"></span></div><div class="b"><p class="q">${esc(c.q)}</p><div class="seg" role="group" aria-label="${esc(c.q)}">${c.opts.map(o=>`<button data-ch="${c.ch}" data-k="${o.k}" aria-pressed="${o.k===it.sel.k}">${esc(o.l)}${o.rec?'<em>recomendada</em>':''}</button>`).join('')}</div>${it.sel.why?`<p class="why">${esc(it.sel.why)}</p>`:''}</div></li>`}
+  if(it.mv)return `<li class="mv"><div class="t"></div><div class="r"></div><div class="b">${ic(it.mv)}<span>${esc(it.d)}</span></div></li>`;
+  const p=it.p&&PL[it.p];const key=d.id+'|'+(it.p||it.h)+'|'+it.t;const done=st.get('done.'+key,false);
+  const name=p?`<button class="pl" data-sheet="${it.p}">${esc(it.h)}</button>`:`<span>${esc(it.h)}</span>`;
+  const sm=/^\d{1,2}:\d{2}$/.test(it.t)?'':' sm';
+  const ks=(it.p&&PP[it.p])||[],hero=ks.length?PH[ks[0]]:null;
+  const pic=hero?`<button class="thumb" data-sheet="${it.p}" aria-label="Ver las fotos de ${esc(p.n)}"><img src="${esc(hero.f)}" alt="${esc(hero.c||p.n)}" width="${hero.w}" height="${hero.h}" loading="lazy" decoding="async">${ks.length>1?`<span class="more">${ks.length} fotos</span>`:''}</button><p class="cr">${credit(hero)}</p>`:'';
+  return `<li class="st${done?' isdone':''}" data-p="${it.p||''}"><div class="t${sm}">${esc(it.t)}</div><div class="r"><span class="dot"></span></div><div class="b"><h3>${it.ic?ic(it.ic):''}${name}${it.p&&isFav(it.p)?ic('heart','hrt'):''}</h3>${it.d?`<p>${esc(it.d)}</p>`:''}${pic}<div class="meta">${p&&(p.zs||p.zh)?`<button class="zhb" data-show="${it.p}" aria-label="Enseñar al taxista: ${esc(p.n)}">${ic('taxi')}${esc(p.zs||p.zh)}</button>`:''}${p&&it.p!=='hotel'&&!AIRP.test(it.p)?`<a class="fot" href="${photosOf(it.p)}" target="_blank" rel="noopener">${ic('photo')}Más fotos</a>`:''}<button class="done" data-done="${esc(key)}" aria-pressed="${done}">${ic('check')}Hecho</button></div></div></li>`;
+ }).join('');
+ $('#aside').innerHTML=(d.planB.length?`<div class="box"><h3>Si llueve o hay niebla</h3><ul>${d.planB.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+(d.ojo.length?`<div class="box"><h3>Ojo</h3><ul>${d.ojo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'');
+}
+
+/* ---------- place cards ---------- */
+function links(p){const ll=p.ll,nm=p.en||p.n;return `<a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(nm)}${ll?`&ll=${ll[0]},${ll[1]}&z=16`:''}" target="_blank" rel="noopener">Apple Maps</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(/,|Bangkok/.test(nm)?nm:nm+' Bangkok')}" target="_blank" rel="noopener">Google Maps</a>`}
+function card(id,ix){const p=PL[id];const h=(ix[id]||[])[0];
+ return `<article class="pc ${h?h.day:''}">${gallery(id)}<h3>${esc(p.n)}${isFav(id)?ic('heart','hrt'):''}</h3>${(p.zs||p.zh)?`<p class="zhl"><span class="zh">${esc(p.zs||p.zh)}</span>${p.py?`<span class="py">${esc(p.py)}</span>`:''}</p>`:''}${h?`<p class="when">En el plan: ${esc(DL[h.day])}, ${esc(h.t)}</p>`:''}<p>${esc(p.w)}</p>${p.f?`<dl class="facts">${p.f.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}${p.tip?`<p class="tip">${esc(p.tip)}</p>`:''}${p.tv?`<p class="tip tv"><b>Viajeros en Trip.com:</b> ${esc(p.tv)}</p>`:''}<div class="acts">${(PL[id].zs||PL[id].zh)?`<button class="btn pri" data-show="${id}">${ic('taxi')}Taxista</button>`:''}<a class="btn" href="${photosOf(id)}" target="_blank" rel="noopener">${ic('photo')}Más fotos</a>${p.tc?`<a class="btn" href="${esc(p.tc)}" target="_blank" rel="noopener">${ic('photo')}Trip.com${p.tr?` <span class="rt">★ ${esc(p.tr)}</span>`:''}</a>`:''}${links(p)}${p.ll?`<button class="btn" data-loc="${id}">${ic('pin')}Mapa</button>`:''}</div></article>`}
+function renderCards(){const ix=index(),f=MAP.filter();const ids=Object.keys(PL).filter(id=>id!=='hotel'&&!AIRP.test(id));
+ const DN={"d1":"domingo","d2":"lunes","d3":"martes","d4":"miércoles","d5":"jueves"};
+ const byDay=day=>ids.filter(id=>(ix[id]||[]).some(x=>x.day===day)).sort((a,b)=>ix[a].find(x=>x.day===day).n-ix[b].find(x=>x.day===day).n);
+ const opt=ids.filter(id=>!ix[id]&&PL[id].st==='opt'),out=ids.filter(id=>!ix[id]&&PL[id].st==='out');
+ const inDay=DAYS.some(d=>d.id===f);
+ const groups=inDay?[['En el plan del '+DN[f],byDay(f)]]:f==='opt'?[['Si sobra tiempo',opt]]:[['En el plan',[...new Set(DAYS.flatMap(d=>byDay(d.id)))]],['Si sobra tiempo',opt],['Fuera de este viaje',out]];
+ $('#cards').innerHTML=groups.filter(g=>g[1].length).map(([t,l])=>`<section class="grp"><h2>${esc(t)}</h2><div class="cards">${l.map(id=>card(id,ix)).join('')}</div></section>`).join('')}
+
+/* ---------- infographics, food, kit ---------- */
+function renderVid(){}
+function renderStatic(){
+ $('#foods').innerHTML=FOOD.map(([zh,py,n,hot,d])=>`<article class="fd"><p class="zh">${zh}</p><p class="fpy">${py}</p><h3>${n}<span class="chili" role="img" aria-label="Picante ${hot} de 3">${[0,1,2].map(i=>`<svg class="${i<hot?'on':''}" aria-hidden="true"><use href="#i-chili"/></svg>`).join('')}</span></h3><p>${d}</p></article>`).join('');
+ $('#phr').innerHTML=PHR.map((r,i)=>`<div class="ph"><div><span class="zh">${r[0]}</span><span class="py">${r[1]}</span><p>${r[2]}</p></div><button class="btn" data-phr="${i}">Mostrar</button></div>`).join('');
+ $('#kit').innerHTML=KIT.map(k=>`<article class="kc"><h3>${k.h}</h3>${k.hotel?hotelBox():''}<ul>${k.b.map(x=>`<li>${x}</li>`).join('')}</ul>${k.hotel&&(PL.hotel.zs||PL.hotel.zh)?`<div class="acts"><button class="btn pri" data-show="hotel">${ic('taxi')}Taxista</button>${links(PL.hotel)}</div>`:''}</article>`).join('');
+ $('#src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
+ const pk=Object.keys(PH);$('#credbox').hidden=!pk.length;
+ $('#cred').innerHTML=pk.map(k=>{const p=PH[k];return `<li>${esc(p.c||p.t)}: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.a||'autor sin nombre')}</a>, ${licA(p)}${p.y?', '+esc(p.y):''}</li>`}).join('')}
+
+/* ---------- schematic map ---------- */
+const MAP=(()=>{
+ const svg=$('#map'),box=$('#mapbox');
+ const B={w:100.478,e:100.582,n:13.808,s:13.708};
+ const MW=1000,MH=MW*(B.n-B.s)/((B.e-B.w)*Math.cos(13.758*Math.PI/180));
+ const XY=(la,lo)=>[(lo-B.w)/(B.e-B.w)*MW,(B.n-la)/(B.n-B.s)*MH];
+ const RIVER=[[100.517,13.811],[100.514,13.8],[100.507,13.789],[100.5031,13.7814],[100.4986,13.7706],[100.4922,13.7614],[100.4893,13.756],[100.4885,13.751],[100.4895,13.746],[100.4915,13.742],[100.4986,13.7392],[100.504,13.7375],[100.5095,13.733],[100.512,13.729],[100.5124,13.724],[100.5136,13.7186],[100.5068,13.711],[100.5005,13.705],[100.4985,13.7]];
+ const f1=v=>v.toFixed(1);
+ const path=pts=>{const q=pts.map(([lo,la])=>XY(la,lo));let d=`M${f1(q[0][0])} ${f1(q[0][1])}`;for(let i=0;i<q.length-1;i++){const a=q[i-1]||q[i],b=q[i],c=q[i+1],e=q[i+2]||c;d+=` C${f1(b[0]+(c[0]-a[0])/6)} ${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)} ${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])} ${f1(c[1])}`}return d};
+ const LAB=[["Silom",100.534,13.73,0,"zl"],["Sukhumvit",100.566,13.7392,0,"zl"],["Río Chao Phraya",100.4985,13.779,-64,"rl"]];
+ const poly=pts=>pts.map(([lo,la],i)=>{const [x,y]=XY(la,lo);return (i?'L':'M')+f1(x)+' '+f1(y)}).join(' ')+'Z';
+ svg.innerHTML=`<rect x="-3000" y="-3000" width="7000" height="7000" fill="var(--land)"/><path class="river" d="${path(RIVER)}" stroke-width="30"/><g class="mlab">${LAB.map(([t,lo,la,r,c])=>{const [x,y]=XY(la,lo);return `<g data-x="${f1(x)}" data-y="${f1(y)}"><text class="${c}" text-anchor="middle" transform="rotate(${r})">${t}</text></g>`}).join('')}</g><g id="pins"></g>`;
+ let vb=null,pins=[],sel=null,filter=st.get('mf','d1'),lastW=0;
+ const size=()=>[svg.clientWidth||box.clientWidth||1,svg.clientHeight||box.clientHeight||1];
+ function data(){const ix=index(),out=[];for(const [id,p] of Object.entries(PL)){if(!p.ll)continue;const hits=ix[id]||[];let cls='o',num='',show=false;
+  if(id==='hotel'){show=filter!=='opt';cls='h'}
+  else if(filter==='all'){show=hits.length>0||p.st==='opt';if(hits.length){cls=hits[0].day;num=hits[0].n}}
+  else if(filter==='opt'){show=!hits.length&&p.st==='opt'}
+  else{const h=hits.find(x=>x.day===filter);if(h){show=true;cls=filter;num=h.n}}
+  if(show){const [x,y]=XY(p.ll[0],p.ll[1]);out.push({id,p,cls,num,x,y})}}return out}
+ function draw(){pins=data();$('#pins').innerHTML=pins.map(q=>`<g class="pin ${q.cls}" data-id="${q.id}">${q.id===sel?'<circle class="ring" r="18"/>':''}${q.cls==='h'?'<rect class="c" x="-11" y="-11" width="22" height="22" rx="6"/><path class="hm" d="M-6 1.5 0-4.5 6 1.5V6.5H-6Z"/>':q.num?`<circle class="c" r="12"/><text class="num" text-anchor="middle" y="5">${q.num}</text>`:'<circle class="c" r="7"/>'}<text class="lb"></text></g>`).join('');update()}
+ function update(){if(!vb)return;const [W,H]=size();const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.x+=Math.min(Math.max(cx,-60),MW+60)-cx;vb.y+=Math.min(Math.max(cy,-60),MH+60)-cy;
+  svg.setAttribute('viewBox',`${f1(vb.x)} ${f1(vb.y)} ${f1(vb.w)} ${f1(vb.h)}`);const k=vb.w/W;
+  $$('.mlab>g',svg).forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${k})`));
+  const gs=$$('#pins>g'),sc=pins.map(q=>[(q.x-vb.x)/k,(q.y-vb.y)/k]),placed=sc.map(([x,y])=>[x-13,y-13,26,26]);
+  const order=pins.map((q,i)=>i).sort((a,b)=>(pins[b].id===sel)-(pins[a].id===sel)||(pins[a].cls==='o')-(pins[b].cls==='o'));
+  for(const i of order){const q=pins[i],g=gs[i],[sx,sy]=sc[i];g.setAttribute('transform',`translate(${f1(q.x)} ${f1(q.y)}) scale(${k})`);
+   const t=g.querySelector('.lb'),s=q.p.s||q.p.n,w=s.length*7+6,r=q.cls==='o'?10:15;
+   const cand=[[r,-8,'start',r,4.5],[-r-w,-8,'end',-r,4.5],[-w/2,-r-18,'middle',0,-r-5],[-w/2,r+2,'middle',0,r+14]];let ok=null;
+   for(const c of cand){const bx=[sx+c[0],sy+c[1],w,16];if(bx[0]<4||bx[1]<4||bx[0]+w>W-58||bx[1]+16>H-4)continue;if(placed.some(p=>bx[0]<p[0]+p[2]&&bx[0]+w>p[0]&&bx[1]<p[1]+p[3]&&bx[1]+16>p[1]))continue;ok=[c,bx];break}
+   if(ok){placed.push(ok[1]);t.textContent=s;t.setAttribute('x',ok[0][3]);t.setAttribute('y',ok[0][4]);t.setAttribute('text-anchor',ok[0][2]);t.removeAttribute('display')}else t.setAttribute('display','none')}}
+ function fit(){const [W,H]=size();if(W<2)return;const L=pins.length?pins:[{x:MW/2,y:MH/2}];const xs=L.map(q=>q.x),ys=L.map(q=>q.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const px=Math.min(90,W*.2),py=Math.min(48,H*.14);
+  const k=Math.min(Math.max((x1-x0)/Math.max(W-2*px,40),(y1-y0)/Math.max(H-2*py,40),.3),1400/W);
+  vb={w:W*k,h:H*k,x:(x0+x1)/2-W*k/2,y:(y0+y1)/2-H*k/2};update()}
+ function zoom(f,px,py){if(!vb)return;const [W,H]=size();if(px==null){px=W/2;py=H/2}const k=vb.w/W,nk=Math.min(Math.max(k/f,.15),1600/W);const wx=vb.x+px*k,wy=vb.y+py*k;vb={w:W*nk,h:H*nk,x:wx-px*nk,y:wy-py*nk};update()}
+ function select(id){sel=id;draw();const p=PL[id],h=(index()[id]||[])[0];
+  $('#msel').innerHTML=`<div class="msel"><div><b>${esc(p.n)}</b><span class="zh">${esc(p.zs||p.zh)}</span><span class="mw">${h?esc('En el plan: '+DL[h.day]+', '+h.t):id==='hotel'?'Vuestra base':'Fuera del plan'}</span></div><div class="acts"><button class="btn" data-sheet="${id}">Ficha</button>${(PL[id].zs||PL[id].zh)?`<button class="btn pri" data-show="${id}">${ic('taxi')}Taxista</button>`:''}</div></div>`}
+ function focus(id){if(!data().some(q=>q.id===id)){filter='all';st.set('mf',filter);renderFilt();renderCards()}select(id);const q=pins.find(x=>x.id===id);if(q&&vb){const [W,H]=size();const k=Math.min(vb.w/W,.9);vb={w:W*k,h:H*k,x:q.x-W*k/2,y:q.y-H*k/2};update()}}
+ function renderFilt(){$('#filt').innerHTML=[...DAYS.map(d=>[d.id,d.tab.split(' ')[0]]),['all','Todo'],['opt','Extras']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join('')}
+ function setFilter(f){filter=f;st.set('mf',f);sel=null;$('#msel').innerHTML='';renderFilt();draw();fit();renderCards()}
+ const P=new Map();let G=null,moved=0;
+ const snap=()=>({vb:{...vb},a:[...P.values()].map(p=>[...p])});
+ svg.addEventListener('pointerdown',e=>{if(!vb)return;try{svg.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;G=snap()});
+ svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!G)return;P.set(e.pointerId,[e.clientX,e.clientY]);const a=[...P.values()],r=svg.getBoundingClientRect(),k0=G.vb.w/r.width;
+  if(a.length===1||G.a.length<2){const dx=a[0][0]-G.a[0][0],dy=a[0][1]-G.a[0][1];moved=Math.max(moved,Math.hypot(dx,dy));vb={...G.vb,x:G.vb.x-dx*k0,y:G.vb.y-dy*k0}}
+  else{const d0=Math.hypot(G.a[0][0]-G.a[1][0],G.a[0][1]-G.a[1][1])||1,d1=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1;moved=99;
+   const m0=[(G.a[0][0]+G.a[1][0])/2-r.left,(G.a[0][1]+G.a[1][1])/2-r.top],m1=[(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top];
+   const k1=Math.min(Math.max(k0*d0/d1,.15),1600/r.width),wx=G.vb.x+m0[0]*k0,wy=G.vb.y+m0[1]*k0;vb={w:r.width*k1,h:r.height*k1,x:wx-m1[0]*k1,y:wy-m1[1]*k1}}
+  update()});
+ const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);
+  if(!P.size&&moved<6&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const g=el&&el.closest?el.closest('.pin'):null;if(g)select(g.dataset.id)}
+  G=P.size?snap():null};
+ svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+ svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ $('#zin').addEventListener('click',()=>zoom(1.6));$('#zout').addEventListener('click',()=>zoom(1/1.6));$('#zfit').addEventListener('click',fit);
+ const mapRO=new ResizeObserver(()=>{const [W,H]=size();if(W<2)return;if(!vb||Math.abs(W-lastW)>1){lastW=W;fit();return}const k=vb.w/W,cy=vb.y+vb.h/2;vb.h=H*k;vb.y=cy-vb.h/2;update()});
+ mapRO.observe(box);
+ renderFilt();draw();
+ return {filter:()=>filter,setFilter,focus,redraw:()=>{draw();if(sel)select(sel)}};
+})();
+
+/* ---------- skyline ---------- */
+function drawSky(){let s=20270110;const R=()=>(s=s*16807%2147483647)/2147483647;const o=[],f1=v=>v.toFixed(1);
+ o.push('<defs><radialGradient id="bkg" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>');
+ let x=-20,g=[];while(x<1620){const w=26+R()*58,h=70+R()*160;g.push(`<rect x="${f1(x)}" y="${f1(330-h)}" width="${f1(w)}" height="${f1(h+70)}"/>`);x+=w+6+R()*26}
+ g.push('<path d="M1196 400V96h8V84h22v10h8v18h-6v30h6v258Z"/>');
+ o.push('<g class="bkf">'+g.join('')+'</g>');
+ x=-20;g=[];while(x<1620){const w=40+R()*80,h=24+R()*86;g.push(`<rect x="${f1(x)}" y="${f1(372-h)}" width="${f1(w)}" height="${f1(h+28)}"/>`);x+=w+R()*22}
+ o.push('<g class="bkm">'+g.join('')+'</g>');
+ const P=[[1,0],[1,.07],[.84,.07],[.84,.13],[.72,.13],[.7,.24],[.66,.36],[.6,.48],[.52,.59],[.42,.69],[.31,.77],[.2,.83],[.11,.87],[.05,.89],[.025,1]],PR=[...P.map(([a,c])=>[-a,c]),...P.slice().reverse()];
+ const prang=(cx,b,h,w)=>'<path d="M'+PR.map(([a,c])=>f1(cx+a*w)+' '+f1(b-c*h)).join('L')+'Z"/>';
+ o.push('<g class="bkt">'+prang(620,374,252,54)+prang(518,374,142,31)+prang(722,374,142,31)+prang(452,374,92,20)+prang(788,374,92,20)+'<rect x="414" y="362" width="412" height="14"/><rect x="0" y="372" width="1600" height="28"/><path d="M968 372h126l-16 11H984Z"/><path d="M996 364h52v8h-52Z"/></g>');
+ g=[];for(let i=0;i<26;i++){const w=20+R()*70;g.push(`<rect x="${f1(R()*1600)}" y="${f1(379+R()*18)}" width="${f1(w)}" height="2"/>`)}
+ o.push('<g class="bkr">'+g.join('')+'</g>');
+ const cols=['#ffd27a','#ff9f5a','#ffe9a8','#ff7b6b','#9be7c4'];
+ for(const [x0,y0,x1,y1,x2,y2] of [[-20,46,800,128,1620,34],[-20,150,520,222,1080,156],[700,76,1150,160,1620,104]]){
+  o.push(`<path class="wire" d="M${x0} ${y0}Q${x1} ${y1} ${x2} ${y2}"/>`);
+  const n=Math.round((x2-x0)/56);for(let i=1;i<n;i++){const t=i/n,u=1-t,bx=u*u*x0+2*u*t*x1+t*t*x2,by=u*u*y0+2*u*t*y1+t*t*y2+7;
+   const d=f1(2+R()*3),dl=f1(-R()*3),c=cols[Math.floor(R()*cols.length)];
+   o.push(`<g class="bulb" style="animation-duration:${d}s;animation-delay:${dl}s"><circle cx="${f1(bx)}" cy="${f1(by)}" r="13" fill="url(#bkg)"/><circle cx="${f1(bx)}" cy="${f1(by)}" r="4.3" fill="${c}"/></g>`)}}
+ $('#sky').innerHTML=o.join('');
+}
+
+let back=null,cur='';
+function show(l1,l2,l3,l4,l5,copy){$('#sw1').textContent=l1;$('#sw1').hidden=!l1;$('#sw2').textContent=l2;$('#sw3').textContent=l3||'';$('#sw3').hidden=!l3;$('#sw4').textContent=l4||'';$('#sw5').textContent=l5||'';cur=copy||l2;back=document.activeElement;$('#show').hidden=false;$('#swx').focus()}
+function showPlace(id){const p=PL[id];show('กรุณาไปส่งที่',p.zs||p.zh,p.addr||(p.zs?p.zh:''),p.py||'','Lléveme a: '+p.n,p.addr?p.zh+' '+p.addr:p.zh)}
+function closeShow(){if($('#show').hidden)return;$('#show').hidden=true;back&&back.focus&&back.focus()}
+function openSheet(id){$('#shc').innerHTML=card(id,index());back=document.activeElement;$('#sheet').hidden=false;$('#shx').focus()}
+function closeSheet(){if($('#sheet').hidden)return;$('#sheet').hidden=true;back&&back.focus&&back.focus()}
+let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},2200)}
+$('#swx').addEventListener('click',closeShow);$('#shx').addEventListener('click',closeSheet);
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('#swc').addEventListener('click',()=>{try{navigator.clipboard.writeText(cur).then(()=>toast('Copiado'),()=>toast('No se pudo copiar: mantened pulsado el texto'))}catch(e){toast('No se pudo copiar: mantened pulsado el texto')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeShow();closeSheet()}});
+
+/* ---------- views ---------- */
+const VIEWS=['plan','sitios','comer','kit'];
+function go(v,push){if(!VIEWS.includes(v))v='plan';VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('#tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(push){try{history.replaceState(null,'','#'+v)}catch(e){}const top=$('.top').offsetHeight;if(scrollY>top)scrollTo(0,top)}}
+$('#tabs').addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();go(a.dataset.v,true)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+function refresh(){renderFav();renderDay();renderCards();renderVid();MAP.redraw()}
+const galMove=(tr,d)=>tr.scrollBy({left:d*tr.clientWidth,behavior:RM?'auto':'smooth'});
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('gtrack')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();galMove(e.target,e.key==='ArrowRight'?1:-1)}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
+ if(ds.gal){const tr=t.closest('.gal').querySelector('.gtrack');galMove(tr,+ds.gal);return}
+ if(ds.day){DAY=ds.day;st.set('day',DAY);renderDays();renderDay();return}
+ if(ds.ch){st.set('ch.'+ds.ch,ds.k);refresh();return}
+ if(ds.done){const k='done.'+ds.done,v=!st.get(k,false);st.set(k,v);t.setAttribute('aria-pressed',String(v));const li=t.closest('li');if(li)li.classList.toggle('isdone',v);return}
+ if(ds.show){showPlace(ds.show);return}
+ if(ds.sheet){openSheet(ds.sheet);return}
+ if(ds.phr!=null){const r=PHR[+ds.phr];show('',r[0],'',r[1],r[2],r[0]);return}
+ if(ds.f){MAP.setFilter(ds.f);return}
+ if(ds.loc){closeSheet();go('sitios',true);MAP.focus(ds.loc);$('#mapbox').scrollIntoView({block:'center'});return}
+ if(ds.go){const [day,id]=ds.go.split('|');if(!day)return;DAY=day;st.set('day',DAY);renderDays();renderDay();const li=$(`#tl li[data-p="${id}"]`);if(li){li.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')}return}
+});
+
+/* ---------- countdown and boot ---------- */
+function todayUTC(){try{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return Date.UTC(g('year'),g('month')-1,g('day'))}catch(e){const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}}
+const diff=Math.round((Date.UTC(2027,0,10)-todayUTC())/864e5);
+if(diff>1)$('#count').innerHTML=`<b>${diff}</b><span>días para aterrizar</span>`;
+else if(diff===1)$('#count').innerHTML='<b>Mañana</b><span>llegáis a Bangkok</span>';
+else if(diff>=-(DAYS.length-1)){const d=DAYS[-diff];DAY=d.id;$('#count').innerHTML=`<b>Hoy</b><span>${d.tab}: ${d.sub.toLowerCase()}</span>`}
+drawSky();renderStatic();renderFav();renderDays();renderDay();renderCards();renderVid();
+go(location.hash.slice(1));
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})}</script>
+</body>
+</html>
