@@ -109,7 +109,7 @@ main{padding:20px 0 6px}
 <footer class="wrap foot">
   Fotos de Wikimedia Commons, con autor y licencia en cada guía. Consejos de viajeros resumidos de Trip.com, con enlace a la fuente. Tipografía Sofia Sans (SIL Open Font License).
 </footer>
-<div class="upd" id="upd" role="status" hidden>Guías actualizadas <button id="reload" type="button">Recargar</button></div>
+<div class="upd" id="upd" role="status" hidden>Hay una versión nueva <button id="reload" type="button">Recargar</button></div>
 <script>(function(){
   var off=document.getElementById('off'), hint=document.getElementById('hint'), upd=document.getElementById('upd');
   var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
@@ -121,15 +121,20 @@ main{padding:20px 0 6px}
   function ask(){var w=navigator.serviceWorker.controller||(reg0&&reg0.active);if(w)w.postMessage('status');}
   show('Guardando las guías en este dispositivo para usarlas sin conexión…');
   navigator.serviceWorker.addEventListener('message',function(e){
-    var d=e.data||{}; if(d.type!=='status') return;
+    var d=e.data||{};
+    if(d.type==='progress'){if(d.done<d.total)show((d.update?'Descargando la versión nueva… ':'Guardando para usar sin conexión… ')+d.done+' de '+d.total);return;}
+    if(d.type!=='status') return;
     if(d.cached>=d.total){done=true;
       var ph=d.ptotal?(d.photos>=d.ptotal?' · con todas las fotos':' · fotos: '+d.photos+' de '+d.ptotal+(navigator.onLine?', guardando…':', faltan; se guardan con internet')):'';
-      show('<b>✓ Lista para usar sin conexión</b> · '+d.mb+' MB guardados en este dispositivo'+ph,true);
+      show('<b>✓ Lista para usar sin conexión</b>'+(d.built?' · versión del '+d.built:'')+' · '+d.mb+' MB guardados en este dispositivo'+ph,true);
       if(d.ptotal&&d.photos<d.ptotal&&navigator.onLine&&polls++<60)setTimeout(ask,3000);}
     else{show('Guardando para usar sin conexión… '+d.cached+' de '+d.total);setTimeout(ask,1500);}
   });
   navigator.serviceWorker.addEventListener('controllerchange',function(){if(had)upd.hidden=false;had=true;ask();});
   document.getElementById('reload').addEventListener('click',function(){location.reload();});
+  function check(){if(reg0&&navigator.onLine)reg0.update().catch(function(){});}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check();});
+  addEventListener('online',check);
   navigator.serviceWorker.register('sw.js').then(function(reg){
     reg0=reg; if(navigator.onLine) reg.update().catch(function(){});
     return navigator.serviceWorker.ready;
